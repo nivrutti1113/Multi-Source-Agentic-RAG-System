@@ -87,7 +87,7 @@ class MultiSourceAgenticRAG:
         self._custom_llm = llm
         self._bound_llm: Any = None
 
-    def _get_llm(self) -> BaseChatModel:
+    def _get_llm(self, model_override: str | None = None) -> BaseChatModel:
         if self._custom_llm is not None:
             return self._custom_llm
         if not self.settings.groq_api_key:
@@ -95,7 +95,7 @@ class MultiSourceAgenticRAG:
                 "GROQ_API_KEY is not set. Add it to your .env file or environment before chatting."
             )
         return ChatGroq(
-            model=self.settings.groq_model,
+            model=model_override or self.settings.groq_model,
             temperature=self.settings.groq_temperature,
             api_key=self.settings.groq_api_key,
         )
@@ -106,6 +106,14 @@ class MultiSourceAgenticRAG:
             self._bound_llm = llm.bind_tools(self.tools)
         return self._bound_llm
 
+    def _get_fallback_bound_llm(self) -> Any | None:
+        if self._custom_llm is not None:
+            return None
+        fallback = self.settings.groq_fallback_model.strip()
+        if not fallback or fallback == self.settings.groq_model:
+            return None
+        return self._get_llm(model_override=fallback).bind_tools(self.tools)
+
     def _build_graph(self, checkpointer: Any) -> Any:
         bound_llm = self._get_bound_llm()
 
@@ -113,7 +121,17 @@ class MultiSourceAgenticRAG:
             messages = list(state["messages"])
             if not messages or not isinstance(messages[0], SystemMessage):
                 messages = [SystemMessage(content=SYSTEM_PROMPT), *messages]
-            response = bound_llm.invoke(messages)
+            try:
+                response = bound_llm.invoke(messages)
+            except Exception as exc:
+                if "rate_limit_exceeded" in str(exc) or "429" in str(exc):
+                    fallback_llm = self._get_fallback_bound_llm()
+                    if fallback_llm is not None:
+                        response = fallback_llm.invoke(messages)
+                    else:
+                        raise
+                else:
+                    raise
             return {"messages": [response]}
 
         tool_node = ToolNode(self.tools)

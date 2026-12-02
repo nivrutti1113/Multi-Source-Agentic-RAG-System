@@ -132,6 +132,7 @@ def _run_ragas_metrics(
         context_recall,
         faithfulness,
     )
+    from ragas.run_config import RunConfig
 
     dataset = Dataset.from_dict(
         {
@@ -144,13 +145,17 @@ def _run_ragas_metrics(
 
     wrapped_llm = LangchainLLMWrapper(eval_llm)
     wrapped_embeddings = LangchainEmbeddingsWrapper(embeddings)
+    # Use strictness=1 for answer_relevancy because Groq supports n=1 completions per call
+    answer_relevancy.strictness = 1
     metrics = [context_precision, context_recall, faithfulness, answer_relevancy]
+    run_cfg = RunConfig(max_workers=2, max_retries=6, max_wait=60, timeout=120)
 
     result = evaluate(
         dataset=dataset,
         metrics=metrics,
         llm=wrapped_llm,
         embeddings=wrapped_embeddings,
+        run_config=run_cfg,
         raise_exceptions=False,
     )
 
@@ -220,6 +225,11 @@ def evaluate_single_stage(
     term_recalls: list[float] = []
     mrrs: list[float] = []
     retrieval_latencies_ms: list[float] = []
+
+    # Warm up local models so cold-load latency does not skew steady-state retrieval timing
+    _ = retriever.embeddings
+    if mode == "hybrid_rerank":
+        _ = retriever.reranker
 
     for ex in examples:
         t0 = time.perf_counter()

@@ -15,9 +15,7 @@ class WebSearchInput(BaseModel):
     )
     max_results: int = Field(
         default=5,
-        ge=1,
-        le=8,
-        description="Maximum number of web search results to return.",
+        description="Maximum number of web search results to return (clamped to 1-8).",
     )
 
 
@@ -59,6 +57,7 @@ def _search_duckduckgo(query: str, max_results: int) -> str:
 @tool("web_search", args_schema=WebSearchInput)
 def web_search(query: str, max_results: int = 5) -> str:
     """Search the live web for up-to-date news, recent releases, and external facts."""
+    max_results = max(1, min(int(max_results), 8))
     tavily_key = os.getenv("TAVILY_API_KEY", "").strip()
     try:
         if tavily_key:

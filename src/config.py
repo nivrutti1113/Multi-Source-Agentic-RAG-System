@@ -31,6 +31,9 @@ class Settings(BaseSettings):
     # LLM / Groq
     groq_api_key: str = Field(default="", alias="GROQ_API_KEY")
     groq_model: str = Field(default="openai/gpt-oss-120b", alias="GROQ_MODEL")
+    groq_fallback_model: str = Field(
+        default="openai/gpt-oss-20b", alias="GROQ_FALLBACK_MODEL"
+    )
     groq_eval_model: str = Field(default="openai/gpt-oss-120b", alias="GROQ_EVAL_MODEL")
     groq_temperature: float = Field(default=0.1, alias="GROQ_TEMPERATURE")
 

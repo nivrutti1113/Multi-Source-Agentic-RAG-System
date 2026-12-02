@@ -30,9 +30,7 @@ class DocumentSearchInput(BaseModel):
     )
     top_k: int = Field(
         default=4,
-        ge=1,
-        le=10,
-        description="Maximum number of top relevant document chunks to return.",
+        description="Maximum number of top relevant document chunks to return (clamped to 1-10).",
     )
 
 
@@ -45,6 +43,7 @@ def create_document_search_tool(
     @tool("document_search", args_schema=DocumentSearchInput)
     def document_search(query: str, top_k: int = 4) -> str:
         """Search the local knowledge base documents using hybrid dense+BM25 retrieval and cross-encoder reranking."""
+        top_k = max(1, min(int(top_k), 10))
         mode = _ACTIVE_MODE.get() or (
             mode_resolver() if mode_resolver else retriever.settings.retrieval_mode
         )

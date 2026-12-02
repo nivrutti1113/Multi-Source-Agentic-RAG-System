@@ -14,15 +14,14 @@ class WikipediaInput(BaseModel):
     )
     sentences: int = Field(
         default=5,
-        ge=1,
-        le=12,
-        description="Number of summary sentences to return.",
+        description="Number of summary sentences to return (clamped to 1-12).",
     )
 
 
 @tool("wikipedia_search", args_schema=WikipediaInput)
 def wikipedia_search(query: str, sentences: int = 5) -> str:
     """Look up background concepts, definitions, biographies, and encyclopedic knowledge on Wikipedia."""
+    sentences = max(1, min(int(sentences), 12))
     try:
         wikipedia.set_lang("en")
         search_results = wikipedia.search(query, results=3)

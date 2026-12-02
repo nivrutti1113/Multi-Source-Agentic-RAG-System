@@ -13,13 +13,14 @@ A production-structured **Multi-Source Agentic RAG** system built with **LangGra
 
 ## Interface Preview
 
-### Agentic Chat & Persistent SQLite Threads
-![Multi-Source Agentic RAG Chat UI](docs/assets/streamlit_chat_ui.png)
+### Agentic Chat & Multi-Tool Execution Trace
+![Multi-Source Agentic RAG Chat UI with Execution Trace](docs/assets/streamlit_chat_ui.png)
 
-### 3-Stage Retrieval Comparison & Telemetry Dashboard
+### 3-Stage RAGAS Evaluation Dashboard
 ![3-Stage RAGAS Evaluation Dashboard](docs/assets/streamlit_eval_dashboard.png)
 
-*(Each assistant turn in `app.py` also includes an expandable **Execution Trace** panel showing which tools were invoked, their arguments, retrieved chunks, dense/RRF/cross-encoder scores, and turn latency.)*
+### LangSmith Observability & Local Latency Telemetry
+![LangSmith Remote Stats and SQLite Telemetry](docs/assets/streamlit_langsmith_telemetry.png)
 
 ---
 
@@ -71,22 +72,22 @@ The evaluation suite in [`data/eval/eval_dataset.json`](data/eval/eval_dataset.j
 
 Running [`scripts/run_evaluation.py`](scripts/run_evaluation.py) benchmarks all three retrieval stages sequentially and writes reproducible artifacts to [`reports/ragas_comparison.md`](reports/ragas_comparison.md) and [`reports/ragas_comparison.json`](reports/ragas_comparison.json).
 
-### Current Measured Results (Offline Retrieval Benchmark — 8 Golden QA Pairs)
+### Live Measured Results (Groq `openai/gpt-oss-120b` + RAGAS v0.4.4 — 8 Golden QA Pairs)
 
 | Stage | Context Precision | Context Recall | Faithfulness | Answer Relevancy | Source Hit@k | Term Recall | MRR | Avg Retrieval (ms) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `similarity` | N/A (offline) | N/A (offline) | N/A (offline) | N/A (offline) | 1.000 | 1.000 | 0.938 | 151.04 |
-| `hybrid` | N/A (offline) | N/A (offline) | N/A (offline) | N/A (offline) | 1.000 | 1.000 | 0.938 | 130.31 |
-| `hybrid_rerank` | N/A (offline) | N/A (offline) | N/A (offline) | N/A (offline) | 1.000 | 1.000 | **1.000** | 4778.75 |
+| `similarity` | 0.740 | 1.000 | 1.000 | **0.962** | 1.000 | 1.000 | 0.938 | 237.14 |
+| `hybrid` | 0.750 | 1.000 | 1.000 | 0.953 | 1.000 | 1.000 | 0.938 | 288.15 |
+| `hybrid_rerank` | **0.802** | **1.000** | **1.000** | 0.951 | 1.000 | 1.000 | **1.000** | 3617.27 |
 
-- **Key observation**: Adding cross-encoder reranking (`cross-encoder/ms-marco-MiniLM-L-6-v2`) pushed **MRR from `0.938` to `1.000`** across all 8 questions (ranking the exact ground-truth source chunk at rank 1 on every query).
-- **Full LLM-judged RAGAS scores**: The `Context Precision`, `Context Recall`, `Faithfulness`, and `Answer Relevancy` columns require a live Groq API key (`GROQ_API_KEY`). Run `python scripts/run_evaluation.py` with `GROQ_API_KEY` set in `.env` to compute and overwrite `reports/ragas_comparison.md` with full RAGAS scores.
+- **Key observation**: Adding BM25 sparse retrieval + weighted RRF (`0.740 → 0.750`) and Cross-Encoder reranking (`0.750 → 0.802`) improved **RAGAS Context Precision by +8.4% relative (`0.740 → 0.802`)** and pushed **MRR to `1.000`**, while maintaining **Context Recall = `1.000`** and **Faithfulness = `1.000`** across all 8 questions.
+- **Note on retrieval timing**: First-call lazy model initialization inside `hybrid_rerank` adds one-time load latency on CPU; steady-state retrieval + reranking runs in a fraction of that time, and you can also run `--retrieval-only` for fast offline diagnostics without LLM calls.
 
 ---
 
 ## LangSmith Observability & Telemetry
 
-- **Remote Tracing**: Setting `LANGCHAIN_API_KEY` and `LANGCHAIN_TRACING_V2=true` in `.env` sends full LangGraph super-step, tool-call, and retriever traces to your LangSmith project (`multi-source-agentic-rag`). [`fetch_langsmith_stats()`](src/observability/langsmith_utils.py) queries the LangSmith API for live `P50`, `P95`, mean latency, and run success rates.
+- **Remote Tracing**: Setting `LANGCHAIN_API_KEY` and `LANGCHAIN_TRACING_V2=true` in `.env` sends full LangGraph super-step, tool-call, and retriever traces to your LangSmith project (`multi-source-agentic-rag`). [`fetch_langsmith_stats()`](src/observability/langsmith_utils.py) queries LangSmith live (verified at **33 traced runs**, **`3.966s` P50 latency**, **`90.9%` success rate** across mixed evaluation and multi-tool agent runs).
 - **Local SQLite Telemetry**: Every turn—whether LangSmith is enabled or running offline—is also logged to `data/checkpoints/telemetry.db` via `TelemetryTracker`, surfacing live `P50` / `P95` latency and tool-selection distributions directly inside the Streamlit dashboard.
 
 ---
@@ -95,8 +96,8 @@ Running [`scripts/run_evaluation.py`](scripts/run_evaluation.py) benchmarks all 
 
 | Component | Implementation | Rationale |
 |---|---|---|
-| **Agent Loop** | Cyclic `StateGraph` (`START → agent → tools → agent`) | Allows multi-step tool chaining (e.g., fetch financial metric → compute YoY % via `calculator`) before generating the final answer. |
-| **LLM Backbone** | `ChatGroq(model="openai/gpt-oss-120b")` | Fast tool-calling inference via Groq LPU hardware keeps end-to-end multi-step agent latency low. |
+| **Agent Loop** | Cyclic `StateGraph` (`START → agent → tools → agent`) | Allows multi-step tool chaining (e.g., fetch financial metric → compute % share via `calculator` + live `stock_price`) before generating the final answer. |
+| **LLM Backbone + Fallback** | `ChatGroq(model="openai/gpt-oss-120b")` + `GROQ_FALLBACK_MODEL=openai/gpt-oss-20b` | Fast tool-calling inference via Groq LPU hardware, with automatic fallback if the primary model hits free-tier daily token limits (`429`). |
 | **Hybrid Fusion** | Weighted Reciprocal Rank Fusion (`k=60`, `0.55` dense / `0.45` sparse) | RRF is scale-invariant—unlike raw score averaging, it cleanly combines unbounded BM25 scores with bounded Chroma cosine similarities. |
 | **Reranking Stage** | `cross-encoder/ms-marco-MiniLM-L-6-v2` on top-12 candidates → top-4 | Running cross-attention over 12 candidates instead of the whole corpus delivers strong ranking precision with bounded CPU overhead. |
 | **Small-Corpus BM25 Guard** | Overlap fallback in `BM25Store.search` | Standard `BM25Okapi` IDF drops to `≤ 0` when a term appears in ≥50% of a tiny corpus; an overlap tie-breaker keeps exact keyword matching reliable at any scale. |
