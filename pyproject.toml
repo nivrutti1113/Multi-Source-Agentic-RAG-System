@@ -7,7 +7,7 @@ name = "multi-source-agentic-rag"
 version = "1.0.0"
 description = "Multi-Source Agentic RAG System powered by LangGraph, Groq GPT-OSS 120B, Hybrid ChromaDB+BM25+Cross-Encoder retrieval, SQLite memory, RAGAS, and LangSmith."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "langgraph>=0.3.0",
     "langgraph-checkpoint-sqlite>=2.0.0",

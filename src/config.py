@@ -13,6 +13,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(PROJECT_ROOT / ".env", override=False)
+# Avoid flaky Xet CAS reconstruction errors on Windows networks unless explicitly enabled
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 
 RetrievalMode = Literal["similarity", "hybrid", "hybrid_rerank"]
 

@@ -11,6 +11,18 @@ A production-structured **Multi-Source Agentic RAG** system built with **LangGra
 
 ---
 
+## Interface Preview
+
+### Agentic Chat & Persistent SQLite Threads
+![Multi-Source Agentic RAG Chat UI](docs/assets/streamlit_chat_ui.png)
+
+### 3-Stage Retrieval Comparison & Telemetry Dashboard
+![3-Stage RAGAS Evaluation Dashboard](docs/assets/streamlit_eval_dashboard.png)
+
+*(Each assistant turn in `app.py` also includes an expandable **Execution Trace** panel showing which tools were invoked, their arguments, retrieved chunks, dense/RRF/cross-encoder scores, and turn latency.)*
+
+---
+
 ## Why This Architecture?
 
 Standard vector-only RAG pipelines break down quickly on real user workflows:
@@ -53,6 +65,32 @@ flowchart TD
 
 ---
 
+## Evaluation Results (`similarity` vs `hybrid` vs `hybrid_rerank`)
+
+The evaluation suite in [`data/eval/eval_dataset.json`](data/eval/eval_dataset.json) contains **8 golden QA pairs** grounded across **3 sample enterprise documents** (`13` indexed chunks in `data/documents/`).
+
+Running [`scripts/run_evaluation.py`](scripts/run_evaluation.py) benchmarks all three retrieval stages sequentially and writes reproducible artifacts to [`reports/ragas_comparison.md`](reports/ragas_comparison.md) and [`reports/ragas_comparison.json`](reports/ragas_comparison.json).
+
+### Current Measured Results (Offline Retrieval Benchmark — 8 Golden QA Pairs)
+
+| Stage | Context Precision | Context Recall | Faithfulness | Answer Relevancy | Source Hit@k | Term Recall | MRR | Avg Retrieval (ms) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `similarity` | N/A (offline) | N/A (offline) | N/A (offline) | N/A (offline) | 1.000 | 1.000 | 0.938 | 151.04 |
+| `hybrid` | N/A (offline) | N/A (offline) | N/A (offline) | N/A (offline) | 1.000 | 1.000 | 0.938 | 130.31 |
+| `hybrid_rerank` | N/A (offline) | N/A (offline) | N/A (offline) | N/A (offline) | 1.000 | 1.000 | **1.000** | 4778.75 |
+
+- **Key observation**: Adding cross-encoder reranking (`cross-encoder/ms-marco-MiniLM-L-6-v2`) pushed **MRR from `0.938` to `1.000`** across all 8 questions (ranking the exact ground-truth source chunk at rank 1 on every query).
+- **Full LLM-judged RAGAS scores**: The `Context Precision`, `Context Recall`, `Faithfulness`, and `Answer Relevancy` columns require a live Groq API key (`GROQ_API_KEY`). Run `python scripts/run_evaluation.py` with `GROQ_API_KEY` set in `.env` to compute and overwrite `reports/ragas_comparison.md` with full RAGAS scores.
+
+---
+
+## LangSmith Observability & Telemetry
+
+- **Remote Tracing**: Setting `LANGCHAIN_API_KEY` and `LANGCHAIN_TRACING_V2=true` in `.env` sends full LangGraph super-step, tool-call, and retriever traces to your LangSmith project (`multi-source-agentic-rag`). [`fetch_langsmith_stats()`](src/observability/langsmith_utils.py) queries the LangSmith API for live `P50`, `P95`, mean latency, and run success rates.
+- **Local SQLite Telemetry**: Every turn—whether LangSmith is enabled or running offline—is also logged to `data/checkpoints/telemetry.db` via `TelemetryTracker`, surfacing live `P50` / `P95` latency and tool-selection distributions directly inside the Streamlit dashboard.
+
+---
+
 ## Key Engineering Decisions
 
 | Component | Implementation | Rationale |
@@ -60,11 +98,10 @@ flowchart TD
 | **Agent Loop** | Cyclic `StateGraph` (`START → agent → tools → agent`) | Allows multi-step tool chaining (e.g., fetch financial metric → compute YoY % via `calculator`) before generating the final answer. |
 | **LLM Backbone** | `ChatGroq(model="openai/gpt-oss-120b")` | Fast tool-calling inference via Groq LPU hardware keeps end-to-end multi-step agent latency low. |
 | **Hybrid Fusion** | Weighted Reciprocal Rank Fusion (`k=60`, `0.55` dense / `0.45` sparse) | RRF is scale-invariant—unlike raw score averaging, it cleanly combines unbounded BM25 scores with bounded Chroma cosine similarities. |
-| **Reranking Stage** | `cross-encoder/ms-marco-MiniLM-L-6-v2` on top-12 candidates → top-4 | Running cross-attention over 12 candidates instead of the whole corpus delivers strong ranking precision with minimal CPU overhead. |
+| **Reranking Stage** | `cross-encoder/ms-marco-MiniLM-L-6-v2` on top-12 candidates → top-4 | Running cross-attention over 12 candidates instead of the whole corpus delivers strong ranking precision with bounded CPU overhead. |
 | **Small-Corpus BM25 Guard** | Overlap fallback in `BM25Store.search` | Standard `BM25Okapi` IDF drops to `≤ 0` when a term appears in ≥50% of a tiny corpus; an overlap tie-breaker keeps exact keyword matching reliable at any scale. |
 | **Math Safety** | Python `ast.parse(..., mode="eval")` whitelist | Evaluates arithmetic, powers, logs, and trig functions deterministically with zero `eval()` code-injection risk. |
 | **Conversational Memory** | `langgraph-checkpoint-sqlite` (`SqliteSaver`) + `SessionStore` | Separates raw LangGraph graph state (`checkpoints`/`writes`) from lightweight UI thread metadata (title, timestamps, message count). |
-| **Observability** | LangSmith (`LANGCHAIN_TRACING_V2`) + `TelemetryTracker` | Sends full distributed spans to LangSmith when configured while persisting local P50/P95 latency and tool-selection counts in SQLite. |
 
 ---
 
@@ -74,13 +111,17 @@ flowchart TD
 Multi-RAG/
 ├── app.py                              # Streamlit UI (Chat, Execution Traces, RAGAS & Telemetry Dashboard)
 ├── pyproject.toml                      # Project metadata & pytest configuration
-├── requirements.txt                    # Pinned minimum dependency bounds
+├── requirements.txt                      # Minimum dependency versions
 ├── .env.example                        # Environment template (Groq, LangSmith, Tavily, retrieval params)
+├── docs/
+│   └── assets/                         # UI screenshots embedded in README
 ├── data/
 │   ├── documents/                      # Sample enterprise corpus (RAG spec, Q4 financials, security SLA)
 │   └── eval/
-│       └── eval_dataset.json           # Golden QA pairs with ground-truth answers & expected sources
-├── reports/                            # Output directory for JSON & Markdown evaluation comparisons
+│       └── eval_dataset.json           # 8 golden QA pairs with ground-truth answers & expected sources
+├── reports/
+│   ├── ragas_comparison.json           # Machine-readable 3-stage evaluation results
+│   └── ragas_comparison.md             # Markdown 3-stage comparison table
 ├── scripts/
 │   ├── cli.py                          # Interactive Rich terminal chatbot with thread switching
 │   ├── ingest.py                       # Document loader, chunker & dual ChromaDB/BM25 indexer
@@ -114,9 +155,7 @@ Multi-RAG/
 
 ## Getting Started
 
-### 1. Set Up Python Environment
-
-Python **3.11 or 3.12** is recommended (`uv` handles environment creation cleanly):
+### 1. Set Up Python 3.12+ Environment
 
 ```bash
 git clone https://github.com/nivrutti1113/Multi-Source-Agentic-RAG-System.git
@@ -149,7 +188,7 @@ Update `.env`:
 
 ### 3. Ingest the Knowledge Base
 
-The repo includes a sample enterprise corpus in `data/documents/` (architecture specs, Q4 financial report, and security SLA policy). Index them into ChromaDB and BM25:
+Index the 3 sample documents in `data/documents/` into ChromaDB and BM25:
 
 ```bash
 python scripts/ingest.py
@@ -167,12 +206,6 @@ To index your own files, drop `.pdf`, `.md`, `.txt`, or `.csv` files into `data/
 streamlit run app.py
 ```
 
-Features inside the UI:
-- **Persistent SQLite Threads**: Create, switch, or delete threads from the sidebar; full conversation state reloads cleanly across restarts.
-- **Live Retrieval Strategy Switching**: Toggle between `hybrid_rerank`, `hybrid`, and `similarity` per turn to inspect retrieval differences.
-- **Execution Trace Expander**: Inspect every tool called (`document_search`, `web_search`, `wikipedia_search`, `stock_price`, `calculator`), arguments passed, chunk provenance, dense/RRF/rerank scores, and end-to-end turn latency.
-- **Evaluation & Telemetry Tab**: Run 3-stage evaluations, visualize metric charts, and monitor P50/P95 latency from LangSmith and local SQLite telemetry.
-
 ### Option B: Interactive Terminal CLI
 
 ```bash
@@ -185,35 +218,25 @@ In-chat commands:
 - `/history` — print checkpointed messages for the current thread
 - `/quit` — exit
 
----
-
-## 3-Stage RAGAS Evaluation
-
-`scripts/run_evaluation.py` benchmarks the retrieval pipeline across all three configurations (`similarity`, `hybrid`, and `hybrid_rerank`) against `data/eval/eval_dataset.json`:
+### Running the 3-Stage Evaluation
 
 ```bash
-# Full RAGAS evaluation (Context Precision, Context Recall, Faithfulness, Answer Relevancy)
-# Requires GROQ_API_KEY
+# Full RAGAS evaluation (requires GROQ_API_KEY)
 python scripts/run_evaluation.py
 
-# Fast offline retrieval diagnostics (Source Hit@k, Term Recall, MRR, retrieval latency)
-# Runs locally with zero API calls
+# Fast offline retrieval diagnostics (zero API calls)
 python scripts/run_evaluation.py --retrieval-only
 ```
-
-Generated comparison tables are written to:
-- `reports/ragas_comparison.json`
-- `reports/ragas_comparison.md`
 
 ---
 
 ## Testing & Verification
 
-The test suite uses deterministic test embeddings, a lightweight mock reranker, and a mock tool-routing LLM so every core behavior—AST math safety, document chunking, BM25 persistence, 3-stage hybrid retrieval, SQLite thread persistence across fresh agent instances, P50/P95 telemetry aggregation, and 3-stage evaluation reporting—can be verified offline:
-
 ```bash
 pytest -v
 ```
+
+All 15 unit and integration tests cover AST math safety, document chunking, BM25 persistence, 3-stage hybrid retrieval, SQLite thread persistence across fresh agent instances, P50/P95 telemetry aggregation, and 3-stage evaluation reporting.
 
 ---
 
