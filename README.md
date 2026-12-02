@@ -154,9 +154,11 @@ Multi-RAG/
 
 ---
 
-## Getting Started
+## Getting Started (Zero External DB Setup)
 
-### 1. Set Up Python 3.12+ Environment
+Everything—ChromaDB vectors (`data/chroma_db/`), BM25 sparse index, and SQLite memory/telemetry (`data/checkpoints/`)—runs embedded out of the box. No external Postgres, Redis, or Docker server is required.
+
+### 1. Clone & Set Up Python 3.12+ Environment
 
 ```bash
 git clone https://github.com/nivrutti1113/Multi-Source-Agentic-RAG-System.git
@@ -164,28 +166,32 @@ cd Multi-Source-Agentic-RAG-System
 
 uv venv --python 3.12 .venv
 
-# Windows PowerShell
+# Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
 
-# Linux / macOS
+# Linux / macOS:
 # source .venv/bin/activate
 
 uv pip install -r requirements.txt
 ```
 
-### 2. Configure API Keys
+### 2. Configure API Keys (`.env`)
 
 ```bash
-cp .env.example .env
+# Windows PowerShell:
+Copy-Item .env.example .env
+
+# Linux / macOS:
+# cp .env.example .env
 ```
 
-Update `.env`:
+Open `.env` and add your keys (`GROQ_API_KEY` is free at [console.groq.com/keys](https://console.groq.com/keys)):
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `GROQ_API_KEY` | Yes (live chat & RAGAS judge) | Authenticates `openai/gpt-oss-120b` via Groq |
-| `LANGCHAIN_API_KEY` | Optional | Enables LangSmith remote trace & latency analytics |
-| `TAVILY_API_KEY` | Optional | Uses Tavily for web search (falls back to DuckDuckGo automatically if blank) |
+| `GROQ_API_KEY` | Yes (live chat & RAGAS judge) | Authenticates `openai/gpt-oss-120b` via Groq (with `openai/gpt-oss-20b` fallback) |
+| `LANGCHAIN_API_KEY` | Optional | Enables LangSmith remote trace & latency analytics (free at [smith.langchain.com](https://smith.langchain.com)) |
+| `TAVILY_API_KEY` | Optional | Uses Tavily for web search (falls back to free DuckDuckGo automatically if blank) |
 
 ### 3. Ingest the Knowledge Base
 
@@ -195,17 +201,31 @@ Index the 3 sample documents in `data/documents/` into ChromaDB and BM25:
 python scripts/ingest.py
 ```
 
-To index your own files, drop `.pdf`, `.md`, `.txt`, or `.csv` files into `data/documents/` (or upload directly through the Streamlit sidebar) and re-run ingestion.
+To use your own documents, drop `.pdf`, `.md`, `.txt`, or `.csv` files into `data/documents/` (or upload them directly in the Streamlit sidebar) and re-run ingestion.
 
 ---
 
-## Running the Application
+## How to Run & Use
 
-### Option A: Streamlit Web Interface
+### Option A: Streamlit Web App (Recommended)
 
 ```bash
 streamlit run app.py
 ```
+
+Open the local URL printed in the terminal (usually `http://localhost:8501`):
+
+1. **Chat Across Multiple Sources**: Ask a question in the **Agentic Chat** tab—the LangGraph agent automatically selects and chains the right tools.
+2. **Inspect Execution Traces**: Expand `🔎 Execution Trace` under any reply to inspect which tools ran, arguments passed, retrieved document chunks, dense/RRF/cross-encoder scores, and latency.
+3. **Upload Custom Documents**: Use the sidebar uploader (`PDF, MD, TXT, CSV`) and click **Save & Ingest Uploads** to query your own files immediately.
+4. **Switch Retrieval Mode or Thread**: Toggle `hybrid_rerank` / `hybrid` / `similarity` or create/switch persistent SQLite threads from the sidebar (conversations survive restarts).
+5. **View Benchmarks & Telemetry**: Switch to the **RAGAS Evaluation & LangSmith Telemetry** tab to run evaluations, view charts, and inspect P50/P95 latency.
+
+#### Example Prompts to Try
+- **Internal Docs + Math**: *"What was Aurora Cloud Corp's FY2025 total revenue, and what percentage came from AUR-RAG-PRO?"*
+- **Docs + Live Stock + Math**: *"What was Aurora Cloud Corp's FY2025 revenue, what is NVDA's current stock price, and how many NVDA shares equal $10,000?"*
+- **Wikipedia + Web Search**: *"Summarize Reciprocal Rank Fusion from Wikipedia and find recent benchmarks comparing BM25 + dense retrieval."*
+- **Security Policy Lookup**: *"What is the SEV-1 incident acknowledgment SLA and SQLite retention policy?"*
 
 ### Option B: Interactive Terminal CLI
 
