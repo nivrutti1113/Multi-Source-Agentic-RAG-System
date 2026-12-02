@@ -1,0 +1,257 @@
+"""LangGraph StateGraph agent with Groq GPT-OSS 120B, 5 autonomous tools, LangSmith tracing, and SQLite memory."""
+
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass, field
+from typing import Any
+
+from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
+from langchain_core.tools import BaseTool
+from langchain_groq import ChatGroq
+from langgraph.graph import END, START, StateGraph
+from langgraph.prebuilt import ToolNode, tools_condition
+
+from src.agent.prompts import SYSTEM_PROMPT
+from src.agent.state import AgentState
+from src.config import RetrievalMode, Settings
+from src.memory.session_store import SessionStore, create_sqlite_checkpointer
+from src.observability.langsmith_utils import TelemetryTracker, configure_langsmith
+from src.retrieval.hybrid_retriever import HybridRetriever, RetrievedChunk
+from src.tools.calculator import calculator
+from src.tools.document_tool import create_document_search_tool, set_retrieval_context
+from src.tools.stock_tool import stock_price
+from src.tools.web_search_tool import web_search
+from src.tools.wikipedia_tool import wikipedia_search
+
+
+@dataclass(slots=True)
+class ToolCallDetail:
+    """Captured metadata for a single tool invocation during an agent turn."""
+
+    tool_name: str
+    args: dict[str, Any]
+    output_preview: str
+
+
+@dataclass(slots=True)
+class AgentResponse:
+    """Structured response returned after an agent turn."""
+
+    answer: str
+    thread_id: str
+    retrieval_mode: str
+    tools_used: list[str] = field(default_factory=list)
+    tool_calls_detail: list[ToolCallDetail] = field(default_factory=list)
+    retrieved_chunks: list[RetrievedChunk] = field(default_factory=list)
+    latency_seconds: float = 0.0
+    model_name: str = ""
+    langsmith_enabled: bool = False
+
+
+class MultiSourceAgenticRAG:
+    """End-to-end LangGraph multi-source agentic RAG system with SQLite persistence."""
+
+    def __init__(
+        self,
+        settings: Settings,
+        retriever: HybridRetriever | None = None,
+        llm: BaseChatModel | None = None,
+        extra_tools: list[BaseTool] | None = None,
+    ) -> None:
+        self.settings = settings
+        self.langsmith_status = configure_langsmith(settings)
+        self.retriever = retriever or HybridRetriever(settings=settings)
+
+        db_path = settings.resolve_path(settings.sqlite_db_path)
+        telemetry_path = settings.resolve_path(settings.telemetry_db_path)
+        self.sqlite_db_path = db_path
+        self.session_store = SessionStore(db_path=db_path)
+        self.telemetry = TelemetryTracker(db_path=telemetry_path)
+
+        self.document_tool = create_document_search_tool(
+            retriever=self.retriever,
+            mode_resolver=lambda: self.settings.retrieval_mode,
+        )
+        self.tools: list[BaseTool] = [
+            self.document_tool,
+            web_search,
+            wikipedia_search,
+            stock_price,
+            calculator,
+        ]
+        if extra_tools:
+            self.tools.extend(extra_tools)
+
+        self._custom_llm = llm
+        self._bound_llm: Any = None
+
+    def _get_llm(self) -> BaseChatModel:
+        if self._custom_llm is not None:
+            return self._custom_llm
+        if not self.settings.groq_api_key:
+            raise ValueError(
+                "GROQ_API_KEY is not set. Add it to your .env file or environment before chatting."
+            )
+        return ChatGroq(
+            model=self.settings.groq_model,
+            temperature=self.settings.groq_temperature,
+            api_key=self.settings.groq_api_key,
+        )
+
+    def _get_bound_llm(self) -> Any:
+        if self._bound_llm is None:
+            llm = self._get_llm()
+            self._bound_llm = llm.bind_tools(self.tools)
+        return self._bound_llm
+
+    def _build_graph(self, checkpointer: Any) -> Any:
+        bound_llm = self._get_bound_llm()
+
+        def agent_node(state: AgentState) -> dict[str, Any]:
+            messages = list(state["messages"])
+            if not messages or not isinstance(messages[0], SystemMessage):
+                messages = [SystemMessage(content=SYSTEM_PROMPT), *messages]
+            response = bound_llm.invoke(messages)
+            return {"messages": [response]}
+
+        tool_node = ToolNode(self.tools)
+
+        builder = StateGraph(AgentState)
+        builder.add_node("agent", agent_node)
+        builder.add_node("tools", tool_node)
+        builder.add_edge(START, "agent")
+        builder.add_conditional_edges("agent", tools_condition)
+        builder.add_edge("tools", "agent")
+
+        return builder.compile(checkpointer=checkpointer)
+
+    def chat(
+        self,
+        query: str,
+        thread_id: str = "default",
+        retrieval_mode: RetrievalMode | None = None,
+    ) -> AgentResponse:
+        """Invoke the LangGraph agent for one user turn with persistent SQLite memory."""
+        active_mode: RetrievalMode = retrieval_mode or self.settings.retrieval_mode
+        captured_chunks = set_retrieval_context(active_mode)
+        self.session_store.ensure_thread(thread_id)
+
+        start_time = time.perf_counter()
+        success = True
+        tools_used: list[str] = []
+        tool_calls_detail: list[ToolCallDetail] = []
+        answer = ""
+
+        config: dict[str, Any] = {
+            "configurable": {"thread_id": thread_id},
+            "tags": ["multi-source-agentic-rag", f"mode:{active_mode}"],
+            "metadata": {
+                "thread_id": thread_id,
+                "retrieval_mode": active_mode,
+                "model": self.settings.groq_model,
+            },
+            "run_name": "MultiSourceAgenticRAG",
+        }
+
+        try:
+            with create_sqlite_checkpointer(self.sqlite_db_path) as checkpointer:
+                graph = self._build_graph(checkpointer)
+                pre_state = graph.get_state({"configurable": {"thread_id": thread_id}})
+                prev_len = len(pre_state.values.get("messages", [])) if pre_state and pre_state.values else 0
+
+                result = graph.invoke(
+                    {
+                        "messages": [HumanMessage(content=query)],
+                        "retrieval_mode": active_mode,
+                    },
+                    config=config,
+                )
+
+                all_messages = result.get("messages", [])
+                new_messages = all_messages[prev_len:]
+
+                tool_outputs_by_id: dict[str, str] = {}
+                for msg in new_messages:
+                    if isinstance(msg, ToolMessage):
+                        tool_outputs_by_id[msg.tool_call_id] = str(msg.content)
+
+                for msg in new_messages:
+                    if isinstance(msg, AIMessage) and getattr(msg, "tool_calls", None):
+                        for tc in msg.tool_calls:
+                            t_name = tc.get("name", "unknown")
+                            if t_name not in tools_used:
+                                tools_used.append(t_name)
+                            tc_id = tc.get("id", "")
+                            raw_out = tool_outputs_by_id.get(tc_id, "")
+                            preview = raw_out[:500] + ("..." if len(raw_out) > 500 else "")
+                            tool_calls_detail.append(
+                                ToolCallDetail(
+                                    tool_name=t_name,
+                                    args=dict(tc.get("args", {})),
+                                    output_preview=preview,
+                                )
+                            )
+
+                for msg in reversed(new_messages):
+                    if isinstance(msg, AIMessage) and msg.content:
+                        answer = (
+                            msg.content
+                            if isinstance(msg.content, str)
+                            else str(msg.content)
+                        )
+                        break
+
+            self.session_store.touch_thread(
+                thread_id=thread_id,
+                user_query=query,
+                increment_messages=2,
+            )
+        except Exception:
+            success = False
+            raise
+        finally:
+            latency = time.perf_counter() - start_time
+            self.telemetry.record_run(
+                thread_id=thread_id,
+                retrieval_mode=active_mode,
+                model_name=self.settings.groq_model,
+                latency_seconds=latency,
+                tools_used=tools_used,
+                success=success,
+            )
+
+        return AgentResponse(
+            answer=answer,
+            thread_id=thread_id,
+            retrieval_mode=active_mode,
+            tools_used=tools_used,
+            tool_calls_detail=tool_calls_detail,
+            retrieved_chunks=captured_chunks,
+            latency_seconds=round(latency, 3),
+            model_name=self.settings.groq_model,
+            langsmith_enabled=bool(self.langsmith_status.get("enabled")),
+        )
+
+    def get_history(self, thread_id: str) -> list[dict[str, str]]:
+        """Retrieve persisted user/assistant conversation turns for a thread from SQLite."""
+        with create_sqlite_checkpointer(self.sqlite_db_path) as checkpointer:
+            # Build graph structure without needing Groq API key just to inspect checkpointed state
+            builder = StateGraph(AgentState)
+            builder.add_node("agent", lambda s: s)
+            builder.add_edge(START, "agent")
+            builder.add_edge("agent", END)
+            graph = builder.compile(checkpointer=checkpointer)
+            snapshot = graph.get_state({"configurable": {"thread_id": thread_id}})
+
+        if not snapshot or not snapshot.values:
+            return []
+
+        history: list[dict[str, str]] = []
+        for msg in snapshot.values.get("messages", []):
+            if isinstance(msg, HumanMessage):
+                history.append({"role": "user", "content": str(msg.content)})
+            elif isinstance(msg, AIMessage) and msg.content and not getattr(msg, "tool_calls", None):
+                history.append({"role": "assistant", "content": str(msg.content)})
+        return history

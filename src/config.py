@@ -1,0 +1,115 @@
+"""Centralized configuration for the Multi-Source Agentic RAG System."""
+
+from __future__ import annotations
+
+import os
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from dotenv import load_dotenv
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(PROJECT_ROOT / ".env", override=False)
+
+RetrievalMode = Literal["similarity", "hybrid", "hybrid_rerank"]
+
+
+class Settings(BaseSettings):
+    """Application settings loaded from environment variables and `.env`."""
+
+    model_config = SettingsConfigDict(
+        env_file=str(PROJECT_ROOT / ".env"),
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    # LLM / Groq
+    groq_api_key: str = Field(default="", alias="GROQ_API_KEY")
+    groq_model: str = Field(default="openai/gpt-oss-120b", alias="GROQ_MODEL")
+    groq_eval_model: str = Field(default="openai/gpt-oss-120b", alias="GROQ_EVAL_MODEL")
+    groq_temperature: float = Field(default=0.1, alias="GROQ_TEMPERATURE")
+
+    # Web Search
+    tavily_api_key: str = Field(default="", alias="TAVILY_API_KEY")
+
+    # LangSmith
+    langchain_tracing_v2: str = Field(default="true", alias="LANGCHAIN_TRACING_V2")
+    langchain_api_key: str = Field(default="", alias="LANGCHAIN_API_KEY")
+    langchain_project: str = Field(
+        default="multi-source-agentic-rag", alias="LANGCHAIN_PROJECT"
+    )
+    langchain_endpoint: str = Field(
+        default="https://api.smith.langchain.com", alias="LANGCHAIN_ENDPOINT"
+    )
+
+    # Embeddings & Cross-Encoder
+    embedding_model: str = Field(
+        default="BAAI/bge-small-en-v1.5", alias="EMBEDDING_MODEL"
+    )
+    cross_encoder_model: str = Field(
+        default="cross-encoder/ms-marco-MiniLM-L-6-v2", alias="CROSS_ENCODER_MODEL"
+    )
+
+    # Storage paths
+    chroma_persist_dir: Path = Field(
+        default=PROJECT_ROOT / "data" / "chroma_db", alias="CHROMA_PERSIST_DIR"
+    )
+    chroma_collection_name: str = Field(
+        default="multi_source_rag_docs", alias="CHROMA_COLLECTION_NAME"
+    )
+    documents_dir: Path = Field(
+        default=PROJECT_ROOT / "data" / "documents", alias="DOCUMENTS_DIR"
+    )
+    sqlite_db_path: Path = Field(
+        default=PROJECT_ROOT / "data" / "checkpoints" / "conversations.db",
+        alias="SQLITE_DB_PATH",
+    )
+    telemetry_db_path: Path = Field(
+        default=PROJECT_ROOT / "data" / "checkpoints" / "telemetry.db",
+        alias="TELEMETRY_DB_PATH",
+    )
+
+    # Retrieval tuning
+    chunk_size: int = Field(default=800, alias="CHUNK_SIZE")
+    chunk_overlap: int = Field(default=150, alias="CHUNK_OVERLAP")
+    retrieval_mode: RetrievalMode = Field(default="hybrid_rerank", alias="RETRIEVAL_MODE")
+    retrieval_candidate_k: int = Field(default=12, alias="RETRIEVAL_CANDIDATE_K")
+    retrieval_final_k: int = Field(default=4, alias="RETRIEVAL_FINAL_K")
+    rrf_k: int = Field(default=60, alias="RRF_K")
+    dense_weight: float = Field(default=0.55, alias="DENSE_WEIGHT")
+    sparse_weight: float = Field(default=0.45, alias="SPARSE_WEIGHT")
+
+    def resolve_path(self, path: Path) -> Path:
+        """Resolve relative paths against the project root."""
+        return path if path.is_absolute() else (PROJECT_ROOT / path).resolve()
+
+    def ensure_directories(self) -> None:
+        """Create required local storage directories if they do not exist."""
+        self.resolve_path(self.chroma_persist_dir).mkdir(parents=True, exist_ok=True)
+        self.resolve_path(self.documents_dir).mkdir(parents=True, exist_ok=True)
+        self.resolve_path(self.sqlite_db_path).parent.mkdir(parents=True, exist_ok=True)
+        self.resolve_path(self.telemetry_db_path).parent.mkdir(parents=True, exist_ok=True)
+        (PROJECT_ROOT / "reports").mkdir(parents=True, exist_ok=True)
+
+    def configure_langsmith_env(self) -> bool:
+        """Propagate LangSmith settings into process environment variables."""
+        if not self.langchain_api_key:
+            os.environ["LANGCHAIN_TRACING_V2"] = "false"
+            return False
+
+        os.environ["LANGCHAIN_TRACING_V2"] = self.langchain_tracing_v2
+        os.environ["LANGCHAIN_API_KEY"] = self.langchain_api_key
+        os.environ["LANGCHAIN_PROJECT"] = self.langchain_project
+        os.environ["LANGCHAIN_ENDPOINT"] = self.langchain_endpoint
+        return self.langchain_tracing_v2.lower() == "true"
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    """Return cached Settings instance with directories initialized."""
+    settings = Settings()
+    settings.ensure_directories()
+    return settings

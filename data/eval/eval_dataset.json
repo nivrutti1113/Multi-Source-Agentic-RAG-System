@@ -1,0 +1,58 @@
+[
+  {
+    "id": "eval-01",
+    "user_input": "What embedding model and cross-encoder reranker are used in the three-stage hybrid retrieval pipeline?",
+    "reference": "The pipeline uses BAAI/bge-small-en-v1.5 normalized embeddings (384 dimensions) in ChromaDB and cross-encoder/ms-marco-MiniLM-L-6-v2 for cross-encoder reranking.",
+    "expected_source": "rag_architecture_spec.md",
+    "expected_terms": ["BAAI/bge-small-en-v1.5", "ms-marco-MiniLM-L-6-v2"]
+  },
+  {
+    "id": "eval-02",
+    "user_input": "What are the RRF smoothing constant and dense/sparse weights used in the hybrid retrieval stage?",
+    "reference": "The hybrid retrieval stage fuses ChromaDB dense search and BM25Okapi sparse search using Reciprocal Rank Fusion (RRF) with smoothing constant k=60, dense weight 0.55, and sparse weight 0.45.",
+    "expected_source": "rag_architecture_spec.md",
+    "expected_terms": ["k=60", "0.55", "0.45"]
+  },
+  {
+    "id": "eval-03",
+    "user_input": "What was Aurora Cloud Corp's FY2025 total revenue and Q4 FY2025 revenue?",
+    "reference": "Aurora Cloud Corp reported FY2025 total revenue of $412.8 million (up 34.6% YoY) and Q4 FY2025 revenue of $118.4 million (up 38.2% YoY).",
+    "expected_source": "aurora_q4_financial_report.md",
+    "expected_terms": ["412.8 million", "118.4 million"]
+  },
+  {
+    "id": "eval-04",
+    "user_input": "How much revenue did the AUR-RAG-PRO product line generate in FY2025 and how many enterprise accounts adopted it?",
+    "reference": "AUR-RAG-PRO generated $198.4 million in FY2025 revenue (48.1% of total revenue) and was adopted by 1,420 enterprise accounts, including 64 Fortune 500 deployments.",
+    "expected_source": "aurora_q4_financial_report.md",
+    "expected_terms": ["AUR-RAG-PRO", "198.4 million", "1,420"]
+  },
+  {
+    "id": "eval-05",
+    "user_input": "What is the SEV-1 incident acknowledgment time, mitigation target, and uptime SLA commitment?",
+    "reference": "For SEV-1 incidents, Aurora commits to a 15-minute initial acknowledgment, a 1-hour mitigation target, and a 99.95% uptime SLA commitment.",
+    "expected_source": "security_and_compliance_policy.md",
+    "expected_terms": ["SEV-1", "15-minute", "99.95%"]
+  },
+  {
+    "id": "eval-06",
+    "user_input": "How long are inactive SQLite conversation thread checkpoints retained before automatic purge?",
+    "reference": "Thread checkpoints stored in conversations.db are subject to a 90-day automatic purge policy for inactive threads unless flagged for legal hold.",
+    "expected_source": "security_and_compliance_policy.md",
+    "expected_terms": ["90-day", "conversations.db"]
+  },
+  {
+    "id": "eval-07",
+    "user_input": "What chunk size, chunk overlap, candidate k, and final reranked k are configured in the retrieval spec?",
+    "reference": "Document ingestion uses chunk_size=800 characters and chunk_overlap=150 characters; hybrid retrieval fetches candidate_k=12 candidates and the cross-encoder selects the top-4 chunks.",
+    "expected_source": "rag_architecture_spec.md",
+    "expected_terms": ["chunk_size=800", "chunk_overlap=150", "top-4"]
+  },
+  {
+    "id": "eval-08",
+    "user_input": "What is Aurora Cloud Corp's FY2026 revenue guidance and target Non-GAAP Gross Margin?",
+    "reference": "Management projects FY2026 total revenue between $540.0 million and $555.0 million, with a target Non-GAAP Gross Margin of 80.0%.",
+    "expected_source": "aurora_q4_financial_report.md",
+    "expected_terms": ["540.0 million", "555.0 million", "80.0%"]
+  }
+]
