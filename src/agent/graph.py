@@ -114,13 +114,61 @@ class MultiSourceAgenticRAG:
             return None
         return self._get_llm(model_override=fallback).bind_tools(self.tools)
 
+    def _indexed_sources_summary(self) -> str:
+        sources = sorted(
+            {
+                str(doc.metadata.get("source"))
+                for doc in self.retriever.bm25_store.documents
+                if doc.metadata.get("source")
+            }
+        )
+        return ", ".join(sources) if sources else "None currently indexed"
+
+    @staticmethod
+    def _window_messages(
+        messages: list[Any], max_chars: int = 12000, max_turns: int = 6
+    ) -> list[Any]:
+        """Keep recent whole Human->Assistant turns within Groq's 8K TPM window without splitting tool calls."""
+        # Group into turn slices starting at each HumanMessage
+        turns: list[list[Any]] = []
+        current: list[Any] = []
+        for msg in messages:
+            if isinstance(msg, SystemMessage):
+                continue
+            if isinstance(msg, HumanMessage) and current:
+                turns.append(current)
+                current = [msg]
+            else:
+                current.append(msg)
+        if current:
+            turns.append(current)
+
+        selected: list[list[Any]] = []
+        total_chars = 0
+        for turn in reversed(turns[-max_turns:]):
+            turn_chars = sum(len(str(getattr(m, "content", ""))) for m in turn)
+            if selected and (total_chars + turn_chars > max_chars):
+                break
+            selected.append(turn)
+            total_chars += turn_chars
+
+        selected.reverse()
+        flattened: list[Any] = []
+        for turn in selected:
+            flattened.extend(turn)
+        return flattened
+
     def _build_graph(self, checkpointer: Any) -> Any:
         bound_llm = self._get_bound_llm()
 
         def agent_node(state: AgentState) -> dict[str, Any]:
-            messages = list(state["messages"])
-            if not messages or not isinstance(messages[0], SystemMessage):
-                messages = [SystemMessage(content=SYSTEM_PROMPT), *messages]
+            system_text = (
+                f"{SYSTEM_PROMPT}\n\n"
+                f"Currently indexed local documents (always searchable via `document_search`): "
+                f"{self._indexed_sources_summary()}"
+            )
+            windowed = self._window_messages(list(state["messages"]))
+            messages = [SystemMessage(content=system_text), *windowed]
             try:
                 response = bound_llm.invoke(messages)
             except Exception as exc:

@@ -98,27 +98,67 @@ def main() -> None:
             ),
         )
 
-        st.caption(f"Indexed chunks: **{agent.retriever.collection_count()}**")
+        docs_dir = settings.resolve_path(settings.documents_dir)
+        docs_dir.mkdir(parents=True, exist_ok=True)
+        doc_files = sorted(
+            p.name
+            for p in docs_dir.rglob("*")
+            if p.is_file() and p.suffix.lower() in {".pdf", ".md", ".txt", ".csv"}
+        )
+
+        st.caption(
+            f"Indexed chunks: **{agent.retriever.collection_count()}** across **{len(doc_files)}** files"
+        )
+        with st.expander(f"📄 Knowledge Base Files ({len(doc_files)})", expanded=False):
+            if doc_files:
+                for fname in doc_files:
+                    st.caption(f"• `{fname}`")
+                sample_names = {
+                    "aurora_q4_financial_report.md",
+                    "rag_architecture_spec.md",
+                    "security_and_compliance_policy.md",
+                }
+                if any(f in sample_names for f in doc_files):
+                    if st.button("🧹 Remove Sample Docs", use_container_width=True):
+                        for sname in sample_names:
+                            spath = docs_dir / sname
+                            if spath.exists():
+                                spath.unlink()
+                        with st.spinner("Re-indexing remaining documents..."):
+                            agent.retriever.ingest_directory(reset=True)
+                        st.rerun()
+            else:
+                st.caption("No documents yet. Upload a PDF/MD/TXT/CSV below.")
 
         uploaded_files = st.file_uploader(
             "Upload Documents (PDF, MD, TXT, CSV)",
             type=["pdf", "md", "txt", "csv"],
             accept_multiple_files=True,
         )
-        if uploaded_files and st.button("📥 Save & Ingest Uploads", use_container_width=True):
-            docs_dir = settings.resolve_path(settings.documents_dir)
-            docs_dir.mkdir(parents=True, exist_ok=True)
-            for uf in uploaded_files:
-                dest = docs_dir / Path(uf.name).name
-                dest.write_bytes(uf.getvalue())
-            with st.spinner("Chunking and indexing documents into ChromaDB & BM25..."):
-                count = agent.retriever.ingest_directory(reset=True)
-            st.success(f"Re-indexed {count} chunks!")
+        if "ingested_upload_keys" not in st.session_state:
+            st.session_state.ingested_upload_keys = set()
+
+        if uploaded_files:
+            new_uploads = [
+                uf
+                for uf in uploaded_files
+                if f"{uf.name}:{uf.size}" not in st.session_state.ingested_upload_keys
+            ]
+            if new_uploads:
+                for uf in new_uploads:
+                    dest = docs_dir / Path(uf.name).name
+                    dest.write_bytes(uf.getvalue())
+                    st.session_state.ingested_upload_keys.add(f"{uf.name}:{uf.size}")
+                with st.spinner(f"Auto-indexing {len(new_uploads)} uploaded file(s) into ChromaDB & BM25..."):
+                    count = agent.retriever.ingest_directory(reset=True)
+                st.success(f"Auto-indexed {len(new_uploads)} file(s) ({count} total chunks)!")
+                st.rerun()
 
         if st.button("🔄 Re-index Knowledge Base", use_container_width=True):
             with st.spinner("Re-indexing data/documents..."):
                 count = agent.retriever.ingest_directory(reset=True)
             st.success(f"Indexed {count} chunks.")
+            st.rerun()
 
         st.divider()
 
