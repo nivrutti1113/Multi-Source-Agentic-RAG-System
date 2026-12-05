@@ -11,7 +11,6 @@ import streamlit as st
 
 from src.agent.graph import MultiSourceAgenticRAG
 from src.config import PROJECT_ROOT, RetrievalMode, get_settings
-from src.evaluation.ragas_eval import run_three_stage_evaluation
 from src.observability.langsmith_utils import fetch_langsmith_stats
 
 st.set_page_config(
@@ -214,6 +213,8 @@ def main() -> None:
         with btn_col1:
             if st.button("⚡ Run Offline Retrieval Diagnostics (3 Stages)", use_container_width=True):
                 with st.spinner("Running 3-stage deterministic retrieval diagnostics..."):
+                    from src.evaluation.ragas_eval import run_three_stage_evaluation
+
                     run_three_stage_evaluation(
                         settings=settings,
                         retriever=agent.retriever,
@@ -224,6 +225,8 @@ def main() -> None:
             if st.button("🧪 Run Full 3-Stage RAGAS Eval (Groq LLM)", use_container_width=True):
                 with st.spinner("Running full RAGAS evaluation across 3 retrieval pipelines..."):
                     try:
+                        from src.evaluation.ragas_eval import run_three_stage_evaluation
+
                         run_three_stage_evaluation(
                             settings=settings,
                             retriever=agent.retriever,

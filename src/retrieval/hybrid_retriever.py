@@ -4,17 +4,17 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
 
-from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
-from langchain_huggingface import HuggingFaceEmbeddings
-from sentence_transformers import CrossEncoder
 
 from src.config import RetrievalMode, Settings
 from src.retrieval.bm25_store import BM25Store
 from src.retrieval.ingest import load_and_split_directory
+
+if TYPE_CHECKING:
+    from langchain_chroma import Chroma
 
 
 class RerankerProtocol(Protocol):
@@ -60,21 +60,40 @@ class HybridRetriever:
     @property
     def embeddings(self) -> Embeddings:
         if self._embeddings is None:
-            self._embeddings = HuggingFaceEmbeddings(
-                model_name=self.settings.embedding_model,
-                encode_kwargs={"normalize_embeddings": True},
-            )
+            from langchain_huggingface import HuggingFaceEmbeddings
+
+            try:
+                self._embeddings = HuggingFaceEmbeddings(
+                    model_name=self.settings.embedding_model,
+                    model_kwargs={"local_files_only": True},
+                    encode_kwargs={"normalize_embeddings": True},
+                )
+            except Exception:
+                self._embeddings = HuggingFaceEmbeddings(
+                    model_name=self.settings.embedding_model,
+                    encode_kwargs={"normalize_embeddings": True},
+                )
         return self._embeddings
 
     @property
     def reranker(self) -> RerankerProtocol:
         if self._reranker is None:
-            self._reranker = CrossEncoder(self.settings.cross_encoder_model)
+            from sentence_transformers import CrossEncoder
+
+            try:
+                self._reranker = CrossEncoder(
+                    self.settings.cross_encoder_model,
+                    local_files_only=True,
+                )
+            except Exception:
+                self._reranker = CrossEncoder(self.settings.cross_encoder_model)
         return self._reranker
 
     @property
-    def vector_store(self) -> Chroma:
+    def vector_store(self) -> "Chroma":
         if self._vector_store is None:
+            from langchain_chroma import Chroma
+
             self._vector_store = Chroma(
                 collection_name=self.settings.chroma_collection_name,
                 embedding_function=self.embeddings,
@@ -84,9 +103,20 @@ class HybridRetriever:
         return self._vector_store
 
     def collection_count(self) -> int:
-        """Return the number of indexed chunks currently in ChromaDB."""
+        """Return indexed chunk count without eagerly loading PyTorch embeddings."""
+        if self._vector_store is not None:
+            try:
+                return int(self._vector_store._collection.count())
+            except Exception:
+                pass
+        if self.bm25_store.size > 0:
+            return self.bm25_store.size
         try:
-            return int(self.vector_store._collection.count())
+            import chromadb
+
+            client = chromadb.PersistentClient(path=str(self.persist_dir))
+            coll = client.get_or_create_collection(self.settings.chroma_collection_name)
+            return int(coll.count())
         except Exception:
             return self.bm25_store.size
 
