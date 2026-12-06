@@ -433,6 +433,8 @@ def _ensure_tenant_thread(db: Session, user: User, thread_id: str | None, query:
             if rec.tenant_id != user.tenant_id:
                 raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied to thread.")
             return rec
+        if "::" in thread_id and not thread_id.startswith(f"{user.tenant_id}::"):
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied to thread.")
     tid = thread_id or f"{user.tenant_id}::thr_{uuid.uuid4().hex[:8]}"
     snippet = " ".join(query.strip().split())
     title = (snippet[:48] + "...") if len(snippet) > 48 else (snippet or "New Conversation")

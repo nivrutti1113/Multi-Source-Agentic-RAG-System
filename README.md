@@ -222,9 +222,9 @@ npm install
 npm run build && npm run start
 ```
 
-Open **http://localhost:3000** (opens directly into the Ink Black & Gray Workbench — no login required):
-1. **Agentic Workbench**: Ask questions across indexed docs, web, Wikipedia, stock quotes, and math—responses stream live over SSE with real-time tool steps and a **Trace Inspector** drawer showing every retrieved chunk's `dense`, `bm25`, `rrf`, and `rerank` scores.
-2. **Knowledge Base**: Drag-and-drop `.pdf`, `.md`, `.txt`, or `.csv` files (parsed with `pdfplumber` table extraction + parent-child chunking in background jobs, or drop files directly into `data/documents/`).
+Open **http://localhost:3000** (opens directly into an isolated per-browser Gray & Ink Black Workbench — no login required, with chats and uploaded documents scoped strictly per browser via `X-Workspace-ID`):
+1. **Agentic Workbench**: Ask questions across your private workspace docs, web, Wikipedia, stock quotes, and math—responses stream live over SSE with real-time tool steps and a **Trace Inspector** drawer showing every retrieved chunk's `dense`, `bm25`, `rrf`, and `rerank` scores.
+2. **Knowledge Base**: Drag-and-drop `.pdf`, `.md`, `.txt`, or `.csv` files (parsed with `pdfplumber` table extraction + parent-child chunking in background jobs, isolated per browser workspace; click **Load Sample Docs** to optionally seed the 3 enterprise sample files).
 3. **RAGAS & Telemetry**: View P50/P95 latency, tool/model usage, and 3-stage RAGAS benchmark comparisons.
 
 ### Option B: Docker Compose (FastAPI + Next.js + PostgreSQL + Redis)

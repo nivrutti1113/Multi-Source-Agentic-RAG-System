@@ -12,6 +12,23 @@ const API_BASE =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:8000";
 
 const TOKEN_STORAGE_KEY = "aetheris_rag_jwt";
+const WORKSPACE_STORAGE_KEY = "multirag_workspace_id";
+
+export function getOrCreateWorkspaceId(): string | null {
+  if (typeof window === "undefined") return null;
+  // Clear legacy JWT from pre-login-free builds so every browser uses isolated X-Workspace-ID.
+  localStorage.removeItem(TOKEN_STORAGE_KEY);
+  let id = localStorage.getItem(WORKSPACE_STORAGE_KEY);
+  if (!id || !/^[A-Za-z0-9_-]{8,56}$/.test(id)) {
+    const raw =
+      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID().replace(/-/g, "")
+        : `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 14)}`;
+    id = raw.slice(0, 32);
+    localStorage.setItem(WORKSPACE_STORAGE_KEY, id);
+  }
+  return id;
+}
 
 export function getStoredToken(): string | null {
   if (typeof window === "undefined") return null;
@@ -31,10 +48,10 @@ async function apiFetch<T>(
   path: string,
   options: RequestInit = {}
 ): Promise<T> {
-  const token = getStoredToken();
+  const workspaceId = getOrCreateWorkspaceId();
   const headers = new Headers(options.headers || {});
-  if (token) {
-    headers.set("Authorization", `Bearer ${token}`);
+  if (workspaceId) {
+    headers.set("X-Workspace-ID", workspaceId);
   }
   if (!(options.body instanceof FormData) && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
@@ -215,12 +232,12 @@ export async function streamAgentChat(
   onEvent: (event: StreamEventPayload) => void,
   signal?: AbortSignal
 ): Promise<void> {
-  const token = getStoredToken();
+  const workspaceId = getOrCreateWorkspaceId();
   const res = await fetch(`${API_BASE}/api/chat/stream`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...(workspaceId ? { "X-Workspace-ID": workspaceId } : {}),
     },
     body: JSON.stringify(params),
     signal,

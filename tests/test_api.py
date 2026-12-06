@@ -179,5 +179,55 @@ def test_fastapi_multitenant_auth_docs_chat_stream_and_billing(tmp_path: Path, m
         assert anon_docs.status_code == 200
         anon_threads = client.get("/api/threads")
         assert anon_threads.status_code == 200
+
+        # Per-browser X-Workspace-ID isolation (no login required, strictly separated)
+        ws_alpha = {"X-Workspace-ID": "browser_alpha_111111"}
+        ws_beta = {"X-Workspace-ID": "browser_beta_2222222"}
+
+        up_alpha = client.post(
+            "/api/documents/upload",
+            headers=ws_alpha,
+            files={
+                "file": (
+                    "alpha_browser_private.md",
+                    b"# Private Project\nProject Kestrel budget is $88.4M.",
+                    "text/markdown",
+                )
+            },
+        )
+        assert up_alpha.status_code == 202
+
+        thr_alpha = client.post(
+            "/api/threads",
+            headers=ws_alpha,
+            json={"title": "Alpha Browser Secret Thread"},
+        )
+        assert thr_alpha.status_code == 201
+        alpha_tid = thr_alpha.json()["thread_id"]
+
+        # Browser Alpha sees its own doc and thread
+        alpha_docs = client.get("/api/documents", headers=ws_alpha).json()
+        assert any(d["filename"] == "alpha_browser_private.md" for d in alpha_docs)
+        alpha_threads = client.get("/api/threads", headers=ws_alpha).json()
+        assert any(t["thread_id"] == alpha_tid for t in alpha_threads)
+
+        # Browser Beta sees zero of Alpha's docs or threads and cannot open Alpha's thread
+        assert client.get("/api/documents", headers=ws_beta).json() == []
+        assert client.get("/api/threads", headers=ws_beta).json() == []
+        assert client.get(f"/api/threads/{alpha_tid}/messages", headers=ws_beta).status_code == 404
+        assert (
+            client.post(
+                "/api/chat",
+                headers=ws_beta,
+                json={"query": "hello", "thread_id": alpha_tid, "retrieval_mode": "hybrid_rerank"},
+            ).status_code
+            == 403
+        )
+
+        # Malformed X-Workspace-ID headers are rejected safely
+        assert (
+            client.get("/api/documents", headers={"X-Workspace-ID": "../etc/passwd"}).status_code
+            == 400
+        )
     finally:
         api_main.app.dependency_overrides.clear()

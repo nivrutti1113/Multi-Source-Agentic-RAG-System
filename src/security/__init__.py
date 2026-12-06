@@ -3,6 +3,7 @@
 from src.security.auth import (
     create_access_token,
     decode_access_token,
+    ensure_browser_workspace_user,
     ensure_default_workspace_user,
     get_current_user,
     get_workspace_user,
@@ -18,6 +19,7 @@ __all__ = [
     "decode_access_token",
     "enforce_rate_limit",
     "enforce_tenant_quota",
+    "ensure_browser_workspace_user",
     "ensure_default_workspace_user",
     "get_current_user",
     "get_workspace_user",
