@@ -1,11 +1,17 @@
-"""Hugging Face Spaces (Free Gradio SDK) + FastAPI bridge entrypoint on port 7860."""
+"""Hugging Face Spaces (Free Gradio / ZeroGPU SDK) + FastAPI bridge entrypoint on port 7860."""
 
 from __future__ import annotations
 
+import inspect
 import os
 from pathlib import Path
 
 os.environ.setdefault("GRADIO_SSR_MODE", "false")
+
+try:
+    import spaces  # noqa: F401
+except ImportError:
+    spaces = None  # type: ignore[assignment]
 
 import uvicorn
 
@@ -47,6 +53,18 @@ _configure_writable_runtime_dirs()
 
 from backend.main import app as fastapi_app  # noqa: E402
 
+
+@fastapi_app.get("/")
+def root_status() -> dict[str, str]:
+    """Readiness root endpoint for Hugging Face Spaces health checks."""
+    return {
+        "service": "Multi-Source Agentic RAG API",
+        "status": "ok",
+        "health": "/api/health",
+        "docs": "/docs",
+    }
+
+
 try:
     import gradio as gr
 
@@ -62,13 +80,11 @@ try:
             f"Retrieval: {settings.retrieval_mode} | Default Chunks: {chunks}"
         )
 
-    try:
-        import spaces
-
+    if spaces is not None:
         @spaces.GPU(duration=10)
         def _inspect_compute_status() -> str:
             return _compute_status_impl()
-    except ImportError:
+    else:
         def _inspect_compute_status() -> str:
             return _compute_status_impl()
 
@@ -87,7 +103,10 @@ try:
         _status_out = gr.Textbox(label="Backend Runtime Status")
         _check_btn.click(fn=_inspect_compute_status, outputs=_status_out)
 
-    app = gr.mount_gradio_app(fastapi_app, _status_ui, path="/")
+    mount_kwargs: dict[str, object] = {"path": "/gradio"}
+    if "ssr_mode" in inspect.signature(gr.mount_gradio_app).parameters:
+        mount_kwargs["ssr_mode"] = False
+    app = gr.mount_gradio_app(fastapi_app, _status_ui, **mount_kwargs)
 except ImportError:
     app = fastapi_app
 
@@ -98,15 +117,5 @@ if __name__ == "__main__":
         or os.environ.get("SERVER_PORT")
         or os.environ.get("PORT")
         or "7860"
-    )
-    print(
-        "hf_app_boot_env:",
-        {
-            "GRADIO_SERVER_PORT": os.environ.get("GRADIO_SERVER_PORT"),
-            "SERVER_PORT": os.environ.get("SERVER_PORT"),
-            "PORT": os.environ.get("PORT"),
-            "chosen_port": port_str,
-        },
-        flush=True,
     )
     uvicorn.run(app, host="0.0.0.0", port=int(port_str))
