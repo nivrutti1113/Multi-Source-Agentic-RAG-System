@@ -75,7 +75,7 @@ def _tenant_docs_dir(settings: Settings, tenant_id: str) -> Path:
     if tenant_id == "default":
         path = settings.resolve_path(settings.documents_dir)
     else:
-        path = PROJECT_ROOT / "data" / "tenants" / tenant_id / "documents"
+        path = settings.resolve_path(settings.tenants_dir) / tenant_id / "documents"
     path.mkdir(parents=True, exist_ok=True)
     return path
 

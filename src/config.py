@@ -68,6 +68,9 @@ class Settings(BaseSettings):
     documents_dir: Path = Field(
         default=PROJECT_ROOT / "data" / "documents", alias="DOCUMENTS_DIR"
     )
+    tenants_dir: Path = Field(
+        default=PROJECT_ROOT / "data" / "tenants", alias="TENANTS_DIR"
+    )
     sqlite_db_path: Path = Field(
         default=PROJECT_ROOT / "data" / "checkpoints" / "conversations.db",
         alias="SQLITE_DB_PATH",
@@ -121,6 +124,7 @@ class Settings(BaseSettings):
         """Create required local storage directories if they do not exist."""
         self.resolve_path(self.chroma_persist_dir).mkdir(parents=True, exist_ok=True)
         self.resolve_path(self.documents_dir).mkdir(parents=True, exist_ok=True)
+        self.resolve_path(self.tenants_dir).mkdir(parents=True, exist_ok=True)
         self.resolve_path(self.sqlite_db_path).parent.mkdir(parents=True, exist_ok=True)
         self.resolve_path(self.telemetry_db_path).parent.mkdir(parents=True, exist_ok=True)
         (PROJECT_ROOT / "reports").mkdir(parents=True, exist_ok=True)
