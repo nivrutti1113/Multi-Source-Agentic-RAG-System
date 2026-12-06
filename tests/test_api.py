@@ -173,5 +173,11 @@ def test_fastapi_multitenant_auth_docs_chat_stream_and_billing(tmp_path: Path, m
         assert upg.status_code == 200
         assert upg.json()["plan"] == "pro"
         assert upg.json()["monthly_query_limit"] == 5000
+
+        # Login-free default workspace works without Authorization header
+        anon_docs = client.get("/api/documents")
+        assert anon_docs.status_code == 200
+        anon_threads = client.get("/api/threads")
+        assert anon_threads.status_code == 200
     finally:
         api_main.app.dependency_overrides.clear()

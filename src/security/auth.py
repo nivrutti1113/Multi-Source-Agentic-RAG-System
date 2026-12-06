@@ -12,7 +12,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from src.config import get_settings
-from src.db.models import User, get_db
+from src.db.models import Tenant, User, get_db
 
 _bearer_scheme = HTTPBearer(auto_error=False)
 
@@ -83,3 +83,52 @@ def get_current_user(
             detail="Authenticated user no longer exists.",
         )
     return user
+
+
+def ensure_default_workspace_user(db: Session) -> User:
+    """Return or create the frictionless default local workspace tenant and user."""
+    tenant = db.get(Tenant, "default")
+    if tenant is None:
+        tenant = Tenant(
+            id="default",
+            name="Aetheris Workspace",
+            slug="aetheris-local",
+            plan="enterprise",
+            monthly_query_limit=1000000,
+            monthly_doc_limit=10000,
+            queries_used=0,
+        )
+        db.add(tenant)
+        db.flush()
+
+    user = db.get(User, "local_workspace_user")
+    if user is None:
+        user = User(
+            id="local_workspace_user",
+            email="workspace@local",
+            full_name="Workspace",
+            password_hash="local-no-auth",
+            role="owner",
+            tenant_id=tenant.id,
+        )
+        db.add(user)
+        db.commit()
+        db.refresh(user)
+    return user
+
+
+def get_workspace_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(_bearer_scheme),
+    db: Session = Depends(get_db),
+) -> User:
+    """Resolve authenticated JWT user if Bearer token is provided; otherwise use default local workspace."""
+    if credentials is not None and credentials.credentials:
+        payload = decode_access_token(credentials.credentials)
+        user = db.get(User, payload.get("sub"))
+        if user is None:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Authenticated user no longer exists.",
+            )
+        return user
+    return ensure_default_workspace_user(db)

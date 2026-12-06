@@ -6,13 +6,10 @@ import {
   BookOpen,
   CheckCircle2,
   Cpu,
-  CreditCard,
   Database,
   Loader2,
-  LogOut,
   MessageSquare,
   PanelRight,
-  Paperclip,
   Plus,
   Search,
   Send,
@@ -23,15 +20,10 @@ import {
 import {
   createThread,
   deleteThread,
-  fetchMe,
   fetchThreadMessages,
-  getStoredToken,
   listDocuments,
   listThreads,
-  pollIngestionJob,
-  setStoredToken,
   streamAgentChat,
-  uploadDocument,
 } from "@/lib/api";
 import type {
   ChatMessage,
@@ -39,16 +31,13 @@ import type {
   LiveToolStep,
   RetrievalMode,
   ThreadSummary,
-  UserProfile,
 } from "@/lib/types";
-import { AuthView } from "./AuthView";
-import { BillingPanel } from "./BillingPanel";
 import { InspectorDrawer } from "./InspectorDrawer";
 import { KnowledgeBasePanel } from "./KnowledgeBasePanel";
 import { MarkdownMessage } from "./MarkdownMessage";
 import { ObservabilityPanel } from "./ObservabilityPanel";
 
-type ActiveView = "chat" | "docs" | "eval" | "billing";
+type ActiveView = "chat" | "docs" | "eval";
 
 const STARTER_PROMPTS = [
   {
@@ -79,7 +68,6 @@ const STARTER_PROMPTS = [
 
 export function WorkbenchApp() {
   const [booting, setBooting] = useState(true);
-  const [user, setUser] = useState<UserProfile | null>(null);
   const [view, setView] = useState<ActiveView>("chat");
 
   const [threads, setThreads] = useState<ThreadSummary[]>([]);
@@ -94,7 +82,6 @@ export function WorkbenchApp() {
   const [streaming, setStreaming] = useState(false);
   const [statusLabel, setStatusLabel] = useState("");
   const [chatError, setChatError] = useState("");
-  const [uploadingInline, setUploadingInline] = useState(false);
 
   const [inspectorOpen, setInspectorOpen] = useState(false);
   const [inspectedMessage, setInspectedMessage] = useState<ChatMessage | null>(
@@ -103,7 +90,6 @@ export function WorkbenchApp() {
 
   const abortRef = useRef<AbortController | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
-  const quickFileRef = useRef<HTMLInputElement | null>(null);
   const idCounterRef = useRef(0);
 
   const nextId = (prefix: string) => {
@@ -112,12 +98,10 @@ export function WorkbenchApp() {
   };
 
   const loadWorkspaceData = useCallback(async () => {
-    const [me, thrList, docsList] = await Promise.all([
-      fetchMe(),
+    const [thrList, docsList] = await Promise.all([
       listThreads(),
       listDocuments(),
     ]);
-    setUser(me);
     setThreads(thrList);
     setDocuments(docsList);
     if (thrList.length > 0) {
@@ -140,16 +124,16 @@ export function WorkbenchApp() {
   useEffect(() => {
     let active = true;
     const init = async () => {
-      const token = getStoredToken();
-      if (!token) {
-        if (active) setBooting(false);
-        return;
-      }
       try {
         await loadWorkspaceData();
-      } catch {
-        setStoredToken(null);
-        if (active) setUser(null);
+      } catch (err) {
+        if (active) {
+          setChatError(
+            err instanceof Error
+              ? err.message
+              : "Could not connect to backend API."
+          );
+        }
       } finally {
         if (active) setBooting(false);
       }
@@ -165,7 +149,6 @@ export function WorkbenchApp() {
   }, [messages, streaming]);
 
   useEffect(() => {
-    if (!user) return;
     const hasPending = documents.some(
       (d) => d.status === "queued" || d.status === "processing"
     );
@@ -176,11 +159,10 @@ export function WorkbenchApp() {
         .catch(() => {});
     }, 1500);
     return () => clearTimeout(timer);
-  }, [documents, user]);
+  }, [documents]);
 
-  async function refreshUserAndDocs() {
-    const [me, docsList] = await Promise.all([fetchMe(), listDocuments()]);
-    setUser(me);
+  async function refreshDocs() {
+    const docsList = await listDocuments();
     setDocuments(docsList);
   }
 
@@ -351,10 +333,8 @@ export function WorkbenchApp() {
         controller.signal
       );
 
-      // Refresh thread list & quota after turn
-      const [thrList, me] = await Promise.all([listThreads(), fetchMe()]);
+      const thrList = await listThreads();
       setThreads(thrList);
-      setUser(me);
       if (resolvedThreadId) setActiveThreadId(resolvedThreadId);
     } catch (err) {
       if ((err as Error).name !== "AbortError") {
@@ -372,43 +352,6 @@ export function WorkbenchApp() {
     }
   }
 
-  async function handleQuickUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setChatError("");
-    setUploadingInline(true);
-    setStatusLabel(`Uploading & indexing ${file.name}...`);
-    try {
-      const doc = await uploadDocument(file);
-      for (let i = 0; i < 30; i++) {
-        const job = await pollIngestionJob(doc.job_id);
-        if (job.status === "indexed" || job.status === "failed") {
-          if (job.status === "failed") {
-            setChatError(`Failed to index ${file.name}: ${job.error_message}`);
-          }
-          break;
-        }
-        await new Promise((r) => setTimeout(r, 800));
-      }
-      await refreshUserAndDocs();
-    } catch (err) {
-      setChatError(err instanceof Error ? err.message : "Quick upload failed.");
-    } finally {
-      setUploadingInline(false);
-      setStatusLabel("");
-      if (quickFileRef.current) quickFileRef.current.value = "";
-    }
-  }
-
-  function handleLogout() {
-    setStoredToken(null);
-    setUser(null);
-    setThreads([]);
-    setMessages([]);
-    setDocuments([]);
-    setInspectedMessage(null);
-  }
-
   const filteredThreads = useMemo(() => {
     const q = threadFilter.trim().toLowerCase();
     if (!q) return threads;
@@ -417,76 +360,36 @@ export function WorkbenchApp() {
 
   if (booting) {
     return (
-      <div className="min-h-screen bg-[#090B10] flex items-center justify-center text-zinc-400 text-sm gap-2">
-        <Loader2 className="w-4 h-4 animate-spin text-amber-400" />
-        Loading Aetheris Workbench...
+      <div className="min-h-screen bg-[#050608] flex items-center justify-center text-zinc-400 text-sm gap-2">
+        <Loader2 className="w-4 h-4 animate-spin text-zinc-200" />
+        Loading Multi-Source Agentic RAG Workbench...
       </div>
     );
   }
 
-  if (!user) {
-    return (
-      <AuthView
-        onAuthenticated={async (authedUser) => {
-          setUser(authedUser);
-          await loadWorkspaceData();
-        }}
-      />
-    );
-  }
-
   const indexedDocsCount = documents.filter((d) => d.status === "indexed").length;
-  const quotaPct = Math.min(
-    100,
-    Math.round(
-      (user.tenant.queries_used / Math.max(1, user.tenant.monthly_query_limit)) *
-        100
-    )
-  );
 
   return (
-    <div className="h-screen w-screen overflow-hidden bg-[#090B10] text-zinc-100 flex">
+    <div className="h-screen w-screen overflow-hidden bg-[#050608] text-zinc-100 flex">
       {/* LEFT NAVIGATION RAIL */}
-      <aside className="w-64 lg:w-72 border-r border-white/10 bg-[#0D1017] flex flex-col shrink-0">
-        {/* Workspace Brand & Plan */}
-        <div className="p-4 border-b border-white/10 space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-zinc-950 font-bold text-sm shrink-0">
-                A
-              </div>
-              <div className="min-w-0">
-                <div className="text-sm font-semibold text-white truncate">
-                  {user.tenant.name}
-                </div>
-                <div className="text-[11px] text-zinc-500 truncate">
-                  Aetheris RAG Workbench
-                </div>
-              </div>
-            </div>
-            <span className="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/25 text-amber-300 text-[10px] font-mono uppercase shrink-0">
-              {user.tenant.plan}
-            </span>
+      <aside className="w-64 lg:w-72 border-r border-zinc-800/80 bg-[#0A0B0F] flex flex-col shrink-0">
+        {/* Brand Header */}
+        <div className="p-4 border-b border-zinc-800/80 flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-xl bg-zinc-100 flex items-center justify-center text-zinc-950 font-bold text-sm shrink-0">
+            M
           </div>
-
-          <div className="space-y-1">
-            <div className="flex justify-between text-[11px] text-zinc-400">
-              <span>Monthly Queries</span>
-              <span className="font-mono">
-                {user.tenant.queries_used}/{user.tenant.monthly_query_limit}
-              </span>
+          <div className="min-w-0">
+            <div className="text-sm font-semibold text-white truncate">
+              Multi-Source RAG
             </div>
-            <div className="h-1.5 rounded-full bg-white/5 overflow-hidden">
-              <div
-                className="h-full bg-amber-400 rounded-full transition-all"
-                style={{ width: `${quotaPct}%` }}
-              />
+            <div className="text-[11px] text-zinc-500 truncate">
+              LangGraph · Groq GPT-OSS 120B
             </div>
           </div>
         </div>
 
         {/* Navigation Views */}
-        <div className="p-2.5 border-b border-white/10 space-y-1">
+        <div className="p-2.5 border-b border-zinc-800/80 space-y-1">
           <NavButton
             active={view === "chat"}
             icon={<MessageSquare className="w-4 h-4" />}
@@ -506,20 +409,14 @@ export function WorkbenchApp() {
             label="RAGAS & Telemetry"
             onClick={() => setView("eval")}
           />
-          <NavButton
-            active={view === "billing"}
-            icon={<CreditCard className="w-4 h-4" />}
-            label="Plans & Billing"
-            onClick={() => setView("billing")}
-          />
         </div>
 
         {/* Retrieval Strategy Switcher */}
-        <div className="px-3 py-3 border-b border-white/10 space-y-2">
-          <div className="text-[11px] font-medium text-zinc-400 uppercase tracking-wider">
+        <div className="px-3 py-3 border-b border-zinc-800/80 space-y-2">
+          <div className="text-[11px] font-medium text-zinc-500 uppercase tracking-wider">
             Retrieval Mode
           </div>
-          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#090B10] border border-white/10">
+          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#050608] border border-zinc-800">
             {(
               [
                 ["hybrid_rerank", "Rerank"],
@@ -533,8 +430,8 @@ export function WorkbenchApp() {
                 onClick={() => setRetrievalMode(val)}
                 className={`py-1.5 rounded-lg text-[11px] font-medium transition cursor-pointer ${
                   retrievalMode === val
-                    ? "bg-amber-500 text-zinc-950 font-semibold"
-                    : "text-zinc-400 hover:text-white"
+                    ? "bg-zinc-100 text-zinc-950 font-semibold"
+                    : "text-zinc-400 hover:text-zinc-100"
                 }`}
               >
                 {lbl}
@@ -548,9 +445,9 @@ export function WorkbenchApp() {
           <button
             type="button"
             onClick={handleNewThread}
-            className="w-full py-2 px-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-xs font-medium text-white flex items-center justify-center gap-1.5 transition cursor-pointer"
+            className="w-full py-2 px-3 rounded-xl bg-[#12141A] hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-100 flex items-center justify-center gap-1.5 transition cursor-pointer"
           >
-            <Plus className="w-3.5 h-3.5 text-amber-400" />
+            <Plus className="w-3.5 h-3.5 text-zinc-300" />
             New Conversation
           </button>
 
@@ -561,7 +458,7 @@ export function WorkbenchApp() {
               value={threadFilter}
               onChange={(e) => setThreadFilter(e.target.value)}
               placeholder="Search threads..."
-              className="w-full pl-8 pr-2.5 py-1.5 rounded-lg bg-[#090B10] border border-white/10 text-xs text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-amber-500/40"
+              className="w-full pl-8 pr-2.5 py-1.5 rounded-lg bg-[#050608] border border-zinc-800 text-xs text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-zinc-600"
             />
           </div>
 
@@ -572,15 +469,15 @@ export function WorkbenchApp() {
                 onClick={() => selectThread(t.thread_id)}
                 className={`group px-2.5 py-2 rounded-lg text-xs flex items-center justify-between gap-2 cursor-pointer transition ${
                   activeThreadId === t.thread_id && view === "chat"
-                    ? "bg-amber-500/15 text-amber-200 border border-amber-500/25"
-                    : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-200 border border-transparent"
+                    ? "bg-zinc-800/90 text-white border border-zinc-700"
+                    : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200 border border-transparent"
                 }`}
               >
                 <span className="truncate">{t.title}</span>
                 <button
                   type="button"
                   onClick={(e) => handleDeleteThread(t.thread_id, e)}
-                  className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-red-500/20 hover:text-red-300 transition shrink-0"
+                  className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-zinc-700 hover:text-red-300 transition shrink-0"
                   title="Delete thread"
                 >
                   <Trash2 className="w-3 h-3" />
@@ -589,54 +486,31 @@ export function WorkbenchApp() {
             ))}
           </div>
         </div>
-
-        {/* User Footer */}
-        <div className="p-3 border-t border-white/10 flex items-center justify-between gap-2">
-          <div className="min-w-0">
-            <div className="text-xs font-medium text-white truncate">
-              {user.full_name}
-            </div>
-            <div className="text-[11px] text-zinc-500 truncate">
-              {user.email}
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition cursor-pointer"
-            title="Sign out"
-          >
-            <LogOut className="w-4 h-4" />
-          </button>
-        </div>
       </aside>
 
       {/* MAIN CONTENT AREA */}
       {view === "docs" ? (
         <KnowledgeBasePanel
           documents={documents}
-          docLimit={user.tenant.monthly_doc_limit}
-          onDocumentsChange={refreshUserAndDocs}
+          onDocumentsChange={refreshDocs}
         />
       ) : view === "eval" ? (
         <ObservabilityPanel />
-      ) : view === "billing" ? (
-        <BillingPanel user={user} onUserRefresh={refreshUserAndDocs} />
       ) : (
         <div className="flex-1 flex min-w-0">
           {/* Center Chat Column */}
-          <main className="flex-1 flex flex-col min-w-0 bg-[#090B10]">
+          <main className="flex-1 flex flex-col min-w-0 bg-[#050608]">
             {/* Top Bar */}
-            <header className="h-14 px-5 border-b border-white/10 flex items-center justify-between gap-3 shrink-0 bg-[#0B0E14]/80 backdrop-blur">
+            <header className="h-14 px-5 border-b border-zinc-800/80 flex items-center justify-between gap-3 shrink-0 bg-[#0A0B0F]/80 backdrop-blur">
               <div className="flex items-center gap-3 min-w-0">
-                <span className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 whitespace-nowrap shrink-0">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-full bg-zinc-900 text-zinc-200 border border-zinc-800 whitespace-nowrap shrink-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-300" />
                   Groq GPT-OSS 120B
                 </span>
                 <button
                   type="button"
                   onClick={() => setView("docs")}
-                  className="text-xs text-zinc-400 hover:text-amber-300 inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+                  className="text-xs text-zinc-400 hover:text-zinc-100 inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
                   {indexedDocsCount} indexed docs
@@ -648,8 +522,8 @@ export function WorkbenchApp() {
                 onClick={() => setInspectorOpen((v) => !v)}
                 className={`px-3 py-1.5 rounded-lg border text-xs font-medium inline-flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap shrink-0 ${
                   inspectorOpen
-                    ? "bg-amber-500/15 border-amber-500/30 text-amber-300"
-                    : "bg-white/5 border-white/10 text-zinc-300 hover:text-white"
+                    ? "bg-zinc-100 border-zinc-100 text-zinc-950"
+                    : "bg-zinc-900 border-zinc-800 text-zinc-300 hover:text-white"
                 }`}
               >
                 <PanelRight className="w-3.5 h-3.5" />
@@ -662,17 +536,16 @@ export function WorkbenchApp() {
               {messages.length === 0 ? (
                 <div className="max-w-3xl mx-auto pt-8 lg:pt-14 space-y-8">
                   <div className="text-center space-y-3">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-medium">
-                      <Sparkles className="w-3.5 h-3.5" />
-                      Multi-Source Agentic RAG · CRAG + Hybrid Reranking
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs font-medium">
+                      <Sparkles className="w-3.5 h-3.5 text-zinc-400" />
+                      Multi-Source Agentic RAG · Hybrid + CRAG
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                       What should we research or compute?
                     </h1>
                     <p className="text-sm text-zinc-400 max-w-xl mx-auto">
-                      Ask across your private PDFs, live web search, Wikipedia,
-                      real-time equity quotes, and deterministic math. Every step
-                      streams live to the Inspector.
+                      Ask across your Knowledge Base documents, live web search,
+                      Wikipedia, real-time stock quotes, and deterministic math.
                     </p>
                   </div>
 
@@ -682,13 +555,13 @@ export function WorkbenchApp() {
                         key={sp.title}
                         type="button"
                         onClick={() => handleSendPrompt(sp.prompt)}
-                        className="text-left p-4 rounded-2xl bg-[#10141D] hover:bg-[#151B28] border border-white/10 hover:border-amber-500/35 transition group cursor-pointer"
+                        className="text-left p-4 rounded-2xl bg-[#0A0B0F] hover:bg-[#12141A] border border-zinc-800 hover:border-zinc-600 transition group cursor-pointer"
                       >
                         <div className="flex items-center justify-between mb-1.5">
-                          <span className="text-sm font-medium text-white group-hover:text-amber-300 transition">
+                          <span className="text-sm font-medium text-zinc-100 group-hover:text-white transition">
                             {sp.title}
                           </span>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-zinc-400">
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400">
                             {sp.badge}
                           </span>
                         </div>
@@ -705,17 +578,17 @@ export function WorkbenchApp() {
                     <div key={m.id} className="space-y-2">
                       {m.role === "user" ? (
                         <div className="flex justify-end">
-                          <div className="max-w-[85%] rounded-2xl bg-[#171C28] border border-white/10 px-4 py-3 text-sm text-white leading-relaxed whitespace-pre-wrap">
+                          <div className="max-w-[85%] rounded-2xl bg-[#16181F] border border-zinc-800 px-4 py-3 text-sm text-zinc-100 leading-relaxed whitespace-pre-wrap">
                             {m.content}
                           </div>
                         </div>
                       ) : (
                         <div className="flex items-start gap-3.5">
-                          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-zinc-950 font-bold text-xs shrink-0 mt-1">
+                          <div className="w-7 h-7 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-950 font-bold text-xs shrink-0 mt-1">
                             A
                           </div>
                           <div className="flex-1 min-w-0 space-y-2.5">
-                            {/* Live Claude-Code-style Tool Timeline */}
+                            {/* Live Tool Timeline */}
                             {m.isStreaming &&
                               m.live_steps &&
                               m.live_steps.length > 0 && (
@@ -723,14 +596,14 @@ export function WorkbenchApp() {
                                   {m.live_steps.map((step) => (
                                     <div
                                       key={step.id}
-                                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#121722] border border-white/10 text-xs font-mono text-zinc-300"
+                                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0E1015] border border-zinc-800 text-xs font-mono text-zinc-300"
                                     >
                                       {step.status === "running" ? (
-                                        <Loader2 className="w-3 h-3 animate-spin text-amber-400" />
+                                        <Loader2 className="w-3 h-3 animate-spin text-zinc-300" />
                                       ) : (
-                                        <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                                        <CheckCircle2 className="w-3 h-3 text-zinc-200" />
                                       )}
-                                      <span className="text-amber-300">
+                                      <span className="text-zinc-100">
                                         {step.tool}
                                       </span>
                                     </div>
@@ -747,9 +620,9 @@ export function WorkbenchApp() {
                                     setInspectedMessage(m);
                                     setInspectorOpen(true);
                                   }}
-                                  className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#111622] hover:bg-[#171E2E] border border-white/10 text-xs font-mono text-zinc-300 transition cursor-pointer"
+                                  className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#0E1015] hover:bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300 transition cursor-pointer"
                                 >
-                                  <Cpu className="w-3.5 h-3.5 text-amber-400" />
+                                  <Cpu className="w-3.5 h-3.5 text-zinc-400" />
                                   <span>
                                     {m.tools_used && m.tools_used.length > 0
                                       ? m.tools_used.join(" → ")
@@ -757,12 +630,12 @@ export function WorkbenchApp() {
                                   </span>
                                   {m.retrieved_chunks &&
                                     m.retrieved_chunks.length > 0 && (
-                                      <span className="text-sky-300">
+                                      <span className="text-zinc-400">
                                         · {m.retrieved_chunks.length} chunks
                                       </span>
                                     )}
                                   {m.latency_seconds !== undefined && (
-                                    <span className="text-emerald-400">
+                                    <span className="text-zinc-400">
                                       · {m.latency_seconds.toFixed(2)}s
                                     </span>
                                   )}
@@ -777,7 +650,7 @@ export function WorkbenchApp() {
                             ) : (
                               m.isStreaming && (
                                 <div className="inline-flex items-center gap-2 text-xs text-zinc-400 py-1">
-                                  <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-400" />
+                                  <Loader2 className="w-3.5 h-3.5 animate-spin text-zinc-300" />
                                   {statusLabel || "Thinking..."}
                                 </div>
                               )
@@ -792,16 +665,16 @@ export function WorkbenchApp() {
               )}
             </div>
 
-            {/* Bottom Composer */}
+            {/* Bottom Composer (No Attach Doc button) */}
             <div className="px-4 sm:px-8 pb-5 pt-2">
               <div className="max-w-3xl mx-auto space-y-2">
                 {chatError && (
-                  <div className="px-3.5 py-2 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300">
+                  <div className="px-3.5 py-2 rounded-xl bg-red-950/40 border border-red-800/50 text-xs text-red-300">
                     {chatError}
                   </div>
                 )}
 
-                <div className="rounded-2xl bg-[#10141D] border border-white/15 focus-within:border-amber-500/50 transition p-3 shadow-xl">
+                <div className="rounded-2xl bg-[#0A0B0F] border border-zinc-800 focus-within:border-zinc-600 transition p-3 shadow-xl">
                   <textarea
                     rows={2}
                     value={input}
@@ -812,44 +685,20 @@ export function WorkbenchApp() {
                         void handleSendPrompt();
                       }
                     }}
-                    placeholder="Ask across your uploaded PDFs, web search, Wikipedia, stock prices, or math..."
-                    className="w-full bg-transparent text-sm text-white placeholder:text-zinc-500 resize-none focus:outline-none leading-relaxed"
+                    placeholder="Ask across Knowledge Base docs, web search, Wikipedia, stock prices, or math..."
+                    className="w-full bg-transparent text-sm text-zinc-100 placeholder:text-zinc-500 resize-none focus:outline-none leading-relaxed"
                   />
 
-                  <div className="flex items-center justify-between pt-2 border-t border-white/5">
-                    <div className="flex items-center gap-2">
-                      <input
-                        ref={quickFileRef}
-                        type="file"
-                        accept=".pdf,.md,.txt,.csv"
-                        className="hidden"
-                        onChange={handleQuickUpload}
-                      />
-                      <button
-                        type="button"
-                        disabled={uploadingInline}
-                        onClick={() => quickFileRef.current?.click()}
-                        className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-zinc-300 inline-flex items-center gap-1.5 transition cursor-pointer disabled:opacity-50"
-                        title="Upload PDF/MD/TXT/CSV to this workspace"
-                      >
-                        {uploadingInline ? (
-                          <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-400" />
-                        ) : (
-                          <Paperclip className="w-3.5 h-3.5 text-amber-400" />
-                        )}
-                        {uploadingInline ? "Indexing..." : "Attach Doc"}
-                      </button>
-
-                      <span className="text-[11px] font-mono text-zinc-500 hidden sm:inline">
-                        mode: {retrievalMode}
-                      </span>
-                    </div>
+                  <div className="flex items-center justify-between pt-2 border-t border-zinc-800/70">
+                    <span className="text-[11px] font-mono text-zinc-500">
+                      mode: {retrievalMode}
+                    </span>
 
                     {streaming ? (
                       <button
                         type="button"
                         onClick={() => abortRef.current?.abort()}
-                        className="px-3 py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 border border-red-500/30 text-xs font-medium text-red-200 inline-flex items-center gap-1.5 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-medium text-zinc-200 inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <Square className="w-3 h-3 fill-current" />
                         Stop
@@ -859,7 +708,7 @@ export function WorkbenchApp() {
                         type="button"
                         disabled={!input.trim()}
                         onClick={() => handleSendPrompt()}
-                        className="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-zinc-950 font-semibold text-xs inline-flex items-center gap-1.5 transition cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-xl bg-zinc-100 hover:bg-white disabled:opacity-40 text-zinc-950 font-semibold text-xs inline-flex items-center gap-1.5 transition cursor-pointer"
                       >
                         Send
                         <Send className="w-3.5 h-3.5" />
@@ -903,18 +752,18 @@ function NavButton({
       onClick={onClick}
       className={`w-full px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between transition cursor-pointer ${
         active
-          ? "bg-white/[0.08] text-white border border-white/10"
-          : "text-zinc-400 hover:text-white hover:bg-white/[0.04] border border-transparent"
+          ? "bg-zinc-900 text-white border border-zinc-800"
+          : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900/50 border border-transparent"
       }`}
     >
       <span className="flex items-center gap-2.5">
-        <span className={active ? "text-amber-400" : "text-zinc-500"}>
+        <span className={active ? "text-zinc-100" : "text-zinc-500"}>
           {icon}
         </span>
         {label}
       </span>
       {badge !== undefined && (
-        <span className="px-1.5 py-0.5 rounded-md bg-white/5 text-[10px] font-mono text-zinc-400">
+        <span className="px-1.5 py-0.5 rounded-md bg-zinc-950 border border-zinc-800 text-[10px] font-mono text-zinc-300">
           {badge}
         </span>
       )}

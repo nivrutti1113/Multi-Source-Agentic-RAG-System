@@ -58,6 +58,7 @@ from src.retrieval.ingest import SUPPORTED_EXTENSIONS
 from src.security.auth import (
     create_access_token,
     get_current_user,
+    get_workspace_user,
     hash_password,
     verify_password,
 )
@@ -71,7 +72,10 @@ def get_agent() -> MultiSourceAgenticRAG:
 
 
 def _tenant_docs_dir(settings: Settings, tenant_id: str) -> Path:
-    path = PROJECT_ROOT / "data" / "tenants" / tenant_id / "documents"
+    if tenant_id == "default":
+        path = settings.resolve_path(settings.documents_dir)
+    else:
+        path = PROJECT_ROOT / "data" / "tenants" / tenant_id / "documents"
     path.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -327,7 +331,7 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)) -> AuthResponse:
 
 @app.get("/api/auth/me", response_model=UserOut)
 def get_me(
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_workspace_user),
     db: Session = Depends(get_db),
 ) -> UserOut:
     tenant = db.get(Tenant, user.tenant_id)
@@ -340,7 +344,7 @@ def get_me(
 
 @app.get("/api/threads", response_model=list[ThreadOut])
 def list_threads(
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_workspace_user),
     db: Session = Depends(get_db),
 ) -> list[ThreadOut]:
     rows = db.scalars(
@@ -364,7 +368,7 @@ def list_threads(
 @app.post("/api/threads", response_model=ThreadOut, status_code=status.HTTP_201_CREATED)
 def create_thread(
     payload: ThreadCreateRequest,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_workspace_user),
     db: Session = Depends(get_db),
 ) -> ThreadOut:
     tid = f"{user.tenant_id}::thr_{uuid.uuid4().hex[:8]}"
@@ -389,7 +393,7 @@ def create_thread(
 @app.get("/api/threads/{thread_id}/messages")
 def get_thread_messages(
     thread_id: str,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_workspace_user),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
     rec = db.get(ThreadRecord, thread_id)
@@ -406,7 +410,7 @@ def get_thread_messages(
 @app.delete("/api/threads/{thread_id}")
 def delete_thread(
     thread_id: str,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_workspace_user),
     db: Session = Depends(get_db),
 ) -> dict[str, str]:
     rec = db.get(ThreadRecord, thread_id)
@@ -447,7 +451,7 @@ def _ensure_tenant_thread(db: Session, user: User, thread_id: str | None, query:
 @app.post("/api/chat")
 def chat_sync(
     payload: ChatRequest,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_workspace_user),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
     tenant = db.get(Tenant, user.tenant_id)
@@ -519,7 +523,7 @@ def chat_sync(
 @app.post("/api/chat/stream")
 def chat_stream(
     payload: ChatRequest,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_workspace_user),
     db: Session = Depends(get_db),
 ) -> StreamingResponse:
     tenant = db.get(Tenant, user.tenant_id)
@@ -608,7 +612,8 @@ def chat_stream(
 
 @app.get("/api/documents", response_model=list[DocumentOut])
 def list_documents(
-    user: User = Depends(get_current_user),
+    background_tasks: BackgroundTasks,
+    user: User = Depends(get_workspace_user),
     db: Session = Depends(get_db),
 ) -> list[DocumentOut]:
     rows = db.scalars(
@@ -616,6 +621,47 @@ def list_documents(
         .where(DocumentRecord.tenant_id == user.tenant_id)
         .order_by(DocumentRecord.created_at.desc())
     ).all()
+
+    if user.tenant_id == "default":
+        settings = get_settings()
+        docs_dir = _tenant_docs_dir(settings, "default")
+        agent = get_agent()
+        known_names = {r.filename for r in rows}
+        added_any = False
+        for path in sorted(docs_dir.rglob("*")):
+            if (
+                path.is_file()
+                and path.suffix.lower() in SUPPORTED_EXTENSIONS
+                and path.name not in known_names
+            ):
+                existing_chunks = sum(
+                    1
+                    for d in agent.retriever.bm25_store.documents
+                    if str(d.metadata.get("source", "")) == path.name
+                    and str(d.metadata.get("tenant_id", "default")) == "default"
+                )
+                rec = DocumentRecord(
+                    tenant_id="default",
+                    filename=path.name,
+                    file_size=path.stat().st_size,
+                    chunk_count=existing_chunks,
+                    status="indexed" if existing_chunks > 0 else "queued",
+                )
+                db.add(rec)
+                db.flush()
+                added_any = True
+                if existing_chunks == 0:
+                    background_tasks.add_task(
+                        _process_ingestion_job, rec.id, str(path), "default"
+                    )
+        if added_any:
+            db.commit()
+            rows = db.scalars(
+                select(DocumentRecord)
+                .where(DocumentRecord.tenant_id == user.tenant_id)
+                .order_by(DocumentRecord.created_at.desc())
+            ).all()
+
     return [_serialize_doc(r) for r in rows]
 
 
@@ -623,7 +669,7 @@ def list_documents(
 async def upload_document(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_workspace_user),
     db: Session = Depends(get_db),
 ) -> DocumentOut:
     tenant = db.get(Tenant, user.tenant_id)
@@ -680,7 +726,7 @@ async def upload_document(
 @app.get("/api/documents/jobs/{job_id}", response_model=DocumentOut)
 def get_ingestion_job(
     job_id: str,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_workspace_user),
     db: Session = Depends(get_db),
 ) -> DocumentOut:
     record = db.scalar(
@@ -696,7 +742,7 @@ def get_ingestion_job(
 
 @app.post("/api/documents/seed-samples", response_model=list[DocumentOut])
 def seed_samples(
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_workspace_user),
     db: Session = Depends(get_db),
 ) -> list[DocumentOut]:
     existing_names = {
@@ -717,7 +763,7 @@ def seed_samples(
 @app.delete("/api/documents/{doc_id}")
 def delete_document(
     doc_id: str,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_workspace_user),
     db: Session = Depends(get_db),
 ) -> dict[str, str]:
     record = db.get(DocumentRecord, doc_id)
@@ -741,7 +787,7 @@ def delete_document(
 
 @app.get("/api/evaluation/report")
 def get_evaluation_report(
-    _user: User = Depends(get_current_user),
+    _user: User = Depends(get_workspace_user),
 ) -> dict[str, Any]:
     report_path = PROJECT_ROOT / "reports" / "ragas_comparison.json"
     if not report_path.exists():
@@ -752,7 +798,7 @@ def get_evaluation_report(
 @app.post("/api/evaluation/run")
 def run_evaluation(
     payload: EvaluationRunRequest,
-    _user: User = Depends(get_current_user),
+    _user: User = Depends(get_workspace_user),
 ) -> dict[str, Any]:
     from src.evaluation.ragas_eval import run_three_stage_evaluation
 
@@ -768,7 +814,7 @@ def run_evaluation(
 
 @app.get("/api/analytics/telemetry", response_model=TelemetryResponse)
 def get_telemetry(
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_workspace_user),
     db: Session = Depends(get_db),
 ) -> TelemetryResponse:
     tenant = db.get(Tenant, user.tenant_id)
@@ -845,7 +891,7 @@ def get_telemetry(
 
 
 @app.get("/api/billing/plans")
-def list_plans(_user: User = Depends(get_current_user)) -> dict[str, Any]:
+def list_plans(_user: User = Depends(get_workspace_user)) -> dict[str, Any]:
     return {
         "plans": [
             {
@@ -891,7 +937,7 @@ def list_plans(_user: User = Depends(get_current_user)) -> dict[str, Any]:
 @app.post("/api/billing/upgrade")
 def upgrade_plan(
     payload: BillingUpgradeRequest,
-    user: User = Depends(get_current_user),
+    user: User = Depends(get_workspace_user),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
     tenant = db.get(Tenant, user.tenant_id)
