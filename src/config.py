@@ -77,15 +77,41 @@ class Settings(BaseSettings):
         alias="TELEMETRY_DB_PATH",
     )
 
-    # Retrieval tuning
+    # Retrieval tuning (Parent-Child + CRAG)
     chunk_size: int = Field(default=800, alias="CHUNK_SIZE")
     chunk_overlap: int = Field(default=150, alias="CHUNK_OVERLAP")
+    parent_chunk_size: int = Field(default=1600, alias="PARENT_CHUNK_SIZE")
+    parent_chunk_overlap: int = Field(default=200, alias="PARENT_CHUNK_OVERLAP")
+    child_chunk_size: int = Field(default=450, alias="CHILD_CHUNK_SIZE")
+    child_chunk_overlap: int = Field(default=80, alias="CHILD_CHUNK_OVERLAP")
     retrieval_mode: RetrievalMode = Field(default="hybrid_rerank", alias="RETRIEVAL_MODE")
     retrieval_candidate_k: int = Field(default=12, alias="RETRIEVAL_CANDIDATE_K")
     retrieval_final_k: int = Field(default=4, alias="RETRIEVAL_FINAL_K")
     rrf_k: int = Field(default=60, alias="RRF_K")
     dense_weight: float = Field(default=0.55, alias="DENSE_WEIGHT")
     sparse_weight: float = Field(default=0.45, alias="SPARSE_WEIGHT")
+    crag_rerank_threshold: float = Field(default=-2.5, alias="CRAG_RERANK_THRESHOLD")
+
+    # Production API, Multi-Tenancy, Auth & Rate Limiting
+    database_url: str = Field(default="", alias="DATABASE_URL")
+    redis_url: str = Field(default="", alias="REDIS_URL")
+    jwt_secret_key: str = Field(
+        default="dev-local-jwt-secret-change-in-production-32chars",
+        alias="JWT_SECRET_KEY",
+    )
+    jwt_expire_minutes: int = Field(default=1440, alias="JWT_EXPIRE_MINUTES")
+    cors_origins: str = Field(
+        default="http://localhost:3000,http://127.0.0.1:3000",
+        alias="CORS_ORIGINS",
+    )
+    rate_limit_rpm: int = Field(default=30, alias="RATE_LIMIT_RPM")
+
+    def effective_database_url(self) -> str:
+        """Return configured DATABASE_URL or default embedded SQLite app DB."""
+        if self.database_url.strip():
+            return self.database_url.strip()
+        app_db = self.resolve_path(self.sqlite_db_path).parent / "app.db"
+        return f"sqlite:///{app_db.as_posix()}"
 
     def resolve_path(self, path: Path) -> Path:
         """Resolve relative paths against the project root."""

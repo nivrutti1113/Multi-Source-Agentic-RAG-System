@@ -11,19 +11,22 @@ env/
 # Environment variables & secrets
 .env
 .env.local
+frontend/.env.local
 
-# Local vector stores, SQLite checkpoints, and runtime telemetry
+# Next.js build artifacts
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Local vector stores, tenant uploads, SQLite checkpoints, and runtime telemetry
 data/chroma_db/
 data/checkpoints/
+data/tenants/
 *.db
 *.db-shm
 *.db-wal
 *.sqlite
 *.sqlite3
-
-# Generated evaluation artifacts (keep sample/template if tracked, ignore local runs if desired)
-# Uncomment below if you don't want reports committed:
-# reports/
 
 # IDE & OS
 .vscode/

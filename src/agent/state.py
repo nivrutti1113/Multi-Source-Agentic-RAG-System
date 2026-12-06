@@ -9,3 +9,4 @@ class AgentState(MessagesState):
     """Conversational state persisted by SQLite checkpointer across turns."""
 
     retrieval_mode: str
+    tenant_id: str

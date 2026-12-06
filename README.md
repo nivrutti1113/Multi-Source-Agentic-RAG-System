@@ -1,25 +1,26 @@
 # Multi-Source Agentic RAG System
 
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-blue.svg)](https://www.python.org/downloads/)
+[![Next.js 16](https://img.shields.io/badge/Frontend-Next.js%2016%20%2B%20Tailwind-000000.svg)](https://nextjs.org/)
+[![FastAPI](https://img.shields.io/badge/Backend-FastAPI%20%2B%20SSE-009688.svg)](https://fastapi.tiangolo.com/)
 [![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-1C3C3C.svg)](https://langchain-ai.github.io/langgraph/)
 [![Groq](https://img.shields.io/badge/LLM-Groq%20GPT--OSS%20120B-F55036.svg)](https://groq.com/)
 [![ChromaDB](https://img.shields.io/badge/Vector%20Store-ChromaDB%20%2B%20BM25-FF6F00.svg)](https://www.trychroma.com/)
 [![RAGAS](https://img.shields.io/badge/Evaluation-RAGAS-6E56CF.svg)](https://docs.ragas.io/)
 [![LangSmith](https://img.shields.io/badge/Observability-LangSmith-10B981.svg)](https://smith.langchain.com/)
 
-A production-structured **Multi-Source Agentic RAG** system built with **LangGraph** and **Groq (`openai/gpt-oss-120b`)**. Instead of forcing every query through a static single-vector lookup, the agent autonomously plans and routes across five specialized tools—internal hybrid document search, live web search, Wikipedia, real-time stock market data, and deterministic AST-based math—while persisting multi-turn state in **SQLite** and tracing every execution step in **LangSmith**.
+A full-stack, multi-tenant **Multi-Source Agentic RAG Platform** (**Aetheris Workbench**) built with **Next.js**, **FastAPI (SSE Streaming)**, **LangGraph**, and **Groq (`openai/gpt-oss-120b`)**. The agent autonomously routes across five specialized tools—tenant-isolated hybrid document search (`pdfplumber` table extraction + parent-child chunking + CRAG), live web search, Wikipedia, real-time stock market data, and AST-safe math—backed by **JWT Auth**, **SQLAlchemy** (SQLite/PostgreSQL), **LangGraph SQLite Checkpoints**, **RAGAS**, and **LangSmith**.
 
 ---
 
 ## Interface Preview
 
-### Agentic Chat & Multi-Tool Execution Trace
-![Multi-Source Agentic RAG Chat UI with Execution Trace](docs/assets/streamlit_chat_ui.png)
+### Next.js 3-Pane Agentic Workbench & Live Trace Inspector
+![Aetheris Next.js Multi-Source Agentic RAG Workbench](docs/assets/nextjs_workbench.png)
 
-### 3-Stage RAGAS Evaluation Dashboard
+### 3-Stage RAGAS Evaluation & LangSmith Telemetry
 ![3-Stage RAGAS Evaluation Dashboard](docs/assets/streamlit_eval_dashboard.png)
 
-### LangSmith Observability & Local Latency Telemetry
 ![LangSmith Remote Stats and SQLite Telemetry](docs/assets/streamlit_langsmith_telemetry.png)
 
 ---
@@ -207,37 +208,47 @@ To use your own documents, drop `.pdf`, `.md`, `.txt`, or `.csv` files into `dat
 
 ## How to Run & Use
 
-### Option A: Streamlit Web App (Recommended)
+### Option A: Full-Stack Production Workbench (FastAPI + Next.js — Recommended)
+
+Start the FastAPI backend (`http://127.0.0.1:8000`) and Next.js frontend (`http://localhost:3000`):
 
 ```bash
-streamlit run app.py
+# Terminal 1 — FastAPI REST & SSE Backend
+uvicorn backend.main:app --host 127.0.0.1 --port 8000
+
+# Terminal 2 — Next.js Frontend Workbench
+cd frontend
+npm install
+npm run build && npm run start
 ```
 
-Open the local URL printed in the terminal (usually `http://localhost:8501`):
+Open **http://localhost:3000**:
+1. **Create a Workspace** (with optional 1-click seeding of the 3 enterprise sample docs) or **Sign In**.
+2. **Agentic Workbench**: Ask questions across uploaded PDFs, web, Wikipedia, stock quotes, and math—responses stream live over SSE with real-time tool steps and a **Trace Inspector** drawer showing every retrieved chunk's `dense`, `bm25`, `rrf`, and `rerank` scores.
+3. **Knowledge Base**: Drag-and-drop `.pdf`, `.md`, `.txt`, or `.csv` files (parsed with `pdfplumber` table extraction + parent-child chunking in background jobs, strictly isolated per `tenant_id`).
+4. **RAGAS & Telemetry / Plans & Billing**: View P50/P95 latency, run 3-stage RAGAS benchmarks, and manage tenant monthly quotas.
 
-1. **Chat Across Multiple Sources**: Ask a question in the **Agentic Chat** tab—the LangGraph agent automatically selects and chains the right tools.
-2. **Inspect Execution Traces**: Expand `🔎 Execution Trace` under any reply to inspect which tools ran, arguments passed, retrieved document chunks, dense/RRF/cross-encoder scores, and latency.
-3. **Upload Custom Documents**: Use the sidebar uploader (`PDF, MD, TXT, CSV`) and click **Save & Ingest Uploads** to query your own files immediately.
-4. **Switch Retrieval Mode or Thread**: Toggle `hybrid_rerank` / `hybrid` / `similarity` or create/switch persistent SQLite threads from the sidebar (conversations survive restarts).
-5. **View Benchmarks & Telemetry**: Switch to the **RAGAS Evaluation & LangSmith Telemetry** tab to run evaluations, view charts, and inspect P50/P95 latency.
-
-#### Example Prompts to Try
-- **Internal Docs + Math**: *"What was Aurora Cloud Corp's FY2025 total revenue, and what percentage came from AUR-RAG-PRO?"*
-- **Docs + Live Stock + Math**: *"What was Aurora Cloud Corp's FY2025 revenue, what is NVDA's current stock price, and how many NVDA shares equal $10,000?"*
-- **Wikipedia + Web Search**: *"Summarize Reciprocal Rank Fusion from Wikipedia and find recent benchmarks comparing BM25 + dense retrieval."*
-- **Security Policy Lookup**: *"What is the SEV-1 incident acknowledgment SLA and SQLite retention policy?"*
-
-### Option B: Interactive Terminal CLI
+### Option B: Docker Compose (FastAPI + Next.js + PostgreSQL + Redis)
 
 ```bash
+docker compose up --build
+```
+
+### Option C: Lightweight Streamlit UI or Terminal CLI
+
+```bash
+# Single-user Streamlit UI (http://localhost:8501)
+streamlit run app.py
+
+# Interactive Rich Terminal CLI
 python scripts/cli.py --thread-id demo-session --mode hybrid_rerank
 ```
 
-In-chat commands:
-- `/mode <similarity|hybrid|hybrid_rerank>` — switch retrieval strategy live
-- `/threads` — list all persisted SQLite conversation threads
-- `/history` — print checkpointed messages for the current thread
-- `/quit` — exit
+#### Example Prompts to Try
+- **Internal Docs + Math**: *"What was Aurora Cloud Corp's FY2025 total revenue, and what percentage came from AUR-RAG-PRO?"*
+- **Docs + Live Stock + Math**: *"Check NVDA's current stock price and calculate how many NVDA shares equal 10% of Aurora Cloud Corp's FY2025 revenue ($41.28M)."*
+- **Wikipedia + Web Search**: *"Summarize Reciprocal Rank Fusion from Wikipedia and find recent benchmarks comparing BM25 + dense retrieval."*
+- **Security Policy Lookup**: *"What is the SEV-1 incident acknowledgment SLA and SQLite retention policy?"*
 
 ### Running the 3-Stage Evaluation
 
@@ -255,9 +266,10 @@ python scripts/run_evaluation.py --retrieval-only
 
 ```bash
 pytest -v
+cd frontend && npm run lint && npm run build
 ```
 
-All 15 unit and integration tests cover AST math safety, document chunking, BM25 persistence, 3-stage hybrid retrieval, SQLite thread persistence across fresh agent instances, P50/P95 telemetry aggregation, and 3-stage evaluation reporting.
+All **17** backend unit and integration tests cover FastAPI JWT auth, cross-tenant document/thread isolation, SSE streaming, prompt-injection & PII redaction guardrails, billing upgrades, AST math safety, parent-child chunking, BM25 persistence, 3-stage hybrid retrieval, SQLite thread persistence, and 3-stage evaluation reporting.
 
 ---
 

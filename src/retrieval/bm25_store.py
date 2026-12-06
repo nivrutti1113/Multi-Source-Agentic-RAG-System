@@ -1,4 +1,4 @@
-"""Persistent BM25 sparse retrieval index backed by rank-bm25 and JSON storage."""
+"""Persistent tenant-aware BM25 sparse retrieval index backed by rank-bm25 and JSON storage."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ def tokenize(text: str) -> list[str]:
 
 
 class BM25Store:
-    """Sparse keyword retriever using BM25Okapi with disk persistence."""
+    """Sparse keyword retriever using BM25Okapi with disk persistence and tenant filtering."""
 
     def __init__(self, index_path: Path | str | None = None) -> None:
         self.index_path = Path(index_path) if index_path else None
@@ -33,6 +33,28 @@ class BM25Store:
     @property
     def size(self) -> int:
         return len(self.documents)
+
+    def count_for_tenant(self, tenant_id: str | None = None) -> int:
+        if not tenant_id:
+            return len(self.documents)
+        return sum(
+            1
+            for d in self.documents
+            if str(d.metadata.get("tenant_id", "default")) == tenant_id
+        )
+
+    def sources_for_tenant(self, tenant_id: str | None = None) -> list[str]:
+        return sorted(
+            {
+                str(d.metadata.get("source"))
+                for d in self.documents
+                if d.metadata.get("source")
+                and (
+                    tenant_id is None
+                    or str(d.metadata.get("tenant_id", "default")) == tenant_id
+                )
+            }
+        )
 
     def build(self, documents: list[Document]) -> None:
         """Build BM25 index from documents and persist to disk if configured."""
@@ -69,8 +91,10 @@ class BM25Store:
             BM25Okapi(self._tokenized_corpus) if self._tokenized_corpus else None
         )
 
-    def search(self, query: str, k: int = 10) -> list[tuple[Document, float]]:
-        """Return top-k (Document, bm25_score) pairs sorted descending."""
+    def search(
+        self, query: str, k: int = 10, tenant_id: str | None = None
+    ) -> list[tuple[Document, float]]:
+        """Return top-k (Document, bm25_score) pairs sorted descending, optionally filtered by tenant_id."""
         if not self._bm25 or not self.documents:
             return []
         query_tokens = tokenize(query)
@@ -82,11 +106,13 @@ class BM25Store:
 
         candidates: list[tuple[int, float, int]] = []
         for i, doc_tokens in enumerate(self._tokenized_corpus):
+            if tenant_id is not None:
+                doc_tenant = str(self.documents[i].metadata.get("tenant_id", "default"))
+                if doc_tenant != tenant_id:
+                    continue
             overlap = len(query_set.intersection(doc_tokens))
             bm25_score = float(scores[i])
             if overlap > 0 or bm25_score > 0.0:
-                # For tiny corpora (N <= 3), BM25 IDF can be <= 0 when df >= N/2;
-                # use overlap count as a deterministic floor/tie-breaker.
                 effective_score = bm25_score if bm25_score > 0.0 else float(overlap) * 1e-3
                 candidates.append((i, effective_score, overlap))
 
