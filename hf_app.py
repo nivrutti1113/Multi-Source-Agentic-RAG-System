@@ -48,7 +48,7 @@ from backend.main import app as fastapi_app  # noqa: E402
 try:
     import gradio as gr
 
-    with gr.Blocks(title="Multi-Source Agentic RAG API") as _status_ui:
+    with gr.Blocks() as _status_ui:
         gr.Markdown(
             """
             # Multi-Source Agentic RAG — FastAPI Backend
