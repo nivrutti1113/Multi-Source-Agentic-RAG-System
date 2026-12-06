@@ -5,6 +5,8 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+os.environ.setdefault("GRADIO_SSR_MODE", "false")
+
 import uvicorn
 
 
@@ -91,5 +93,20 @@ except ImportError:
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", "7860"))
-    uvicorn.run(app, host="0.0.0.0", port=port)
+    port_str = (
+        os.environ.get("GRADIO_SERVER_PORT")
+        or os.environ.get("SERVER_PORT")
+        or os.environ.get("PORT")
+        or "7860"
+    )
+    print(
+        "hf_app_boot_env:",
+        {
+            "GRADIO_SERVER_PORT": os.environ.get("GRADIO_SERVER_PORT"),
+            "SERVER_PORT": os.environ.get("SERVER_PORT"),
+            "PORT": os.environ.get("PORT"),
+            "chosen_port": port_str,
+        },
+        flush=True,
+    )
+    uvicorn.run(app, host="0.0.0.0", port=int(port_str))
