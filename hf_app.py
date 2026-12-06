@@ -48,6 +48,28 @@ from backend.main import app as fastapi_app  # noqa: E402
 try:
     import gradio as gr
 
+    def _compute_status_impl() -> str:
+        from backend.main import get_agent
+        from src.config import get_settings
+
+        settings = get_settings()
+        agent = get_agent()
+        chunks = agent.retriever.collection_count()
+        return (
+            f"Status: OK | Model: {settings.groq_model} | "
+            f"Retrieval: {settings.retrieval_mode} | Default Chunks: {chunks}"
+        )
+
+    try:
+        import spaces
+
+        @spaces.GPU(duration=10)
+        def _inspect_compute_status() -> str:
+            return _compute_status_impl()
+    except ImportError:
+        def _inspect_compute_status() -> str:
+            return _compute_status_impl()
+
     with gr.Blocks() as _status_ui:
         gr.Markdown(
             """
@@ -59,6 +81,9 @@ try:
             - Chat SSE Stream: `POST /api/chat/stream`
             """
         )
+        _check_btn = gr.Button("Check Backend & Compute Status")
+        _status_out = gr.Textbox(label="Backend Runtime Status")
+        _check_btn.click(fn=_inspect_compute_status, outputs=_status_out)
 
     app = gr.mount_gradio_app(fastapi_app, _status_ui, path="/")
 except ImportError:
