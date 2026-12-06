@@ -360,8 +360,8 @@ export function WorkbenchApp() {
 
   if (booting) {
     return (
-      <div className="min-h-screen bg-[#050608] flex items-center justify-center text-zinc-400 text-sm gap-2">
-        <Loader2 className="w-4 h-4 animate-spin text-zinc-200" />
+      <div className="min-h-screen bg-[#3C3F47] flex items-center justify-center text-zinc-200 text-sm gap-2">
+        <Loader2 className="w-4 h-4 animate-spin text-white" />
         Loading Multi-Source Agentic RAG Workbench...
       </div>
     );
@@ -370,26 +370,26 @@ export function WorkbenchApp() {
   const indexedDocsCount = documents.filter((d) => d.status === "indexed").length;
 
   return (
-    <div className="h-screen w-screen overflow-hidden bg-[#050608] text-zinc-100 flex">
+    <div className="h-screen w-screen overflow-hidden bg-[#3C3F47] text-zinc-100 flex">
       {/* LEFT NAVIGATION RAIL */}
-      <aside className="w-64 lg:w-72 border-r border-zinc-800/80 bg-[#0A0B0F] flex flex-col shrink-0">
+      <aside className="w-64 lg:w-72 border-r border-zinc-600/60 bg-[#32353C] flex flex-col shrink-0">
         {/* Brand Header */}
-        <div className="p-4 border-b border-zinc-800/80 flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-zinc-100 flex items-center justify-center text-zinc-950 font-bold text-sm shrink-0">
+        <div className="p-4 border-b border-zinc-600/60 flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-xl bg-[#090A0E] border border-zinc-500/40 flex items-center justify-center text-white font-bold text-sm shrink-0">
             M
           </div>
           <div className="min-w-0">
             <div className="text-sm font-semibold text-white truncate">
               Multi-Source RAG
             </div>
-            <div className="text-[11px] text-zinc-500 truncate">
+            <div className="text-[11px] text-zinc-300 truncate">
               LangGraph · Groq GPT-OSS 120B
             </div>
           </div>
         </div>
 
         {/* Navigation Views */}
-        <div className="p-2.5 border-b border-zinc-800/80 space-y-1">
+        <div className="p-2.5 border-b border-zinc-600/60 space-y-1">
           <NavButton
             active={view === "chat"}
             icon={<MessageSquare className="w-4 h-4" />}
@@ -412,11 +412,11 @@ export function WorkbenchApp() {
         </div>
 
         {/* Retrieval Strategy Switcher */}
-        <div className="px-3 py-3 border-b border-zinc-800/80 space-y-2">
-          <div className="text-[11px] font-medium text-zinc-500 uppercase tracking-wider">
+        <div className="px-3 py-3 border-b border-zinc-600/60 space-y-2">
+          <div className="text-[11px] font-medium text-zinc-300 uppercase tracking-wider">
             Retrieval Mode
           </div>
-          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#050608] border border-zinc-800">
+          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#292C32] border border-zinc-600/60">
             {(
               [
                 ["hybrid_rerank", "Rerank"],
@@ -430,8 +430,8 @@ export function WorkbenchApp() {
                 onClick={() => setRetrievalMode(val)}
                 className={`py-1.5 rounded-lg text-[11px] font-medium transition cursor-pointer ${
                   retrievalMode === val
-                    ? "bg-zinc-100 text-zinc-950 font-semibold"
-                    : "text-zinc-400 hover:text-zinc-100"
+                    ? "bg-[#090A0E] text-white font-semibold shadow-sm"
+                    : "text-zinc-300 hover:text-white"
                 }`}
               >
                 {lbl}
@@ -445,20 +445,20 @@ export function WorkbenchApp() {
           <button
             type="button"
             onClick={handleNewThread}
-            className="w-full py-2 px-3 rounded-xl bg-[#12141A] hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-100 flex items-center justify-center gap-1.5 transition cursor-pointer"
+            className="w-full py-2 px-3 rounded-xl bg-[#090A0E] hover:bg-black border border-zinc-600/50 text-xs font-medium text-white flex items-center justify-center gap-1.5 transition cursor-pointer"
           >
-            <Plus className="w-3.5 h-3.5 text-zinc-300" />
+            <Plus className="w-3.5 h-3.5 text-zinc-200" />
             New Conversation
           </button>
 
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-2.5" />
+            <Search className="w-3.5 h-3.5 text-zinc-300 absolute left-2.5 top-2.5" />
             <input
               type="text"
               value={threadFilter}
               onChange={(e) => setThreadFilter(e.target.value)}
               placeholder="Search threads..."
-              className="w-full pl-8 pr-2.5 py-1.5 rounded-lg bg-[#050608] border border-zinc-800 text-xs text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-zinc-600"
+              className="w-full pl-8 pr-2.5 py-1.5 rounded-lg bg-[#444852] border border-zinc-500/50 text-xs text-white placeholder:text-zinc-300 focus:outline-none focus:border-zinc-300"
             />
           </div>
 
@@ -469,15 +469,15 @@ export function WorkbenchApp() {
                 onClick={() => selectThread(t.thread_id)}
                 className={`group px-2.5 py-2 rounded-lg text-xs flex items-center justify-between gap-2 cursor-pointer transition ${
                   activeThreadId === t.thread_id && view === "chat"
-                    ? "bg-zinc-800/90 text-white border border-zinc-700"
-                    : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200 border border-transparent"
+                    ? "bg-[#444852] text-white border border-zinc-500/60"
+                    : "text-zinc-200 hover:bg-[#3B3E47] hover:text-white border border-transparent"
                 }`}
               >
                 <span className="truncate">{t.title}</span>
                 <button
                   type="button"
                   onClick={(e) => handleDeleteThread(t.thread_id, e)}
-                  className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-zinc-700 hover:text-red-300 transition shrink-0"
+                  className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-[#090A0E] hover:text-red-300 transition shrink-0"
                   title="Delete thread"
                 >
                   <Trash2 className="w-3 h-3" />
@@ -499,18 +499,18 @@ export function WorkbenchApp() {
       ) : (
         <div className="flex-1 flex min-w-0">
           {/* Center Chat Column */}
-          <main className="flex-1 flex flex-col min-w-0 bg-[#050608]">
+          <main className="flex-1 flex flex-col min-w-0 bg-[#3C3F47]">
             {/* Top Bar */}
-            <header className="h-14 px-5 border-b border-zinc-800/80 flex items-center justify-between gap-3 shrink-0 bg-[#0A0B0F]/80 backdrop-blur">
+            <header className="h-14 px-5 border-b border-zinc-600/60 flex items-center justify-between gap-3 shrink-0 bg-[#32353C]/95 backdrop-blur">
               <div className="flex items-center gap-3 min-w-0">
-                <span className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-full bg-zinc-900 text-zinc-200 border border-zinc-800 whitespace-nowrap shrink-0">
-                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-300" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-full bg-[#090A0E] text-zinc-100 border border-zinc-600/50 whitespace-nowrap shrink-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-200" />
                   Groq GPT-OSS 120B
                 </span>
                 <button
                   type="button"
                   onClick={() => setView("docs")}
-                  className="text-xs text-zinc-400 hover:text-zinc-100 inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+                  className="text-xs text-zinc-200 hover:text-white inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
                   {indexedDocsCount} indexed docs
@@ -522,8 +522,8 @@ export function WorkbenchApp() {
                 onClick={() => setInspectorOpen((v) => !v)}
                 className={`px-3 py-1.5 rounded-lg border text-xs font-medium inline-flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap shrink-0 ${
                   inspectorOpen
-                    ? "bg-zinc-100 border-zinc-100 text-zinc-950"
-                    : "bg-zinc-900 border-zinc-800 text-zinc-300 hover:text-white"
+                    ? "bg-[#090A0E] border-zinc-500/60 text-white"
+                    : "bg-[#444852] border-zinc-500/40 text-zinc-100 hover:bg-[#4F5460]"
                 }`}
               >
                 <PanelRight className="w-3.5 h-3.5" />
@@ -536,14 +536,14 @@ export function WorkbenchApp() {
               {messages.length === 0 ? (
                 <div className="max-w-3xl mx-auto pt-8 lg:pt-14 space-y-8">
                   <div className="text-center space-y-3">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs font-medium">
-                      <Sparkles className="w-3.5 h-3.5 text-zinc-400" />
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#090A0E] border border-zinc-600/50 text-zinc-100 text-xs font-medium">
+                      <Sparkles className="w-3.5 h-3.5 text-zinc-200" />
                       Multi-Source Agentic RAG · Hybrid + CRAG
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                       What should we research or compute?
                     </h1>
-                    <p className="text-sm text-zinc-400 max-w-xl mx-auto">
+                    <p className="text-sm text-zinc-200 max-w-xl mx-auto">
                       Ask across your Knowledge Base documents, live web search,
                       Wikipedia, real-time stock quotes, and deterministic math.
                     </p>
@@ -555,17 +555,17 @@ export function WorkbenchApp() {
                         key={sp.title}
                         type="button"
                         onClick={() => handleSendPrompt(sp.prompt)}
-                        className="text-left p-4 rounded-2xl bg-[#0A0B0F] hover:bg-[#12141A] border border-zinc-800 hover:border-zinc-600 transition group cursor-pointer"
+                        className="text-left p-4 rounded-2xl bg-[#32353C] hover:bg-[#444852] border border-zinc-500/40 hover:border-zinc-400 transition group cursor-pointer"
                       >
                         <div className="flex items-center justify-between mb-1.5">
-                          <span className="text-sm font-medium text-zinc-100 group-hover:text-white transition">
+                          <span className="text-sm font-medium text-white">
                             {sp.title}
                           </span>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400">
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#090A0E] border border-zinc-600/50 text-zinc-200">
                             {sp.badge}
                           </span>
                         </div>
-                        <p className="text-xs text-zinc-400 leading-relaxed line-clamp-2">
+                        <p className="text-xs text-zinc-300 leading-relaxed line-clamp-2">
                           {sp.prompt}
                         </p>
                       </button>
@@ -578,13 +578,13 @@ export function WorkbenchApp() {
                     <div key={m.id} className="space-y-2">
                       {m.role === "user" ? (
                         <div className="flex justify-end">
-                          <div className="max-w-[85%] rounded-2xl bg-[#16181F] border border-zinc-800 px-4 py-3 text-sm text-zinc-100 leading-relaxed whitespace-pre-wrap">
+                          <div className="max-w-[85%] rounded-2xl bg-[#0D0F14] border border-zinc-600/50 px-4 py-3 text-sm text-zinc-100 leading-relaxed whitespace-pre-wrap">
                             {m.content}
                           </div>
                         </div>
                       ) : (
                         <div className="flex items-start gap-3.5">
-                          <div className="w-7 h-7 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-950 font-bold text-xs shrink-0 mt-1">
+                          <div className="w-7 h-7 rounded-lg bg-[#090A0E] border border-zinc-500/40 flex items-center justify-center text-white font-bold text-xs shrink-0 mt-1">
                             A
                           </div>
                           <div className="flex-1 min-w-0 space-y-2.5">
@@ -596,14 +596,14 @@ export function WorkbenchApp() {
                                   {m.live_steps.map((step) => (
                                     <div
                                       key={step.id}
-                                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0E1015] border border-zinc-800 text-xs font-mono text-zinc-300"
+                                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#090A0E] border border-zinc-600/50 text-xs font-mono text-zinc-200"
                                     >
                                       {step.status === "running" ? (
-                                        <Loader2 className="w-3 h-3 animate-spin text-zinc-300" />
+                                        <Loader2 className="w-3 h-3 animate-spin text-zinc-200" />
                                       ) : (
-                                        <CheckCircle2 className="w-3 h-3 text-zinc-200" />
+                                        <CheckCircle2 className="w-3 h-3 text-white" />
                                       )}
-                                      <span className="text-zinc-100">
+                                      <span className="text-white">
                                         {step.tool}
                                       </span>
                                     </div>
@@ -620,9 +620,9 @@ export function WorkbenchApp() {
                                     setInspectedMessage(m);
                                     setInspectorOpen(true);
                                   }}
-                                  className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#0E1015] hover:bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300 transition cursor-pointer"
+                                  className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#090A0E] hover:bg-black border border-zinc-600/50 text-xs font-mono text-zinc-200 transition cursor-pointer"
                                 >
-                                  <Cpu className="w-3.5 h-3.5 text-zinc-400" />
+                                  <Cpu className="w-3.5 h-3.5 text-zinc-300" />
                                   <span>
                                     {m.tools_used && m.tools_used.length > 0
                                       ? m.tools_used.join(" → ")
@@ -630,16 +630,16 @@ export function WorkbenchApp() {
                                   </span>
                                   {m.retrieved_chunks &&
                                     m.retrieved_chunks.length > 0 && (
-                                      <span className="text-zinc-400">
+                                      <span className="text-zinc-300">
                                         · {m.retrieved_chunks.length} chunks
                                       </span>
                                     )}
                                   {m.latency_seconds !== undefined && (
-                                    <span className="text-zinc-400">
+                                    <span className="text-zinc-300">
                                       · {m.latency_seconds.toFixed(2)}s
                                     </span>
                                   )}
-                                  <span className="text-zinc-500">
+                                  <span className="text-zinc-400">
                                     → Inspect
                                   </span>
                                 </button>
@@ -649,8 +649,8 @@ export function WorkbenchApp() {
                               <MarkdownMessage content={m.content} />
                             ) : (
                               m.isStreaming && (
-                                <div className="inline-flex items-center gap-2 text-xs text-zinc-400 py-1">
-                                  <Loader2 className="w-3.5 h-3.5 animate-spin text-zinc-300" />
+                                <div className="inline-flex items-center gap-2 text-xs text-zinc-200 py-1">
+                                  <Loader2 className="w-3.5 h-3.5 animate-spin text-white" />
                                   {statusLabel || "Thinking..."}
                                 </div>
                               )
@@ -669,12 +669,12 @@ export function WorkbenchApp() {
             <div className="px-4 sm:px-8 pb-5 pt-2">
               <div className="max-w-3xl mx-auto space-y-2">
                 {chatError && (
-                  <div className="px-3.5 py-2 rounded-xl bg-red-950/40 border border-red-800/50 text-xs text-red-300">
+                  <div className="px-3.5 py-2 rounded-xl bg-red-950/60 border border-red-700/60 text-xs text-red-200">
                     {chatError}
                   </div>
                 )}
 
-                <div className="rounded-2xl bg-[#0A0B0F] border border-zinc-800 focus-within:border-zinc-600 transition p-3 shadow-xl">
+                <div className="rounded-2xl bg-[#32353C] border border-zinc-500/50 focus-within:border-zinc-300 transition p-3 shadow-lg">
                   <textarea
                     rows={2}
                     value={input}
@@ -686,11 +686,11 @@ export function WorkbenchApp() {
                       }
                     }}
                     placeholder="Ask across Knowledge Base docs, web search, Wikipedia, stock prices, or math..."
-                    className="w-full bg-transparent text-sm text-zinc-100 placeholder:text-zinc-500 resize-none focus:outline-none leading-relaxed"
+                    className="w-full bg-transparent text-sm text-white placeholder:text-zinc-300 resize-none focus:outline-none leading-relaxed"
                   />
 
-                  <div className="flex items-center justify-between pt-2 border-t border-zinc-800/70">
-                    <span className="text-[11px] font-mono text-zinc-500">
+                  <div className="flex items-center justify-between pt-2 border-t border-zinc-600/60">
+                    <span className="text-[11px] font-mono text-zinc-300">
                       mode: {retrievalMode}
                     </span>
 
@@ -698,7 +698,7 @@ export function WorkbenchApp() {
                       <button
                         type="button"
                         onClick={() => abortRef.current?.abort()}
-                        className="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-medium text-zinc-200 inline-flex items-center gap-1.5 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl bg-[#090A0E] hover:bg-black border border-zinc-600/50 text-xs font-medium text-white inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <Square className="w-3 h-3 fill-current" />
                         Stop
@@ -708,7 +708,7 @@ export function WorkbenchApp() {
                         type="button"
                         disabled={!input.trim()}
                         onClick={() => handleSendPrompt()}
-                        className="px-3.5 py-1.5 rounded-xl bg-zinc-100 hover:bg-white disabled:opacity-40 text-zinc-950 font-semibold text-xs inline-flex items-center gap-1.5 transition cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-xl bg-[#090A0E] hover:bg-black disabled:opacity-40 text-white border border-zinc-600/50 font-semibold text-xs inline-flex items-center gap-1.5 transition cursor-pointer"
                       >
                         Send
                         <Send className="w-3.5 h-3.5" />
@@ -752,18 +752,18 @@ function NavButton({
       onClick={onClick}
       className={`w-full px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between transition cursor-pointer ${
         active
-          ? "bg-zinc-900 text-white border border-zinc-800"
-          : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900/50 border border-transparent"
+          ? "bg-[#444852] text-white border border-zinc-500/50"
+          : "text-zinc-200 hover:text-white hover:bg-[#3B3E47] border border-transparent"
       }`}
     >
       <span className="flex items-center gap-2.5">
-        <span className={active ? "text-zinc-100" : "text-zinc-500"}>
+        <span className={active ? "text-white" : "text-zinc-300"}>
           {icon}
         </span>
         {label}
       </span>
       {badge !== undefined && (
-        <span className="px-1.5 py-0.5 rounded-md bg-zinc-950 border border-zinc-800 text-[10px] font-mono text-zinc-300">
+        <span className="px-1.5 py-0.5 rounded-md bg-[#090A0E] border border-zinc-600/50 text-[10px] font-mono text-zinc-100">
           {badge}
         </span>
       )}

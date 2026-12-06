@@ -38,7 +38,7 @@ export function MarkdownMessage({ content }: MarkdownMessageProps) {
               href={href}
               target="_blank"
               rel="noreferrer"
-              className="text-amber-400 hover:text-amber-300 underline underline-offset-2"
+              className="text-white hover:text-zinc-300 underline underline-offset-2"
             >
               {children}
             </a>
@@ -59,7 +59,7 @@ export function MarkdownMessage({ content }: MarkdownMessageProps) {
                     title="Copy code"
                   >
                     {copiedCode === rawText ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <Check className="w-3.5 h-3.5 text-zinc-100" />
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}
