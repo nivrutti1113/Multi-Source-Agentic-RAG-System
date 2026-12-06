@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 import threading
 from dataclasses import dataclass, field
@@ -93,15 +94,21 @@ class HybridRetriever:
             if self._embeddings is None:
                 from langchain_huggingface import HuggingFaceEmbeddings
 
+                # ZeroGPU main process cannot allocate CUDA outside @spaces.GPU; force CPU when SPACES_ZERO_GPU=1.
+                device = os.environ.get("EMBEDDING_DEVICE") or (
+                    "cpu" if os.environ.get("SPACES_ZERO_GPU") == "1" else None
+                )
+                extra_kwargs = {"device": device} if device else {}
                 try:
                     self._embeddings = HuggingFaceEmbeddings(
                         model_name=self.settings.embedding_model,
-                        model_kwargs={"local_files_only": True},
+                        model_kwargs={"local_files_only": True, **extra_kwargs},
                         encode_kwargs={"normalize_embeddings": True},
                     )
                 except Exception:
                     self._embeddings = HuggingFaceEmbeddings(
                         model_name=self.settings.embedding_model,
+                        model_kwargs=extra_kwargs,
                         encode_kwargs={"normalize_embeddings": True},
                     )
             return self._embeddings
@@ -112,13 +119,21 @@ class HybridRetriever:
             if self._reranker is None:
                 from sentence_transformers import CrossEncoder
 
+                device = os.environ.get("EMBEDDING_DEVICE") or (
+                    "cpu" if os.environ.get("SPACES_ZERO_GPU") == "1" else None
+                )
+                device_kwargs = {"device": device} if device else {}
                 try:
                     self._reranker = CrossEncoder(
                         self.settings.cross_encoder_model,
                         local_files_only=True,
+                        **device_kwargs,
                     )
                 except Exception:
-                    self._reranker = CrossEncoder(self.settings.cross_encoder_model)
+                    self._reranker = CrossEncoder(
+                        self.settings.cross_encoder_model,
+                        **device_kwargs,
+                    )
             return self._reranker
 
     @property

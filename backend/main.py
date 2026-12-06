@@ -755,7 +755,13 @@ def seed_samples(
         ).all()
     }
     if not existing_names:
-        recs = _seed_tenant_samples(db, user.tenant_id, get_settings())
+        try:
+            recs = _seed_tenant_samples(db, user.tenant_id, get_settings())
+        except Exception as exc:
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail=f"Failed to seed sample documents: {type(exc).__name__}: {exc}",
+            ) from exc
         return [_serialize_doc(r) for r in recs]
     all_recs = db.scalars(
         select(DocumentRecord).where(DocumentRecord.tenant_id == user.tenant_id)
