@@ -11,14 +11,16 @@ import {
   RefreshCw,
 } from "lucide-react";
 import {
+  fetchBenchmark60q,
   fetchEvaluationReport,
   fetchTelemetry,
   runEvaluation,
 } from "@/lib/api";
-import type { EvalReport, TelemetryData } from "@/lib/types";
+import type { Benchmark60qReport, EvalReport, TelemetryData } from "@/lib/types";
 
 export function ObservabilityPanel() {
   const [report, setReport] = useState<EvalReport | null>(null);
+  const [bench60, setBench60] = useState<Benchmark60qReport | null>(null);
   const [telemetry, setTelemetry] = useState<TelemetryData | null>(null);
   const [runningEval, setRunningEval] = useState<"none" | "offline" | "ragas">(
     "none"
@@ -28,11 +30,13 @@ export function ObservabilityPanel() {
   async function loadAll() {
     setError("");
     try {
-      const [rep, tel] = await Promise.all([
+      const [rep, b60, tel] = await Promise.all([
         fetchEvaluationReport(),
+        fetchBenchmark60q(),
         fetchTelemetry(),
       ]);
       setReport(rep);
+      setBench60(b60);
       setTelemetry(tel);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load metrics.");
@@ -41,10 +45,11 @@ export function ObservabilityPanel() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([fetchEvaluationReport(), fetchTelemetry()])
-      .then(([rep, tel]) => {
+    Promise.all([fetchEvaluationReport(), fetchBenchmark60q(), fetchTelemetry()])
+      .then(([rep, b60, tel]) => {
         if (!active) return;
         setReport(rep);
+        setBench60(b60);
         setTelemetry(tel);
       })
       .catch((err) => {
@@ -81,10 +86,10 @@ export function ObservabilityPanel() {
             <h1 className="text-2xl font-semibold text-white">
               RAGAS Benchmarks & LangSmith Observability
             </h1>
-            <p className="text-sm text-zinc-200 mt-1">
-              Latency telemetry paired with 3-stage retrieval evaluation across
-              8 golden QA pairs.
-            </p>
+              <p className="text-xs text-zinc-400 mt-1">
+                Latency telemetry paired with 3-stage retrieval &amp; adversarial abstention evaluation across{" "}
+                {report?.stages?.[0]?.num_samples ?? 60} golden &amp; unanswerable QA pairs.
+              </p>
           </div>
           <button
             type="button"
@@ -219,6 +224,8 @@ export function ObservabilityPanel() {
                       <th className="py-2.5 px-3 text-right">Faithfulness</th>
                       <th className="py-2.5 px-3 text-right">Ans. Relevancy</th>
                       <th className="py-2.5 px-3 text-right">MRR</th>
+                      <th className="py-2.5 px-3 text-right">Abstention</th>
+                      <th className="py-2.5 px-3 text-right">Avg (ms)</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-zinc-600/40 font-mono text-xs">
@@ -241,6 +248,14 @@ export function ObservabilityPanel() {
                         </td>
                         <td className="py-3 px-3 text-right text-white font-semibold">
                           {st.mrr.toFixed(3)}
+                        </td>
+                        <td className="py-3 px-3 text-right text-zinc-100">
+                          {st.abstention_accuracy !== null && st.abstention_accuracy !== undefined
+                            ? st.abstention_accuracy.toFixed(3)
+                            : "N/A"}
+                        </td>
+                        <td className="py-3 px-3 text-right text-zinc-200">
+                          {st.avg_retrieval_ms.toFixed(0)}
                         </td>
                       </tr>
                     ))}
@@ -279,11 +294,69 @@ export function ObservabilityPanel() {
               </div>
             </>
           ) : (
-            <div className="text-xs text-zinc-300 py-6 text-center">
+              <div className="text-xs text-zinc-300 py-6 text-center">
               No evaluation report found yet.
             </div>
           )}
         </div>
+
+        {/* 60-Question Adversarial, Abstention & Latency Benchmark */}
+        {bench60 && bench60.dataset_total > 0 && (
+          <div className="rounded-2xl bg-[#32353C] border border-zinc-500/40 p-6 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h2 className="text-base font-semibold text-white">
+                  {bench60.dataset_total}-Question Adversarial, Abstention &amp; CPU Latency Benchmark
+                </h2>
+                <p className="text-xs text-zinc-300 mt-0.5">
+                  {bench60.answerable_count ?? 45} answerable (numeric, paraphrase, multi-hop) +{" "}
+                  {bench60.adversarial_unanswerable_count ?? 15} unanswerable traps
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2 text-xs font-mono">
+                {bench60.latency_reduction_pct !== undefined && (
+                  <span className="px-2.5 py-1 rounded-lg bg-[#090A0E] text-white border border-zinc-600/50">
+                    CPU Rerank: {bench60.baseline_hybrid_rerank_avg_ms?.toFixed(0)}ms →{" "}
+                    {bench60.optimized_hybrid_rerank_avg_ms?.toFixed(0)}ms (-{bench60.latency_reduction_pct}%)
+                  </span>
+                )}
+                {bench60.llm_abstention_passed !== undefined && (
+                  <span className="px-2.5 py-1 rounded-lg bg-[#090A0E] text-white border border-zinc-600/50">
+                    LLM Abstention: {bench60.llm_abstention_passed}/{bench60.llm_abstention_total} (
+                    {((bench60.llm_abstention_accuracy ?? 0) * 100).toFixed(0)}%)
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-zinc-600/60 text-xs text-zinc-300">
+                    <th className="py-2 px-3 text-left">Stage</th>
+                    <th className="py-2 px-3 text-right">Samples</th>
+                    <th className="py-2 px-3 text-right">Source Hit@k</th>
+                    <th className="py-2 px-3 text-right">Term Recall</th>
+                    <th className="py-2 px-3 text-right">MRR</th>
+                    <th className="py-2 px-3 text-right">Avg (ms)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-600/40 font-mono text-xs">
+                  {bench60.stages.map((st) => (
+                    <tr key={st.mode} className="hover:bg-[#444852]/70">
+                      <td className="py-2.5 px-3 text-white font-semibold">{st.mode}</td>
+                      <td className="py-2.5 px-3 text-right text-zinc-100">{st.num_samples}</td>
+                      <td className="py-2.5 px-3 text-right text-zinc-100">{st.source_hit_rate.toFixed(3)}</td>
+                      <td className="py-2.5 px-3 text-right text-zinc-100">{st.term_recall.toFixed(3)}</td>
+                      <td className="py-2.5 px-3 text-right text-white font-semibold">{st.mrr.toFixed(3)}</td>
+                      <td className="py-2.5 px-3 text-right text-zinc-200">{st.avg_retrieval_ms.toFixed(2)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
 
         {/* Tool Distribution & Recent Runs */}
         {telemetry && (

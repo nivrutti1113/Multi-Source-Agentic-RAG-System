@@ -88,10 +88,26 @@ export interface EvalStageResult {
   term_recall: number;
   mrr: number;
   avg_retrieval_ms: number;
+  num_unanswerable?: number;
+  abstention_accuracy?: number | null;
 }
 
 export interface EvalReport {
   generated_at: string | null;
+  stages: EvalStageResult[];
+}
+
+export interface Benchmark60qReport {
+  generated_at: string | null;
+  dataset_total: number;
+  answerable_count?: number;
+  adversarial_unanswerable_count?: number;
+  baseline_hybrid_rerank_avg_ms?: number;
+  optimized_hybrid_rerank_avg_ms?: number;
+  latency_reduction_pct?: number;
+  llm_abstention_accuracy?: number;
+  llm_abstention_passed?: number;
+  llm_abstention_total?: number;
   stages: EvalStageResult[];
 }
 

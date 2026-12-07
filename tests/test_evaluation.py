@@ -27,6 +27,8 @@ def test_three_stage_offline_evaluation(tmp_path: Path):
         """[
           {
             "id": "q1",
+            "category": "exact_numeric",
+            "answerable": true,
             "user_input": "What cross-encoder reranker is used?",
             "reference": "cross-encoder/ms-marco-MiniLM-L-6-v2",
             "expected_source": "rag_architecture_spec.md",
@@ -34,10 +36,21 @@ def test_three_stage_offline_evaluation(tmp_path: Path):
           },
           {
             "id": "q2",
+            "category": "exact_numeric",
+            "answerable": true,
             "user_input": "What was Aurora Cloud Corp FY2025 total revenue?",
             "reference": "$412.8 million",
             "expected_source": "aurora_q4_financial_report.md",
             "expected_terms": ["412.8 million"]
+          },
+          {
+            "id": "adv1",
+            "category": "adversarial_unanswerable",
+            "answerable": false,
+            "user_input": "Which Kubernetes helm chart version is deployed?",
+            "reference": "Not present in documents.",
+            "expected_source": "",
+            "expected_terms": []
           }
         ]""",
         encoding="utf-8",
@@ -48,6 +61,7 @@ def test_three_stage_offline_evaluation(tmp_path: Path):
         DOCUMENTS_DIR=docs_dir,
         SQLITE_DB_PATH=tmp_path / "conv.db",
         TELEMETRY_DB_PATH=tmp_path / "tel.db",
+        CRAG_RERANK_THRESHOLD=1.5,
     )
     retriever = HybridRetriever(
         settings=settings,
@@ -57,7 +71,7 @@ def test_three_stage_offline_evaluation(tmp_path: Path):
     retriever.ingest_directory(docs_dir, reset=True)
 
     examples = load_eval_dataset(eval_file)
-    assert len(examples) == 2
+    assert len(examples) == 3
 
     results, json_path, md_path = run_three_stage_evaluation(
         settings=settings,
@@ -72,3 +86,5 @@ def test_three_stage_offline_evaluation(tmp_path: Path):
     assert md_path.exists()
     assert results[-1].source_hit_rate == 1.0
     assert results[-1].term_recall == 1.0
+    assert results[-1].num_unanswerable == 1
+    assert results[-1].abstention_accuracy == 1.0

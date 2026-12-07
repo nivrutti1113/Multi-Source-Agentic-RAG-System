@@ -278,7 +278,9 @@ class MultiSourceAgenticRAG:
         }
 
         try:
-            with create_sqlite_checkpointer(self.sqlite_db_path) as checkpointer:
+            with create_sqlite_checkpointer(
+                self.sqlite_db_path, database_url=self.settings.database_url
+            ) as checkpointer:
                 graph = self._build_graph(checkpointer, tenant_id=tenant_id)
                 pre_state = graph.get_state({"configurable": {"thread_id": thread_id}})
                 prev_len = len(pre_state.values.get("messages", [])) if pre_state and pre_state.values else 0
@@ -383,7 +385,9 @@ class MultiSourceAgenticRAG:
         yield {"type": "status", "message": "Analyzing query & planning tools..."}
 
         try:
-            with create_sqlite_checkpointer(self.sqlite_db_path) as checkpointer:
+            with create_sqlite_checkpointer(
+                self.sqlite_db_path, database_url=self.settings.database_url
+            ) as checkpointer:
                 graph = self._build_graph(checkpointer, tenant_id=tenant_id)
                 pre_state = graph.get_state({"configurable": {"thread_id": thread_id}})
                 prev_len = len(pre_state.values.get("messages", [])) if pre_state and pre_state.values else 0
@@ -495,8 +499,10 @@ class MultiSourceAgenticRAG:
         }
 
     def get_history(self, thread_id: str) -> list[dict[str, str]]:
-        """Retrieve persisted user/assistant conversation turns for a thread from SQLite."""
-        with create_sqlite_checkpointer(self.sqlite_db_path) as checkpointer:
+        """Retrieve persisted user/assistant conversation turns for a thread."""
+        with create_sqlite_checkpointer(
+            self.sqlite_db_path, database_url=self.settings.database_url
+        ) as checkpointer:
             builder = StateGraph(AgentState)
             builder.add_node("agent", lambda s: s)
             builder.add_edge(START, "agent")
@@ -514,3 +520,13 @@ class MultiSourceAgenticRAG:
             elif isinstance(msg, AIMessage) and msg.content and not getattr(msg, "tool_calls", None):
                 history.append({"role": "assistant", "content": str(msg.content)})
         return history
+
+    def delete_thread(self, thread_id: str) -> None:
+        """Delete thread metadata and persisted LangGraph checkpoints (SQLite or Postgres)."""
+        self.session_store.delete_thread(thread_id)
+        if self.settings.database_url.strip() and not self.settings.database_url.strip().startswith("sqlite"):
+            with create_sqlite_checkpointer(
+                self.sqlite_db_path, database_url=self.settings.database_url
+            ) as saver:
+                if hasattr(saver, "delete_thread"):
+                    saver.delete_thread(thread_id)

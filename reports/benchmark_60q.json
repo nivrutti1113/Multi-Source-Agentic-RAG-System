@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-07T07:31:45+00:00",
+  "dataset_total": 60,
+  "answerable_count": 45,
+  "adversarial_unanswerable_count": 15,
+  "baseline_hybrid_rerank_avg_ms": 3422.5,
+  "optimized_hybrid_rerank_avg_ms": 1327.89,
+  "latency_reduction_pct": 61.2,
+  "llm_abstention_accuracy": 1.0,
+  "llm_abstention_passed": 15,
+  "llm_abstention_total": 15,
+  "stages": [
+    {
+      "mode": "similarity",
+      "num_samples": 60,
+      "context_precision": null,
+      "context_recall": null,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "source_hit_rate": 1.0,
+      "term_recall": 0.9778,
+      "mrr": 0.9611,
+      "avg_retrieval_ms": 99.09,
+      "num_unanswerable": 15,
+      "abstention_accuracy": 0.0
+    },
+    {
+      "mode": "hybrid",
+      "num_samples": 60,
+      "context_precision": null,
+      "context_recall": null,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "source_hit_rate": 1.0,
+      "term_recall": 1.0,
+      "mrr": 0.9667,
+      "avg_retrieval_ms": 96.78,
+      "num_unanswerable": 15,
+      "abstention_accuracy": 0.0
+    },
+    {
+      "mode": "hybrid_rerank",
+      "num_samples": 60,
+      "context_precision": null,
+      "context_recall": null,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "source_hit_rate": 1.0,
+      "term_recall": 1.0,
+      "mrr": 0.9889,
+      "avg_retrieval_ms": 1327.89,
+      "num_unanswerable": 15,
+      "abstention_accuracy": 0.1333
+    }
+  ]
+}

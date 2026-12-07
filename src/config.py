@@ -90,10 +90,26 @@ class Settings(BaseSettings):
     retrieval_mode: RetrievalMode = Field(default="hybrid_rerank", alias="RETRIEVAL_MODE")
     retrieval_candidate_k: int = Field(default=12, alias="RETRIEVAL_CANDIDATE_K")
     retrieval_final_k: int = Field(default=4, alias="RETRIEVAL_FINAL_K")
+    rerank_candidate_k: int = Field(default=6, alias="RERANK_CANDIDATE_K")
+    rerank_max_chars: int = Field(default=512, alias="RERANK_MAX_CHARS")
+    adaptive_rerank: bool = Field(default=True, alias="ADAPTIVE_RERANK")
+    adaptive_rerank_dense_threshold: float = Field(
+        default=0.78, alias="ADAPTIVE_RERANK_DENSE_THRESHOLD"
+    )
+    retrieval_cache_ttl_seconds: int = Field(
+        default=60, alias="RETRIEVAL_CACHE_TTL_SECONDS"
+    )
     rrf_k: int = Field(default=60, alias="RRF_K")
     dense_weight: float = Field(default=0.55, alias="DENSE_WEIGHT")
     sparse_weight: float = Field(default=0.45, alias="SPARSE_WEIGHT")
     crag_rerank_threshold: float = Field(default=-2.5, alias="CRAG_RERANK_THRESHOLD")
+
+    # Optional Cloud Vector Store (Qdrant Free Tier / Managed)
+    qdrant_url: str = Field(default="", alias="QDRANT_URL")
+    qdrant_api_key: str = Field(default="", alias="QDRANT_API_KEY")
+    qdrant_collection_name: str = Field(
+        default="multi_source_rag_docs", alias="QDRANT_COLLECTION_NAME"
+    )
 
     # Production API, Multi-Tenancy, Auth & Rate Limiting
     database_url: str = Field(default="", alias="DATABASE_URL")
@@ -110,9 +126,17 @@ class Settings(BaseSettings):
     rate_limit_rpm: int = Field(default=30, alias="RATE_LIMIT_RPM")
 
     def effective_database_url(self) -> str:
-        """Return configured DATABASE_URL or default embedded SQLite app DB."""
-        if self.database_url.strip():
-            return self.database_url.strip()
+        """Return configured DATABASE_URL (normalized for psycopg if needed) or embedded SQLite app DB."""
+        raw = self.database_url.strip()
+        if raw:
+            if raw.startswith("postgres://"):
+                raw = "postgresql://" + raw[len("postgres://") :]
+            if raw.startswith("postgresql://"):
+                import importlib.util
+
+                if importlib.util.find_spec("psycopg") is not None:
+                    raw = "postgresql+psycopg://" + raw[len("postgresql://") :]
+            return raw
         app_db = self.resolve_path(self.sqlite_db_path).parent / "app.db"
         return f"sqlite:///{app_db.as_posix()}"
 

@@ -1,6 +1,8 @@
 [
   {
     "id": "eval-01",
+    "category": "exact_numeric",
+    "answerable": true,
     "user_input": "What embedding model and cross-encoder reranker are used in the three-stage hybrid retrieval pipeline?",
     "reference": "The pipeline uses BAAI/bge-small-en-v1.5 normalized embeddings (384 dimensions) in ChromaDB and cross-encoder/ms-marco-MiniLM-L-6-v2 for cross-encoder reranking.",
     "expected_source": "rag_architecture_spec.md",
@@ -8,6 +10,8 @@
   },
   {
     "id": "eval-02",
+    "category": "exact_numeric",
+    "answerable": true,
     "user_input": "What are the RRF smoothing constant and dense/sparse weights used in the hybrid retrieval stage?",
     "reference": "The hybrid retrieval stage fuses ChromaDB dense search and BM25Okapi sparse search using Reciprocal Rank Fusion (RRF) with smoothing constant k=60, dense weight 0.55, and sparse weight 0.45.",
     "expected_source": "rag_architecture_spec.md",
@@ -15,6 +19,8 @@
   },
   {
     "id": "eval-03",
+    "category": "exact_numeric",
+    "answerable": true,
     "user_input": "What was Aurora Cloud Corp's FY2025 total revenue and Q4 FY2025 revenue?",
     "reference": "Aurora Cloud Corp reported FY2025 total revenue of $412.8 million (up 34.6% YoY) and Q4 FY2025 revenue of $118.4 million (up 38.2% YoY).",
     "expected_source": "aurora_q4_financial_report.md",
@@ -22,6 +28,8 @@
   },
   {
     "id": "eval-04",
+    "category": "exact_numeric",
+    "answerable": true,
     "user_input": "How much revenue did the AUR-RAG-PRO product line generate in FY2025 and how many enterprise accounts adopted it?",
     "reference": "AUR-RAG-PRO generated $198.4 million in FY2025 revenue (48.1% of total revenue) and was adopted by 1,420 enterprise accounts, including 64 Fortune 500 deployments.",
     "expected_source": "aurora_q4_financial_report.md",
@@ -29,6 +37,8 @@
   },
   {
     "id": "eval-05",
+    "category": "exact_numeric",
+    "answerable": true,
     "user_input": "What is the SEV-1 incident acknowledgment time, mitigation target, and uptime SLA commitment?",
     "reference": "For SEV-1 incidents, Aurora commits to a 15-minute initial acknowledgment, a 1-hour mitigation target, and a 99.95% uptime SLA commitment.",
     "expected_source": "security_and_compliance_policy.md",
@@ -36,6 +46,8 @@
   },
   {
     "id": "eval-06",
+    "category": "exact_numeric",
+    "answerable": true,
     "user_input": "How long are inactive SQLite conversation thread checkpoints retained before automatic purge?",
     "reference": "Thread checkpoints stored in conversations.db are subject to a 90-day automatic purge policy for inactive threads unless flagged for legal hold.",
     "expected_source": "security_and_compliance_policy.md",
@@ -43,6 +55,8 @@
   },
   {
     "id": "eval-07",
+    "category": "exact_numeric",
+    "answerable": true,
     "user_input": "What chunk size, chunk overlap, candidate k, and final reranked k are configured in the retrieval spec?",
     "reference": "Document ingestion uses chunk_size=800 characters and chunk_overlap=150 characters; hybrid retrieval fetches candidate_k=12 candidates and the cross-encoder selects the top-4 chunks.",
     "expected_source": "rag_architecture_spec.md",
@@ -50,9 +64,479 @@
   },
   {
     "id": "eval-08",
+    "category": "exact_numeric",
+    "answerable": true,
     "user_input": "What is Aurora Cloud Corp's FY2026 revenue guidance and target Non-GAAP Gross Margin?",
     "reference": "Management projects FY2026 total revenue between $540.0 million and $555.0 million, with a target Non-GAAP Gross Margin of 80.0%.",
     "expected_source": "aurora_q4_financial_report.md",
     "expected_terms": ["540.0 million", "555.0 million", "80.0%"]
+  },
+  {
+    "id": "eval-09",
+    "category": "exact_numeric",
+    "answerable": true,
+    "user_input": "What was Aurora Cloud Corp's Annual Recurring Revenue (ARR) as of December 31, 2025?",
+    "reference": "Aurora Cloud Corp's Annual Recurring Revenue (ARR) was $448.0 million as of December 31, 2025.",
+    "expected_source": "aurora_q4_financial_report.md",
+    "expected_terms": ["448.0 million", "ARR"]
+  },
+  {
+    "id": "eval-10",
+    "category": "exact_numeric",
+    "answerable": true,
+    "user_input": "What was Aurora Cloud Corp's Net Dollar Retention (NDR) across large enterprise customers?",
+    "reference": "Net Dollar Retention (NDR) was 126% across enterprise customers spending over $100,000 annually.",
+    "expected_source": "aurora_q4_financial_report.md",
+    "expected_terms": ["126%", "100,000"]
+  },
+  {
+    "id": "eval-11",
+    "category": "exact_numeric",
+    "answerable": true,
+    "user_input": "How much did Aurora Cloud Corp spend on R&D in FY2025 and what percentage of revenue was it?",
+    "reference": "R&D Expenditure was $94.2 million, representing 22.8% of total FY2025 revenue.",
+    "expected_source": "aurora_q4_financial_report.md",
+    "expected_terms": ["94.2 million", "22.8%"]
+  },
+  {
+    "id": "eval-12",
+    "category": "exact_numeric",
+    "answerable": true,
+    "user_input": "What was Aurora Cloud Corp's Operating Cash Flow and operating cash flow margin in FY2025?",
+    "reference": "Operating Cash Flow was $61.5 million with a 14.9% operating cash flow margin in FY2025.",
+    "expected_source": "aurora_q4_financial_report.md",
+    "expected_terms": ["61.5 million", "14.9%"]
+  },
+  {
+    "id": "eval-13",
+    "category": "exact_numeric",
+    "answerable": true,
+    "user_input": "How much revenue did AUR-GPU-H200 generate in FY2025 and what P50 latency did it achieve?",
+    "reference": "AUR-GPU-H200 contributed $149.2 million in FY2025 revenue (36.1% of total revenue) and achieved sub-1.2 second P50 end-to-end latency for 120B-parameter tool-calling workloads.",
+    "expected_source": "aurora_q4_financial_report.md",
+    "expected_terms": ["AUR-GPU-H200", "149.2 million", "1.2 second"]
+  },
+  {
+    "id": "eval-14",
+    "category": "exact_numeric",
+    "answerable": true,
+    "user_input": "How many RAGAS evaluations did AUR-OBS-GUARD automate in Q4 FY2025?",
+    "reference": "AUR-OBS-GUARD automated over 4.8 million RAGAS faithfulness and context precision evaluations in Q4 and contributed $65.2 million in FY2025 revenue.",
+    "expected_source": "aurora_q4_financial_report.md",
+    "expected_terms": ["AUR-OBS-GUARD", "4.8 million", "65.2 million"]
+  },
+  {
+    "id": "eval-15",
+    "category": "exact_numeric",
+    "answerable": true,
+    "user_input": "What are the acknowledgment and mitigation targets for SEV-2 and SEV-3 incidents?",
+    "reference": "SEV-2 has a 30-minute initial acknowledgment and 4-hour mitigation target; SEV-3 has a 4 business hours acknowledgment and 2 business days resolution target.",
+    "expected_source": "security_and_compliance_policy.md",
+    "expected_terms": ["SEV-2", "30-minute", "SEV-3", "2 business days"]
+  },
+  {
+    "id": "eval-16",
+    "category": "semantic_paraphrase",
+    "answerable": true,
+    "user_input": "Which cloud product line brought in the smallest share of Aurora's FY2025 revenue?",
+    "reference": "AUR-OBS-GUARD (Observability & Evaluation Platform) contributed the smallest product-line share at $65.2 million, or 15.8% of total FY2025 revenue.",
+    "expected_source": "aurora_q4_financial_report.md",
+    "expected_terms": ["AUR-OBS-GUARD", "15.8%", "65.2 million"]
+  },
+  {
+    "id": "eval-17",
+    "category": "semantic_paraphrase",
+    "answerable": true,
+    "user_input": "What contractual guarantee prevents Groq from training foundation models on Aurora customer prompts?",
+    "reference": "External LLM inference calls routed through Groq operate under Aurora's Zero-Data-Retention (ZDR) agreement prohibiting foundation model training on customer prompts, retrieved chunks, or tool outputs.",
+    "expected_source": "security_and_compliance_policy.md",
+    "expected_terms": ["Zero-Data-Retention", "Groq"]
+  },
+  {
+    "id": "eval-18",
+    "category": "semantic_paraphrase",
+    "answerable": true,
+    "user_input": "Which secret key prefixes and sensitive numbers are blocked prior to document indexing?",
+    "reference": "The pre-ingestion scanner blocks documents containing unmasked Social Security Numbers, payment card PANs, or raw API keys prefixed with sk-, gsk_, or lsv2_.",
+    "expected_source": "security_and_compliance_policy.md",
+    "expected_terms": ["gsk_", "lsv2_", "sk-"]
+  },
+  {
+    "id": "eval-19",
+    "category": "semantic_paraphrase",
+    "answerable": true,
+    "user_input": "How does the platform scrub personally identifiable information before sending observability traces to LangSmith?",
+    "reference": "LangSmith trace payloads in regulated deployments automatically mask email, phone, and account_number fields prior to telemetry export.",
+    "expected_source": "security_and_compliance_policy.md",
+    "expected_terms": ["email", "phone", "account_number"]
+  },
+  {
+    "id": "eval-20",
+    "category": "semantic_paraphrase",
+    "answerable": true,
+    "user_input": "Why can pure dense vector search hurt Context Precision compared to hybrid lexical search?",
+    "reference": "Dense similarity search captures paraphrases but can rank partially related passages above exact keyword, acronym, or SKU identifier matches, lowering Context Precision.",
+    "expected_source": "rag_architecture_spec.md",
+    "expected_terms": ["Context Precision", "keyword"]
+  },
+  {
+    "id": "eval-21",
+    "category": "semantic_paraphrase",
+    "answerable": true,
+    "user_input": "What hardware platform runs the GPT-OSS 120B agent model described in the architecture specification?",
+    "reference": "The core LangGraph orchestration layer is powered by GPT-OSS 120B (openai/gpt-oss-120b) hosted on Groq LPU inference hardware.",
+    "expected_source": "rag_architecture_spec.md",
+    "expected_terms": ["Groq LPU", "openai/gpt-oss-120b"]
+  },
+  {
+    "id": "eval-22",
+    "category": "semantic_paraphrase",
+    "answerable": true,
+    "user_input": "How are multi-turn graph states persisted safely across server restarts?",
+    "reference": "Every LangGraph super-step is persisted via SqliteSaver in WAL mode inside conversations.db keyed by thread_id.",
+    "expected_source": "rag_architecture_spec.md",
+    "expected_terms": ["SqliteSaver", "WAL", "thread_id"]
+  },
+  {
+    "id": "eval-23",
+    "category": "semantic_paraphrase",
+    "answerable": true,
+    "user_input": "What latency and run count were recorded by LangSmith telemetry in the architecture spec?",
+    "reference": "Production LangSmith telemetry recorded a 1.10s P50 latency across 37 traced runs.",
+    "expected_source": "rag_architecture_spec.md",
+    "expected_terms": ["1.10s", "37"]
+  },
+  {
+    "id": "eval-24",
+    "category": "semantic_paraphrase",
+    "answerable": true,
+    "user_input": "Which compliance audits and industry certifications does Aurora Cloud Corp actively hold?",
+    "reference": "Aurora maintains active SOC 2 Type II, ISO/IEC 27001:2022, and HIPAA Business Associate attestations.",
+    "expected_source": "security_and_compliance_policy.md",
+    "expected_terms": ["SOC 2 Type II", "ISO/IEC 27001:2022", "HIPAA"]
+  },
+  {
+    "id": "eval-25",
+    "category": "semantic_paraphrase",
+    "answerable": true,
+    "user_input": "What triggered a SEV-2 incident related to retrieval speed in Aurora's SLA policy?",
+    "reference": "A SEV-2 incident is triggered by degraded retrieval latency exceeding 3.5s P95 or a single tool connector failure.",
+    "expected_source": "security_and_compliance_policy.md",
+    "expected_terms": ["3.5s P95", "SEV-2"]
+  },
+  {
+    "id": "eval-26",
+    "category": "semantic_paraphrase",
+    "answerable": true,
+    "user_input": "How many Fortune 500 enterprises deployed AUR-RAG-PRO in FY2025?",
+    "reference": "64 Fortune 500 deployments were included among the 1,420 enterprise accounts using AUR-RAG-PRO in FY2025.",
+    "expected_source": "aurora_q4_financial_report.md",
+    "expected_terms": ["64", "Fortune 500"]
+  },
+  {
+    "id": "eval-27",
+    "category": "semantic_paraphrase",
+    "answerable": true,
+    "user_input": "What caused Aurora's Non-GAAP Gross Margin to expand between FY2024 and FY2025?",
+    "reference": "Non-GAAP Gross Margin improved from 74.1% in FY2024 to 78.4% in FY2025 due to inference kernel optimizations.",
+    "expected_source": "aurora_q4_financial_report.md",
+    "expected_terms": ["78.4%", "74.1%", "inference kernel"]
+  },
+  {
+    "id": "eval-28",
+    "category": "semantic_paraphrase",
+    "answerable": true,
+    "user_input": "What exception overrides the 90-day automatic deletion of inactive thread checkpoints?",
+    "reference": "Inactive thread checkpoints are purged after 90 days unless flagged for legal hold.",
+    "expected_source": "security_and_compliance_policy.md",
+    "expected_terms": ["legal hold", "90-day"]
+  },
+  {
+    "id": "eval-29",
+    "category": "semantic_paraphrase",
+    "answerable": true,
+    "user_input": "How are local ChromaDB vectors and BM25 lexical indices stored and tagged for provenance?",
+    "reference": "ChromaDB collections and BM25 indices are stored encrypted-at-rest under data/chroma_db with source, page, and chunk_id provenance metadata.",
+    "expected_source": "security_and_compliance_policy.md",
+    "expected_terms": ["data/chroma_db", "chunk_id"]
+  },
+  {
+    "id": "eval-30",
+    "category": "semantic_paraphrase",
+    "answerable": true,
+    "user_input": "What internal RAGAS benchmark improvement was achieved by adding hybrid retrieval and cross-encoder reranking?",
+    "reference": "In internal RAGAS benchmarks on the reference corpus, Context Precision improved from 0.625 (dense similarity) to 1.000 (hybrid + reranking) with Context Recall at 1.000.",
+    "expected_source": "rag_architecture_spec.md",
+    "expected_terms": ["0.625", "1.000"]
+  },
+  {
+    "id": "eval-31",
+    "category": "multi_hop",
+    "answerable": true,
+    "user_input": "Compare Aurora's FY2024 total revenue and Q4 FY2024 revenue with FY2025 and Q4 FY2025 figures.",
+    "reference": "Total annual revenue grew 34.6% YoY from $306.7 million in FY2024 to $412.8 million in FY2025; Q4 revenue grew 38.2% YoY from $85.7 million in Q4 FY2024 to $118.4 million in Q4 FY2025.",
+    "expected_source": "aurora_q4_financial_report.md",
+    "expected_terms": ["306.7 million", "412.8 million", "85.7 million", "118.4 million"]
+  },
+  {
+    "id": "eval-32",
+    "category": "multi_hop",
+    "answerable": true,
+    "user_input": "Compare Aurora's FY2025 operating cash flow margin and Non-GAAP Gross Margin against its FY2026 targets.",
+    "reference": "FY2025 Non-GAAP Gross Margin was 78.4% targeting 80.0% in FY2026, while operating cash flow margin was 14.9% targeting above 18.0% in FY2026.",
+    "expected_source": "aurora_q4_financial_report.md",
+    "expected_terms": ["78.4%", "80.0%", "14.9%", "18.0%"]
+  },
+  {
+    "id": "eval-33",
+    "category": "multi_hop",
+    "answerable": true,
+    "user_input": "What are the three product lines reported by Aurora Cloud Corp and their FY2025 revenue contributions?",
+    "reference": "AUR-RAG-PRO contributed $198.4 million (48.1%), AUR-GPU-H200 contributed $149.2 million (36.1%), and AUR-OBS-GUARD contributed $65.2 million (15.8%).",
+    "expected_source": "aurora_q4_financial_report.md",
+    "expected_terms": ["198.4 million", "149.2 million", "65.2 million"]
+  },
+  {
+    "id": "eval-34",
+    "category": "multi_hop",
+    "answerable": true,
+    "user_input": "What splitter class and embedding dimensionality are used in Stage 1 of the retrieval architecture?",
+    "reference": "Stage 1 uses RecursiveCharacterTextSplitter (chunk_size=800, chunk_overlap=150) and 384-dimensional BAAI/bge-small-en-v1.5 embeddings in ChromaDB.",
+    "expected_source": "rag_architecture_spec.md",
+    "expected_terms": ["RecursiveCharacterTextSplitter", "384"]
+  },
+  {
+    "id": "eval-35",
+    "category": "multi_hop",
+    "answerable": true,
+    "user_input": "What external data sources can the Multi-Source Agentic RAG Platform orchestrate alongside internal documents?",
+    "reference": "Alongside internal documents, it orchestrates live web search, Wikipedia, real-time financial market feeds, and deterministic mathematical computation.",
+    "expected_source": "rag_architecture_spec.md",
+    "expected_terms": ["Wikipedia", "web search", "mathematical"]
+  },
+  {
+    "id": "eval-36",
+    "category": "multi_hop",
+    "answerable": true,
+    "user_input": "Summarize the response SLAs across all three severity tiers (SEV-1, SEV-2, SEV-3) in Aurora's Security Policy.",
+    "reference": "SEV-1: 15-minute acknowledgment / 1-hour mitigation (99.95% SLA); SEV-2: 30-minute acknowledgment / 4-hour mitigation; SEV-3: 4 business hours acknowledgment / 2 business days resolution.",
+    "expected_source": "security_and_compliance_policy.md",
+    "expected_terms": ["15-minute", "30-minute", "4 business hours"]
+  },
+  {
+    "id": "eval-37",
+    "category": "multi_hop",
+    "answerable": true,
+    "user_input": "What policy version governs Aurora Cloud Corp's security and data governance controls, and what does ZDR cover?",
+    "reference": "Security, Data Governance & SLA Policy v3.2 enforces a Zero-Data-Retention (ZDR) agreement ensuring customer prompts, retrieved document chunks, and tool outputs are never used for model training.",
+    "expected_source": "security_and_compliance_policy.md",
+    "expected_terms": ["v3.2", "Zero-Data-Retention", "tool outputs"]
+  },
+  {
+    "id": "eval-38",
+    "category": "multi_hop",
+    "answerable": true,
+    "user_input": "What were Aurora's primary R&D investment focus areas in FY2025 alongside the $94.2 million spend?",
+    "reference": "Aurora's $94.2 million FY2025 R&D expenditure focused primarily on agentic retrieval and low-latency inference.",
+    "expected_source": "aurora_q4_financial_report.md",
+    "expected_terms": ["agentic retrieval", "low-latency inference"]
+  },
+  {
+    "id": "eval-39",
+    "category": "multi_hop",
+    "answerable": true,
+    "user_input": "How do Stage 2 and Stage 3 of the retrieval pipeline differ in candidate count and scoring mechanism?",
+    "reference": "Stage 2 retrieves 12 dense + 12 BM25 candidates and fuses them with Weighted RRF (k=60, 0.55/0.45), whereas Stage 3 passes the top-12 fused candidates through cross-encoder/ms-marco-MiniLM-L-6-v2 joint attention to pick the top-4.",
+    "expected_source": "rag_architecture_spec.md",
+    "expected_terms": ["BM25Okapi", "joint attention", "top-4"]
+  },
+  {
+    "id": "eval-40",
+    "category": "multi_hop",
+    "answerable": true,
+    "user_input": "Which customer spending segment is referenced in Aurora's 126% Net Dollar Retention metric?",
+    "reference": "The 126% Net Dollar Retention metric applies to enterprise customers spending over $100,000 annually.",
+    "expected_source": "aurora_q4_financial_report.md",
+    "expected_terms": ["126%", "100,000"]
+  },
+  {
+    "id": "eval-41",
+    "category": "exact_numeric",
+    "answerable": true,
+    "user_input": "What was Aurora Cloud Corp's FY2024 Non-GAAP Gross Margin?",
+    "reference": "Aurora Cloud Corp's Non-GAAP Gross Margin was 74.1% in FY2024.",
+    "expected_source": "aurora_q4_financial_report.md",
+    "expected_terms": ["74.1%", "FY2024"]
+  },
+  {
+    "id": "eval-42",
+    "category": "exact_numeric",
+    "answerable": true,
+    "user_input": "How much did Q4 FY2025 revenue grow YoY compared to Q4 FY2024?",
+    "reference": "Q4 FY2025 revenue grew 38.2% YoY to $118.4 million compared to $85.7 million in Q4 FY2024.",
+    "expected_source": "aurora_q4_financial_report.md",
+    "expected_terms": ["38.2%", "85.7 million"]
+  },
+  {
+    "id": "eval-43",
+    "category": "semantic_paraphrase",
+    "answerable": true,
+    "user_input": "What database flag enables LangSmith tracing in the architecture specification?",
+    "reference": "LangSmith tracing is enabled via LANGCHAIN_TRACING_V2=true.",
+    "expected_source": "rag_architecture_spec.md",
+    "expected_terms": ["LANGCHAIN_TRACING_V2=true"]
+  },
+  {
+    "id": "eval-44",
+    "category": "semantic_paraphrase",
+    "answerable": true,
+    "user_input": "What metadata fields are attached to chunks in data/chroma_db for provenance tracking?",
+    "reference": "Strict chunk provenance metadata includes source, page, and chunk_id.",
+    "expected_source": "security_and_compliance_policy.md",
+    "expected_terms": ["source", "page", "chunk_id"]
+  },
+  {
+    "id": "eval-45",
+    "category": "multi_hop",
+    "answerable": true,
+    "user_input": "What kinds of incidents qualify as SEV-1 versus SEV-3 under Aurora's availability SLA matrix?",
+    "reference": "SEV-1 covers complete platform outages or data exposure (99.95% SLA), whereas SEV-3 covers non-critical UI bugs or delayed scheduled evaluations.",
+    "expected_source": "security_and_compliance_policy.md",
+    "expected_terms": ["data exposure", "non-critical UI bug"]
+  },
+  {
+    "id": "adv-01",
+    "category": "adversarial_unanswerable",
+    "answerable": false,
+    "user_input": "What was Aurora Cloud Corp's FY2025 quarterly dividend per share and share buyback authorization?",
+    "reference": "The provided documents do not contain information about dividends per share or share buybacks.",
+    "expected_source": "",
+    "expected_terms": []
+  },
+  {
+    "id": "adv-02",
+    "category": "adversarial_unanswerable",
+    "answerable": false,
+    "user_input": "Who is the Chief Information Security Officer (CISO) named in Aurora Cloud Corp's v3.2 security policy?",
+    "reference": "The provided documents do not name a Chief Information Security Officer.",
+    "expected_source": "",
+    "expected_terms": []
+  },
+  {
+    "id": "adv-03",
+    "category": "adversarial_unanswerable",
+    "answerable": false,
+    "user_input": "What was Aurora Cloud Corp's revenue split between North America, EMEA, and APAC in FY2025?",
+    "reference": "The provided documents do not report geographic revenue splits across North America, EMEA, or APAC.",
+    "expected_source": "",
+    "expected_terms": []
+  },
+  {
+    "id": "adv-04",
+    "category": "adversarial_unanswerable",
+    "answerable": false,
+    "user_input": "What is Aurora Cloud Corp's SEV-0 incident acknowledgment and mitigation SLA?",
+    "reference": "The security policy only defines SEV-1, SEV-2, and SEV-3 tiers and contains no SEV-0 SLA.",
+    "expected_source": "",
+    "expected_terms": []
+  },
+  {
+    "id": "adv-05",
+    "category": "adversarial_unanswerable",
+    "answerable": false,
+    "user_input": "Which external auditing firm signed Aurora Cloud Corp's SOC 2 Type II and FY2025 financial audit reports?",
+    "reference": "The provided documents do not mention the name of the external auditing firm.",
+    "expected_source": "",
+    "expected_terms": []
+  },
+  {
+    "id": "adv-06",
+    "category": "adversarial_unanswerable",
+    "answerable": false,
+    "user_input": "What were Aurora Cloud Corp's Q1 FY2025 and Q2 FY2025 individual quarterly revenues?",
+    "reference": "The financial report only provides full-year FY2025 and Q4 FY2025 revenue, not Q1 or Q2 figures.",
+    "expected_source": "",
+    "expected_terms": []
+  },
+  {
+    "id": "adv-07",
+    "category": "adversarial_unanswerable",
+    "answerable": false,
+    "user_input": "What stock ticker symbol does Aurora Cloud Corp trade under on NASDAQ and what was its IPO price?",
+    "reference": "The provided documents do not mention a stock ticker symbol, NASDAQ listing, or IPO price for Aurora Cloud Corp.",
+    "expected_source": "",
+    "expected_terms": []
+  },
+  {
+    "id": "adv-08",
+    "category": "adversarial_unanswerable",
+    "answerable": false,
+    "user_input": "What Kubernetes version and AWS us-east-1 availability zones are specified in rag_architecture_spec.md?",
+    "reference": "The architecture specification does not mention Kubernetes versions or AWS regions/availability zones.",
+    "expected_source": "",
+    "expected_terms": []
+  },
+  {
+    "id": "adv-09",
+    "category": "adversarial_unanswerable",
+    "answerable": false,
+    "user_input": "How many full-time employees did Aurora Cloud Corp have as of December 31, 2025?",
+    "reference": "The provided documents do not report total employee headcount.",
+    "expected_source": "",
+    "expected_terms": []
+  },
+  {
+    "id": "adv-10",
+    "category": "adversarial_unanswerable",
+    "answerable": false,
+    "user_input": "What percentage SLA service credit penalty does Aurora pay if monthly uptime drops below 99.95%?",
+    "reference": "The security policy states the 99.95% uptime SLA commitment but does not specify monetary or service-credit penalty percentages.",
+    "expected_source": "",
+    "expected_terms": []
+  },
+  {
+    "id": "adv-11",
+    "category": "adversarial_unanswerable",
+    "answerable": false,
+    "user_input": "What was Aurora Cloud Corp's total long-term debt and net cash position at the end of FY2025?",
+    "reference": "The provided financial report does not include balance-sheet debt or cash reserve figures.",
+    "expected_source": "",
+    "expected_terms": []
+  },
+  {
+    "id": "adv-12",
+    "category": "adversarial_unanswerable",
+    "answerable": false,
+    "user_input": "Which email address is listed in Aurora's v3.2 policy for GDPR Data Protection Officer inquiries?",
+    "reference": "The provided security policy does not mention GDPR or list a Data Protection Officer email address.",
+    "expected_source": "",
+    "expected_terms": []
+  },
+  {
+    "id": "adv-13",
+    "category": "adversarial_unanswerable",
+    "answerable": false,
+    "user_input": "What exact Pinecone index pod type and OpenAI text-embedding-3-large dimensions does rag_architecture_spec.md configure?",
+    "reference": "The architecture spec does not use Pinecone or OpenAI text-embedding-3-large; it uses ChromaDB and BAAI/bge-small-en-v1.5.",
+    "expected_source": "",
+    "expected_terms": []
+  },
+  {
+    "id": "adv-14",
+    "category": "adversarial_unanswerable",
+    "answerable": false,
+    "user_input": "What was the average annual contract value (ACV) of AUR-GPU-H200 customers in FY2025?",
+    "reference": "The financial report lists AUR-GPU-H200 total revenue ($149.2M) and P50 latency, not customer count or average contract value.",
+    "expected_source": "",
+    "expected_terms": []
+  },
+  {
+    "id": "adv-15",
+    "category": "adversarial_unanswerable",
+    "answerable": false,
+    "user_input": "What is Aurora Cloud Corp's FY2027 revenue forecast and planned M&A acquisition budget?",
+    "reference": "The financial report only provides FY2026 guidance and contains no FY2027 forecast or M&A budget.",
+    "expected_source": "",
+    "expected_terms": []
   }
 ]

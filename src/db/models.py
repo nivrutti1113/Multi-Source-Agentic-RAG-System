@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from functools import lru_cache
 from typing import Iterator
 
-from sqlalchemy import DateTime, Float, ForeignKey, Integer, String, Text, create_engine, event
+from sqlalchemy import DateTime, Float, ForeignKey, Integer, LargeBinary, String, Text, create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, relationship, sessionmaker
 
 from src.config import get_settings
@@ -138,6 +138,52 @@ class BillingEvent(Base):
     status: Mapped[str] = mapped_column(String(32), default="active", nullable=False)
     provider: Mapped[str] = mapped_column(String(32), default="local_checkout", nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utc_now)
+
+
+class DocumentChunkRecord(Base):
+    """Persistent DB store for document chunks so BM25/vectors recover across stateless restarts."""
+
+    __tablename__ = "document_chunks"
+
+    id: Mapped[str] = mapped_column(String(160), primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    source: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
+    page: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+    metadata_json: Mapped[str] = mapped_column(Text, default="{}", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utc_now)
+
+
+class LangGraphCheckpointRecord(Base):
+    """Unified SQLAlchemy (SQLite + PostgreSQL) checkpoint storage for LangGraph."""
+
+    __tablename__ = "lg_checkpoints"
+
+    thread_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    checkpoint_ns: Mapped[str] = mapped_column(String(128), primary_key=True, default="")
+    checkpoint_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    parent_checkpoint_id: Mapped[str | None] = mapped_column(String(96), nullable=True)
+    checkpoint_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    checkpoint_blob: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    metadata_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    metadata_blob: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utc_now)
+
+
+class LangGraphWriteRecord(Base):
+    """Unified SQLAlchemy pending-writes storage for LangGraph."""
+
+    __tablename__ = "lg_checkpoint_writes"
+
+    thread_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    checkpoint_ns: Mapped[str] = mapped_column(String(128), primary_key=True, default="")
+    checkpoint_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    task_id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    idx: Mapped[int] = mapped_column(Integer, primary_key=True)
+    channel: Mapped[str] = mapped_column(String(128), nullable=False)
+    value_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    value_blob: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    task_path: Mapped[str] = mapped_column(String(255), default="", nullable=False)
 
 
 def _create_engine_for_url(db_url: str):

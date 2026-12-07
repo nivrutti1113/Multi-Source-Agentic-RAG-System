@@ -111,3 +111,48 @@ def test_hybrid_retriever_three_stages(tmp_path: Path):
         assert len(res) >= 1
         assert res[0].retrieval_stage == mode
         assert any("a.md" == c.metadata.get("source") for c in res)
+
+    # Cached read hits cleanly and invalidates when a source is deleted
+    cached_res = retriever.retrieve("AUR-RAG-PRO revenue", mode="hybrid_rerank", k=2)
+    assert len(cached_res) == len(res)
+    retriever.delete_source("a.md", tenant_id="default")
+    after_del = retriever.retrieve("AUR-RAG-PRO revenue", mode="hybrid_rerank", k=2)
+    assert not any("a.md" == c.metadata.get("source") for c in after_del)
+
+
+def test_db_chunk_persistence_and_rehydration(tmp_path: Path):
+    import shutil
+
+    db_url = f"sqlite:///{(tmp_path / 'persist.db').as_posix()}"
+    docs_dir = tmp_path / "docs"
+    docs_dir.mkdir()
+    (docs_dir / "policy.md").write_text(
+        "Aurora maintains 99.95% uptime SLA for SEV-1 outages.", encoding="utf-8"
+    )
+
+    chroma_1 = tmp_path / "chroma_1"
+    s1 = Settings(
+        DATABASE_URL=db_url,
+        CHROMA_PERSIST_DIR=chroma_1,
+        DOCUMENTS_DIR=docs_dir,
+        SQLITE_DB_PATH=tmp_path / "conv.db",
+        TELEMETRY_DB_PATH=tmp_path / "tel.db",
+    )
+    r1 = HybridRetriever(settings=s1, embeddings=DeterministicTestEmbeddings(), reranker=KeywordBoostReranker())
+    assert r1.ingest_directory(docs_dir, reset=True, tenant_id="ws_cloud_1") == 1
+
+    # Simulate ephemeral container wipe (new empty Chroma/BM25 dir, same DATABASE_URL)
+    chroma_2 = tmp_path / "chroma_2"
+    shutil.rmtree(chroma_1, ignore_errors=True)
+    s2 = Settings(
+        DATABASE_URL=db_url,
+        CHROMA_PERSIST_DIR=chroma_2,
+        DOCUMENTS_DIR=docs_dir,
+        SQLITE_DB_PATH=tmp_path / "conv2.db",
+        TELEMETRY_DB_PATH=tmp_path / "tel2.db",
+    )
+    r2 = HybridRetriever(settings=s2, embeddings=DeterministicTestEmbeddings(), reranker=KeywordBoostReranker())
+    assert r2.collection_count(tenant_id="ws_cloud_1") == 1
+    hits = r2.retrieve("99.95% uptime SLA", mode="hybrid_rerank", tenant_id="ws_cloud_1", k=1)
+    assert len(hits) == 1
+    assert hits[0].metadata["source"] == "policy.md"

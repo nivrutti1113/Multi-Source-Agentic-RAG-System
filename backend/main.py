@@ -418,7 +418,7 @@ def delete_thread(
     if rec is None or rec.tenant_id != user.tenant_id:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Thread not found.")
     agent = get_agent()
-    agent.session_store.delete_thread(thread_id)
+    agent.delete_thread(thread_id)
     db.delete(rec)
     db.commit()
     return {"status": "deleted", "thread_id": thread_id}
@@ -801,6 +801,16 @@ def get_evaluation_report(
     report_path = PROJECT_ROOT / "reports" / "ragas_comparison.json"
     if not report_path.exists():
         return {"generated_at": None, "stages": []}
+    return json.loads(report_path.read_text(encoding="utf-8"))
+
+
+@app.get("/api/evaluation/benchmark-60q")
+def get_benchmark_60q_report(
+    _user: User = Depends(get_workspace_user),
+) -> dict[str, Any]:
+    report_path = PROJECT_ROOT / "reports" / "benchmark_60q.json"
+    if not report_path.exists():
+        return {"generated_at": None, "dataset_total": 0, "stages": []}
     return json.loads(report_path.read_text(encoding="utf-8"))
 
 

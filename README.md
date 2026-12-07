@@ -69,11 +69,11 @@ flowchart TD
 
 ## Evaluation Results (`similarity` vs `hybrid` vs `hybrid_rerank`)
 
-The evaluation suite in [`data/eval/eval_dataset.json`](data/eval/eval_dataset.json) contains **8 golden QA pairs** grounded across **3 sample enterprise documents** (`13` indexed chunks in `data/documents/`).
+The evaluation suite in [`data/eval/eval_dataset.json`](data/eval/eval_dataset.json) contains **60 evaluation questions**: **45 answerable** (`exact_numeric`, `semantic_paraphrase`, `multi_hop`) + **15 adversarial unanswerable traps** grounded across the **3 sample enterprise documents** (`aurora_q4_financial_report.md`, `rag_architecture_spec.md`, `security_and_compliance_policy.md`).
 
-Running [`scripts/run_evaluation.py`](scripts/run_evaluation.py) benchmarks all three retrieval stages sequentially and writes reproducible artifacts to [`reports/ragas_comparison.md`](reports/ragas_comparison.md) and [`reports/ragas_comparison.json`](reports/ragas_comparison.json).
+Running [`scripts/run_evaluation.py`](scripts/run_evaluation.py) benchmarks all three retrieval stages sequentially and writes reproducible artifacts to [`reports/ragas_comparison.md`](reports/ragas_comparison.md) and [`reports/benchmark_60q.md`](reports/benchmark_60q.md).
 
-### Live Measured Results (Groq `openai/gpt-oss-120b` + RAGAS v0.4.4 — 8 Golden QA Pairs)
+### 1. Live Measured RAGAS Results (Groq `openai/gpt-oss-120b` + RAGAS v0.4.4 — 8 Core QA Pairs)
 
 | Stage | Context Precision | Context Recall | Faithfulness | Answer Relevancy | Source Hit@k | Term Recall | MRR | Avg Retrieval (ms) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -81,8 +81,16 @@ Running [`scripts/run_evaluation.py`](scripts/run_evaluation.py) benchmarks all 
 | `hybrid` | 0.750 | 1.000 | 1.000 | 0.953 | 1.000 | 1.000 | 0.938 | 288.15 |
 | `hybrid_rerank` | **0.802** | **1.000** | **1.000** | 0.951 | 1.000 | 1.000 | **1.000** | 3617.27 |
 
-- **Key observation**: Adding BM25 sparse retrieval + weighted RRF (`0.740 → 0.750`) and Cross-Encoder reranking (`0.750 → 0.802`) improved **RAGAS Context Precision by +8.4% relative (`0.740 → 0.802`)** and pushed **MRR to `1.000`**, while maintaining **Context Recall = `1.000`** and **Faithfulness = `1.000`** across all 8 questions.
-- **Note on retrieval timing**: First-call lazy model initialization inside `hybrid_rerank` adds one-time load latency on CPU; steady-state retrieval + reranking runs in a fraction of that time, and you can also run `--retrieval-only` for fast offline diagnostics without LLM calls.
+### 2. 60-Question Adversarial, Abstention & CPU Latency Benchmark ([`reports/benchmark_60q.md`](reports/benchmark_60q.md))
+
+- **Latency Optimization (`hybrid_rerank`, uncached):** `3422.50 ms` (candidate_k=12, unclipped) → **`1327.89 ms`** (**-61.2% / 2.58× faster** via adaptive confidence gating, top-6 RRF pool cap, compact snippet scoring, and `torch.inference_mode()`).
+- **End-to-End Groq LLM Abstention Accuracy (`15/15` adversarial traps):** **`1.000` (100%)** refusal on out-of-scope / false-premise questions without hallucination.
+
+| Stage | Samples | Source Hit@k | Term Recall | MRR | Avg Retrieval (ms) |
+|---|---:|---:|---:|---:|---:|
+| `similarity` | 60 | 1.000 | 0.978 | 0.961 | 99.09 |
+| `hybrid` | 60 | 1.000 | 1.000 | 0.967 | 96.78 |
+| `hybrid_rerank` | 60 | 1.000 | **1.000** | **0.989** | 1327.89 |
 
 ---
 

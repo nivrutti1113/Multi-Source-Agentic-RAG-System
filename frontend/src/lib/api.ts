@@ -1,4 +1,5 @@
 import type {
+  Benchmark60qReport,
   BillingPlan,
   DocumentItem,
   EvalReport,
@@ -158,6 +159,10 @@ export async function seedSampleDocuments(): Promise<DocumentItem[]> {
 
 export async function fetchEvaluationReport(): Promise<EvalReport> {
   return apiFetch("/api/evaluation/report");
+}
+
+export async function fetchBenchmark60q(): Promise<Benchmark60qReport> {
+  return apiFetch("/api/evaluation/benchmark-60q");
 }
 
 export async function runEvaluation(retrievalOnly: boolean): Promise<EvalReport> {

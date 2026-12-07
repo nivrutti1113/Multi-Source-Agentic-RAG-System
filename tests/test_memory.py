@@ -48,3 +48,28 @@ def test_telemetry_p50_p95_aggregation(tmp_path: Path):
     assert summary.p95_seconds >= 1.8
     assert summary.tool_counts["document_search"] == 5
     assert summary.tool_counts["calculator"] == 3
+
+
+def test_sqlalchemy_checkpointer_roundtrip(tmp_path: Path):
+    from langgraph.checkpoint.base import empty_checkpoint
+
+    from src.memory.session_store import SQLAlchemyCheckpointSaver
+
+    db_url = f"sqlite:///{(tmp_path / 'ckpt.db').as_posix()}"
+    saver = SQLAlchemyCheckpointSaver(db_url)
+    cfg = {"configurable": {"thread_id": "thr-sa-1", "checkpoint_ns": ""}}
+
+    ckpt = empty_checkpoint()
+    ckpt["channel_values"] = {"messages": ["hello world"]}
+    saved_cfg = saver.put(cfg, ckpt, {"source": "loop", "step": 1}, {})
+    saver.put_writes(saved_cfg, [("messages", "write-1")], task_id="task-1")
+
+    loaded = saver.get_tuple(cfg)
+    assert loaded is not None
+    assert loaded.checkpoint["id"] == ckpt["id"]
+    assert loaded.checkpoint["channel_values"] == {"messages": ["hello world"]}
+    assert loaded.pending_writes and loaded.pending_writes[0][1] == "messages"
+    assert len(list(saver.list(cfg))) == 1
+
+    saver.delete_thread("thr-sa-1")
+    assert saver.get_tuple(cfg) is None
