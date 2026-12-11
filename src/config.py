@@ -90,8 +90,8 @@ class Settings(BaseSettings):
     retrieval_mode: RetrievalMode = Field(default="hybrid_rerank", alias="RETRIEVAL_MODE")
     retrieval_candidate_k: int = Field(default=12, alias="RETRIEVAL_CANDIDATE_K")
     retrieval_final_k: int = Field(default=4, alias="RETRIEVAL_FINAL_K")
-    rerank_candidate_k: int = Field(default=6, alias="RERANK_CANDIDATE_K")
-    rerank_max_chars: int = Field(default=512, alias="RERANK_MAX_CHARS")
+    rerank_candidate_k: int = Field(default=10, alias="RERANK_CANDIDATE_K")
+    rerank_max_chars: int = Field(default=800, alias="RERANK_MAX_CHARS")
     adaptive_rerank: bool = Field(default=True, alias="ADAPTIVE_RERANK")
     adaptive_rerank_dense_threshold: float = Field(
         default=0.78, alias="ADAPTIVE_RERANK_DENSE_THRESHOLD"
@@ -100,8 +100,8 @@ class Settings(BaseSettings):
         default=60, alias="RETRIEVAL_CACHE_TTL_SECONDS"
     )
     rrf_k: int = Field(default=60, alias="RRF_K")
-    dense_weight: float = Field(default=0.55, alias="DENSE_WEIGHT")
-    sparse_weight: float = Field(default=0.45, alias="SPARSE_WEIGHT")
+    dense_weight: float = Field(default=0.50, alias="DENSE_WEIGHT")
+    sparse_weight: float = Field(default=0.50, alias="SPARSE_WEIGHT")
     crag_rerank_threshold: float = Field(default=-2.5, alias="CRAG_RERANK_THRESHOLD")
 
     # Optional Cloud Vector Store (Qdrant Free Tier / Managed)

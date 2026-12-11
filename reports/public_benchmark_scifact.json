@@ -1,0 +1,807 @@
+{
+  "generated_at": "2026-12-11T10:41:35+00:00",
+  "dataset": "scifact",
+  "stages": [
+    {
+      "dataset": "scifact",
+      "mode": "similarity",
+      "corpus_size": 600,
+      "num_queries": 150,
+      "ndcg_at_10": 0.8706,
+      "mrr_at_10": 0.8512,
+      "recall_at_10": 0.94,
+      "hit_at_10": 0.9467,
+      "recall_at_4": 0.8973,
+      "hit_at_4": 0.9067,
+      "avg_ms": 104.81,
+      "p50_ms": 99.6,
+      "p95_ms": 133.87
+    },
+    {
+      "dataset": "scifact",
+      "mode": "hybrid",
+      "corpus_size": 600,
+      "num_queries": 150,
+      "ndcg_at_10": 0.8688,
+      "mrr_at_10": 0.8442,
+      "recall_at_10": 0.9553,
+      "hit_at_10": 0.96,
+      "recall_at_4": 0.8818,
+      "hit_at_4": 0.8933,
+      "avg_ms": 126.9,
+      "p50_ms": 121.06,
+      "p95_ms": 160.4
+    },
+    {
+      "dataset": "scifact",
+      "mode": "hybrid_rerank",
+      "corpus_size": 600,
+      "num_queries": 150,
+      "ndcg_at_10": 0.8048,
+      "mrr_at_10": 0.7818,
+      "recall_at_10": 0.8998,
+      "hit_at_10": 0.9067,
+      "recall_at_4": 0.8418,
+      "hit_at_4": 0.8533,
+      "avg_ms": 3426.55,
+      "p50_ms": 2937.21,
+      "p95_ms": 6329.32
+    }
+  ],
+  "failure_analysis": {
+    "counts": {
+      "total_queries": 150,
+      "similarity_missed_top4": 14,
+      "similarity_missed_top10": 8,
+      "hybrid_recovered_top4": 6,
+      "hybrid_rerank_recovered_top4": 3,
+      "rerank_promoted_over_hybrid": 7,
+      "all_stages_missed_top10": 6
+    },
+    "similarity_fail_rerank_wins": [
+      {
+        "query_id": "619",
+        "query": "Increased vessel density along with a reduction in fibrosis decreases the efficacy of chemotherapy treatments.",
+        "gold_doc_ids": [
+          "20888849",
+          "2565138"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.1111,
+          "first_rank": 9,
+          "top_doc_ids": [
+            "6334188",
+            "52175065",
+            "5152028",
+            "12991445",
+            "3801693"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.3333,
+          "first_rank": 3,
+          "top_doc_ids": [
+            "6334188",
+            "49556906",
+            "20888849",
+            "13831558",
+            "52175065"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top_doc_ids": [
+            "20888849",
+            "13831558",
+            "6334188",
+            "5152028",
+            "24349992"
+          ]
+        }
+      },
+      {
+        "query_id": "551",
+        "query": "ITAM phosphorylation prevents the transfer of the T cell receptor (TCR) signal from the echo-domain to the cytoplasmic tail of the T cell receptor (TCR).",
+        "gold_doc_ids": [
+          "33499189"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.2,
+          "first_rank": 5,
+          "top_doc_ids": [
+            "8903143",
+            "9283422",
+            "41982985",
+            "2825380",
+            "33499189"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.2,
+          "first_rank": 5,
+          "top_doc_ids": [
+            "8903143",
+            "2825380",
+            "9283422",
+            "41982985",
+            "33499189"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.3333,
+          "first_rank": 3,
+          "top_doc_ids": [
+            "8903143",
+            "9283422",
+            "33499189",
+            "2825380",
+            "40608679"
+          ]
+        }
+      },
+      {
+        "query_id": "716",
+        "query": "Low expression of miR7a exerts a biological function in testis.",
+        "gold_doc_ids": [
+          "18421962"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.1429,
+          "first_rank": 7,
+          "top_doc_ids": [
+            "4418112",
+            "21909315",
+            "4467129",
+            "18949516",
+            "12014458"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.1429,
+          "first_rank": 7,
+          "top_doc_ids": [
+            "21909315",
+            "4418112",
+            "4467129",
+            "18949516",
+            "12014458"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.25,
+          "first_rank": 4,
+          "top_doc_ids": [
+            "19800147",
+            "21909315",
+            "4418112",
+            "18421962",
+            "39506601"
+          ]
+        }
+      }
+    ],
+    "rerank_promotions": [
+      {
+        "query_id": "619",
+        "query": "Increased vessel density along with a reduction in fibrosis decreases the efficacy of chemotherapy treatments.",
+        "gold_doc_ids": [
+          "20888849",
+          "2565138"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.1111,
+          "first_rank": 9,
+          "top_doc_ids": [
+            "6334188",
+            "52175065",
+            "5152028",
+            "12991445",
+            "3801693"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.3333,
+          "first_rank": 3,
+          "top_doc_ids": [
+            "6334188",
+            "49556906",
+            "20888849",
+            "13831558",
+            "52175065"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top_doc_ids": [
+            "20888849",
+            "13831558",
+            "6334188",
+            "5152028",
+            "24349992"
+          ]
+        }
+      },
+      {
+        "query_id": "1100",
+        "query": "Statins increase blood cholesterol.",
+        "gold_doc_ids": [
+          "7662206"
+        ],
+        "similarity": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top_doc_ids": [
+            "4687948",
+            "7662206",
+            "2095573",
+            "9814332",
+            "12991445"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top_doc_ids": [
+            "4687948",
+            "7662206",
+            "9814332",
+            "2095573",
+            "4647303"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top_doc_ids": [
+            "7662206",
+            "4687948",
+            "9814332",
+            "11557602",
+            "2095573"
+          ]
+        }
+      },
+      {
+        "query_id": "1132",
+        "query": "TCR/CD3 microdomains are a required to induce the immunologic synapse to activate T cells.",
+        "gold_doc_ids": [
+          "33499189",
+          "9283422"
+        ],
+        "similarity": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.3333,
+          "first_rank": 3,
+          "top_doc_ids": [
+            "18834078",
+            "41982985",
+            "33499189",
+            "21746539",
+            "306006"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top_doc_ids": [
+            "41982985",
+            "33499189",
+            "18834078",
+            "8903143",
+            "2825380"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top_doc_ids": [
+            "33499189",
+            "8903143",
+            "2825380",
+            "28006126",
+            "9283422"
+          ]
+        }
+      },
+      {
+        "query_id": "295",
+        "query": "Crosstalk between dendritic cells (DCs) and innate lymphoid cells (ILCs) is important in the regulation of intestinal homeostasis.",
+        "gold_doc_ids": [
+          "20310709"
+        ],
+        "similarity": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top_doc_ids": [
+            "22791348",
+            "20310709",
+            "883747",
+            "7521113",
+            "23460562"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top_doc_ids": [
+            "22791348",
+            "20310709",
+            "883747",
+            "23460562",
+            "15435343"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top_doc_ids": [
+            "20310709",
+            "22791348",
+            "883747",
+            "2177022",
+            "7521113"
+          ]
+        }
+      },
+      {
+        "query_id": "914",
+        "query": "PPAR-RXRs can be activated by PPAR ligands.",
+        "gold_doc_ids": [
+          "3203590"
+        ],
+        "similarity": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top_doc_ids": [
+            "12956194",
+            "3203590",
+            "20646904",
+            "306006",
+            "28195565"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.1667,
+          "first_rank": 6,
+          "top_doc_ids": [
+            "306006",
+            "33499189",
+            "11557602",
+            "10991183",
+            "12956194"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top_doc_ids": [
+            "3203590",
+            "38899659",
+            "33499189",
+            "21754541",
+            "28195565"
+          ]
+        }
+      },
+      {
+        "query_id": "551",
+        "query": "ITAM phosphorylation prevents the transfer of the T cell receptor (TCR) signal from the echo-domain to the cytoplasmic tail of the T cell receptor (TCR).",
+        "gold_doc_ids": [
+          "33499189"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.2,
+          "first_rank": 5,
+          "top_doc_ids": [
+            "8903143",
+            "9283422",
+            "41982985",
+            "2825380",
+            "33499189"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.2,
+          "first_rank": 5,
+          "top_doc_ids": [
+            "8903143",
+            "2825380",
+            "9283422",
+            "41982985",
+            "33499189"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.3333,
+          "first_rank": 3,
+          "top_doc_ids": [
+            "8903143",
+            "9283422",
+            "33499189",
+            "2825380",
+            "40608679"
+          ]
+        }
+      },
+      {
+        "query_id": "716",
+        "query": "Low expression of miR7a exerts a biological function in testis.",
+        "gold_doc_ids": [
+          "18421962"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.1429,
+          "first_rank": 7,
+          "top_doc_ids": [
+            "4418112",
+            "21909315",
+            "4467129",
+            "18949516",
+            "12014458"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.1429,
+          "first_rank": 7,
+          "top_doc_ids": [
+            "21909315",
+            "4418112",
+            "4467129",
+            "18949516",
+            "12014458"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.25,
+          "first_rank": 4,
+          "top_doc_ids": [
+            "19800147",
+            "21909315",
+            "4418112",
+            "18421962",
+            "39506601"
+          ]
+        }
+      }
+    ],
+    "all_stages_failures": [
+      {
+        "query_id": "1199",
+        "query": "The benefits of colchicine were achieved with effective widespread use of secondary prevention strategies such as high-dose statins.",
+        "gold_doc_ids": [
+          "16760369"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "4687948",
+            "15041758",
+            "7873737",
+            "5152028",
+            "6334188"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "4687948",
+            "5152028",
+            "12662435",
+            "6407356",
+            "32421068"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "4687948",
+            "5152028",
+            "12409683",
+            "6407356",
+            "7873737"
+          ]
+        }
+      },
+      {
+        "query_id": "1362",
+        "query": "Venules have a larger lumen diameter than arterioles.",
+        "gold_doc_ids": [
+          "8290953"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "12549585",
+            "12991445",
+            "26026009",
+            "52175065",
+            "11718220"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "12549585",
+            "26026009",
+            "46182525",
+            "38369817",
+            "12991445"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "26026009",
+            "38369817",
+            "12549585",
+            "52175065",
+            "16826810"
+          ]
+        }
+      },
+      {
+        "query_id": "437",
+        "query": "Functional consequences of genomic alterations due to Myelodysplastic syndrome (MDS) are poorly understood due to the lack of an animal model.",
+        "gold_doc_ids": [
+          "18399038"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "39851630",
+            "3863543",
+            "24466904",
+            "8083310",
+            "13889962"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "39851630",
+            "3863543",
+            "24466904",
+            "8083310",
+            "13889962"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "39851630",
+            "8083310",
+            "24466904",
+            "3863543",
+            "2014909"
+          ]
+        }
+      },
+      {
+        "query_id": "502",
+        "query": "Healthcare delivery efficiency in crowded delivery centers is impaired by improving structural, logistical, and interpersonal elements.",
+        "gold_doc_ids": [
+          "13071728"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "21377587",
+            "10854174",
+            "74137632",
+            "1781626",
+            "12087063"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "10854174",
+            "21377587",
+            "74137632",
+            "1781626",
+            "12087063"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "10854174",
+            "12087063",
+            "15041758",
+            "21377587",
+            "7317051"
+          ]
+        }
+      },
+      {
+        "query_id": "560",
+        "query": "Immune responses result in the development of inflammatory Th17 cells and anti-inflammatory iTregs.",
+        "gold_doc_ids": [
+          "40096222"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "1855679",
+            "19005293",
+            "39084565",
+            "23460562",
+            "4380287"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "19005293",
+            "39084565",
+            "4380287",
+            "23460562",
+            "11899391"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "1855679",
+            "19005293",
+            "17997584",
+            "39084565",
+            "36216395"
+          ]
+        }
+      },
+      {
+        "query_id": "887",
+        "query": "Only a minority of cells survive development after differentiation into stress-resistant spores.",
+        "gold_doc_ids": [
+          "18855191"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "4346731",
+            "2140513",
+            "7717468",
+            "10494012",
+            "4462419"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "2140513",
+            "23460562",
+            "33872649",
+            "23418635",
+            "36651210"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "9559146",
+            "23460562",
+            "36651210",
+            "23418635",
+            "4346731"
+          ]
+        }
+      }
+    ]
+  }
+}

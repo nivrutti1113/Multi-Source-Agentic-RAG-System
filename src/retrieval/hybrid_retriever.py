@@ -424,7 +424,12 @@ class HybridRetriever:
                     points=points,
                 )
             else:
-                self.vector_store.add_documents(documents=documents, ids=ids)
+                batch_size = 500
+                for start in range(0, len(documents), batch_size):
+                    self.vector_store.add_documents(
+                        documents=documents[start : start + batch_size],
+                        ids=ids[start : start + batch_size],
+                    )
 
             self._sync_chunks_to_db(documents, ids, tenant_id=tenant_id)
 

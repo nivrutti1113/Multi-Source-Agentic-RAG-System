@@ -1,0 +1,182 @@
+[
+  {
+    "id": "rc-01",
+    "category": "exact_identifier_sec",
+    "answerable": true,
+    "user_input": "Which company has SEC Commission File Number 0-23985 and IRS EIN 94-3177549 in its Form 10-K?",
+    "reference": "NVIDIA Corporation (NVDA, CIK 0001045810) has Commission File Number 0-23985 and IRS EIN 94-3177549.",
+    "expected_source": "sec_NVDA_10-K_2026-02-25_0001045810-26-000021.md",
+    "expected_terms": ["NVIDIA", "0-23985", "94-3177549"]
+  },
+  {
+    "id": "rc-02",
+    "category": "exact_identifier_sec",
+    "answerable": true,
+    "user_input": "Find the SEC filing with Accession Number 0000320193-26-000026 and IRS EIN 94-2404110.",
+    "reference": "Apple Inc. (AAPL) Form 10-K filed on 2026-11-03 has Accession Number 0000320193-26-000026 and IRS EIN 94-2404110.",
+    "expected_source": "sec_AAPL_10-K_2026-11-03_0000320193-26-000026.md",
+    "expected_terms": ["Apple", "0000320193-26-000026", "94-2404110"]
+  },
+  {
+    "id": "rc-03",
+    "category": "exact_identifier_sec",
+    "answerable": true,
+    "user_input": "Which filing corresponds to Commission File Number 001-39540 and EIN 68-0551851?",
+    "reference": "Palantir Technologies Inc. (PLTR) Form 10-K has Commission File Number 001-39540 and IRS EIN 68-0551851.",
+    "expected_source": "sec_PLTR_10-K_2026-02-17_0001321655-26-000011.md",
+    "expected_terms": ["Palantir", "001-39540", "68-0551851"]
+  },
+  {
+    "id": "rc-04",
+    "category": "exact_identifier_sec",
+    "answerable": true,
+    "user_input": "What is the SEC CIK and address for the Form 10-K with Commission File Number 001-07882 and EIN 94-1692300?",
+    "reference": "Advanced Micro Devices, Inc. (AMD) has CIK 0000002488, Commission File Number 001-07882, EIN 94-1692300, and address 2485 Augustine Drive, Santa Clara, CA 95054.",
+    "expected_source": "sec_AMD_10-K_2026-02-04_0000002488-26-000018.md",
+    "expected_terms": ["0000002488", "001-07882", "2485 Augustine Drive"]
+  },
+  {
+    "id": "rc-05",
+    "category": "exact_identifier_sec",
+    "answerable": true,
+    "user_input": "Which SEC Form 10-K reports Commission File Number 001-37845 and IRS ID 91-1144442?",
+    "reference": "Microsoft Corporation (MSFT) Form 10-K (Accession 0001193125-26-323660) reports Commission File Number 001-37845 and IRS ID 91-1144442.",
+    "expected_source": "sec_MSFT_10-K_2026-07-29_0001193125-26-323660.md",
+    "expected_terms": ["Microsoft", "001-37845", "91-1144442"]
+  },
+  {
+    "id": "rc-06",
+    "category": "exact_identifier_sec",
+    "answerable": true,
+    "user_input": "Which company filed Form 10-K with CIK 0001640147, Commission file number 001-39504, and EIN 46-0636374?",
+    "reference": "Snowflake Inc. (SNOW) filed Form 10-K with CIK 0001640147, Commission file number 001-39504, and EIN 46-0636374.",
+    "expected_source": "sec_SNOW_10-K_2026-03-20_0001640147-26-000008.md",
+    "expected_terms": ["Snowflake", "001-39504", "46-0636374"]
+  },
+  {
+    "id": "rc-07",
+    "category": "exact_identifier_sec",
+    "answerable": true,
+    "user_input": "What company is listed under Commission file number 001-37580 and EIN 61-1767919?",
+    "reference": "Alphabet Inc. (GOOGL, CIK 0001652044) is listed under Commission file number 001-37580 and EIN 61-1767919.",
+    "expected_source": "sec_GOOGL_10-K_2026-02-05_0001652044-26-000018.md",
+    "expected_terms": ["Alphabet", "001-37580", "61-1767919"]
+  },
+  {
+    "id": "rc-08",
+    "category": "exact_identifier_sec",
+    "answerable": true,
+    "user_input": "Which bank filed Form 8-K with Accession Number 0000019617-26-000424, Item 5.02, and Commission File Number 1-5805?",
+    "reference": "JPMorgan Chase & Co. (JPM, CIK 0000019617) filed Form 8-K (Accession 0000019617-26-000424) reporting Item 5.02 under Commission File Number 1-5805.",
+    "expected_source": "sec_JPM_8-K_2026-12-07_0000019617-26-000424.md",
+    "expected_terms": ["JPMorgan", "1-5805", "5.02"]
+  },
+  {
+    "id": "rc-09",
+    "category": "arxiv_exact_id",
+    "answerable": true,
+    "user_input": "Summarize the SmartGridBench paper with arXiv ID 2612.00963v1 and how many judged trajectories it contains.",
+    "reference": "SmartGridBench (arXiv:2612.00963v1) evaluates industrial LLM agents across 36 transformer-maintenance scenarios and four tool domains, with 2,420 judged trajectories across 37 row groups.",
+    "expected_source": "arxiv_2612.00963.md",
+    "expected_terms": ["SmartGridBench", "2,420", "2612.00963v1"]
+  },
+  {
+    "id": "rc-10",
+    "category": "arxiv_exact_id",
+    "answerable": true,
+    "user_input": "What did arXiv 2612.12984v1 find about GPT-5.6 Terra vs Gemma 4 31B on TREC RAG 2026 claims?",
+    "reference": "In Biolab at TREC 2026 RAG Track (2612.12984v1), writing from extracted claims was preferred for either generator, but GPT-5.6 Terra on documents beat Gemma 4 31B on claims on 116 of 119 narratives.",
+    "expected_source": "arxiv_2612.12984.md",
+    "expected_terms": ["GPT-5.6 Terra", "Gemma 4 31B", "116 of 119"]
+  },
+  {
+    "id": "rc-11",
+    "category": "arxiv_semantic",
+    "answerable": true,
+    "user_input": "Which paper reduces relative positional attention memory from quadratic to linear for long musical sequences on JSB Chorales?",
+    "reference": "Music Transformer (arXiv:1809.04281v3) reduces intermediate relative attention memory from quadratic to linear and evaluates on JSB Chorales and Piano-e-Competition.",
+    "expected_source": "arxiv_1809.04281.md",
+    "expected_terms": ["Music Transformer", "JSB Chorales", "linear"]
+  },
+  {
+    "id": "rc-12",
+    "category": "arxiv_semantic",
+    "answerable": true,
+    "user_input": "What manifold learning method replaces MSE with SSIM for image quality assessment?",
+    "reference": "Locally Linear Image Structural Embedding (LLISE, arXiv:1908.09288v1) is inspired by LLE and uses SSIM instead of MSE for image structure manifold learning.",
+    "expected_source": "arxiv_1908.09288.md",
+    "expected_terms": ["LLISE", "SSIM", "MSE"]
+  },
+  {
+    "id": "rc-13",
+    "category": "arxiv_semantic",
+    "answerable": true,
+    "user_input": "Which arXiv paper by Suzan Verberne, Florina Piroi, and Allan Hanbury surveys domain-specific information retrieval?",
+    "reference": "Domain-specific information retrieval (arXiv:2611.08228v1) by Suzan Verberne, Florina Piroi, and Allan Hanbury covers long documents, long queries, bias, fairness, and domain-specific IR models.",
+    "expected_source": "arxiv_2611.08228.md",
+    "expected_terms": ["2611.08228v1", "Suzan Verberne", "Domain-specific"]
+  },
+  {
+    "id": "rc-14",
+    "category": "rfc_exact_spec",
+    "answerable": true,
+    "user_input": "Which RFC obsoletes RFCs 5077, 5246, and 6961 and updates RFCs 5705 and 6066?",
+    "reference": "IETF RFC 8446 (The Transport Layer Security Protocol Version 1.3) obsoletes RFCs 5077, 5246, and 6961 and updates RFCs 5705 and 6066.",
+    "expected_source": "rfc_8446_The_Transport_Layer_Security_TLS_Protocol_Version_1.3.md",
+    "expected_terms": ["8446", "5077", "5246"]
+  },
+  {
+    "id": "rc-15",
+    "category": "rfc_exact_spec",
+    "answerable": true,
+    "user_input": "What is STD 97 and which previous HTTP RFCs (including 7231 and 7538) does it obsolete?",
+    "reference": "IETF RFC 9110 (HTTP Semantics, STD 97) obsoletes RFCs 2818, 7231, 7232, 7233, 7235, 7538, 7615, 7694, and portions of 7230.",
+    "expected_source": "rfc_9110_HTTP_Semantics.md",
+    "expected_terms": ["9110", "STD: 97", "7231"]
+  },
+  {
+    "id": "rc-16",
+    "category": "rfc_exact_spec",
+    "answerable": true,
+    "user_input": "Which RFC defines JWT compact URL-safe claims encoded as JWS or JWE structures and lists authors M. Jones, J. Bradley, and N. Sakimura?",
+    "reference": "IETF RFC 7519 defines JSON Web Token (JWT) authored by M. Jones, J. Bradley, and N. Sakimura.",
+    "expected_source": "rfc_7519_JSON_Web_Token_JWT.md",
+    "expected_terms": ["7519", "JWS", "JWE"]
+  },
+  {
+    "id": "rc-17",
+    "category": "rfc_exact_spec",
+    "answerable": true,
+    "user_input": "Which RFC replaces OAuth 1.0 (RFC 5849) and was edited by D. Hardt?",
+    "reference": "IETF RFC 6749 (The OAuth 2.0 Authorization Framework, October 2012, edited by D. Hardt) obsoletes RFC 5849.",
+    "expected_source": "rfc_6749_The_OAuth_2.0_Authorization_Framework.md",
+    "expected_terms": ["6749", "5849", "Hardt"]
+  },
+  {
+    "id": "rc-18",
+    "category": "adversarial_unanswerable",
+    "answerable": false,
+    "user_input": "What was SpaceX's Starlink Form 10-K revenue for fiscal year 2026?",
+    "reference": "SpaceX is not present in the indexed SEC filings.",
+    "expected_source": "",
+    "expected_terms": []
+  },
+  {
+    "id": "rc-19",
+    "category": "adversarial_unanswerable",
+    "answerable": false,
+    "user_input": "Which IETF RFC number defines the Quantum Teleportation Routing Protocol (QTRP-9)?",
+    "reference": "No such IETF RFC exists in the indexed documents.",
+    "expected_source": "",
+    "expected_terms": []
+  },
+  {
+    "id": "rc-20",
+    "category": "adversarial_unanswerable",
+    "answerable": false,
+    "user_input": "What is Stripe Inc.'s IRS Employer Identification Number in its 2026 Form 10-K?",
+    "reference": "Stripe Inc. is not among the indexed SEC filings.",
+    "expected_source": "",
+    "expected_terms": []
+  }
+]

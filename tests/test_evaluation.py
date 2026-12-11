@@ -88,3 +88,30 @@ def test_three_stage_offline_evaluation(tmp_path: Path):
     assert results[-1].term_recall == 1.0
     assert results[-1].num_unanswerable == 1
     assert results[-1].abstention_accuracy == 1.0
+
+
+def test_public_benchmark_ir_metrics_and_failure_analysis():
+    from src.evaluation.public_benchmark import (
+        PublicBenchmarkSample,
+        analyze_failure_cases,
+        compute_ir_metrics,
+    )
+
+    m = compute_ir_metrics(["d2", "d1", "d3", "d4"], {"d1": 1})
+    assert m["hit@4"] == 1.0
+    assert m["mrr@10"] == 0.5
+    assert 0.6 < m["ndcg@10"] < 0.7
+
+    samples = [
+        PublicBenchmarkSample(query_id="q1", query="exact id query", relevant_docs={"gold": 1}),
+    ]
+    per_stage = {
+        "similarity": {"q1": {"hit@4": 0.0, "hit@10": 0.0, "mrr@10": 0.0, "first_relevant_rank": 0, "top_doc_ids": ["x"]}},
+        "hybrid": {"q1": {"hit@4": 1.0, "hit@10": 1.0, "mrr@10": 0.5, "first_relevant_rank": 2, "top_doc_ids": ["x", "gold"]}},
+        "hybrid_rerank": {"q1": {"hit@4": 1.0, "hit@10": 1.0, "mrr@10": 1.0, "first_relevant_rank": 1, "top_doc_ids": ["gold", "x"]}},
+    }
+    fa = analyze_failure_cases(samples, per_stage)
+    assert fa["counts"]["similarity_missed_top4"] == 1
+    assert fa["counts"]["hybrid_recovered_top4"] == 1
+    assert fa["counts"]["hybrid_rerank_recovered_top4"] == 1
+    assert fa["similarity_fail_rerank_wins"][0]["query_id"] == "q1"

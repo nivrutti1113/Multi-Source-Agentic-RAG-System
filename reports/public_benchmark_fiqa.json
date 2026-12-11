@@ -1,0 +1,957 @@
+{
+  "generated_at": "2026-12-11T16:32:19+00:00",
+  "dataset": "fiqa",
+  "stages": [
+    {
+      "dataset": "fiqa",
+      "mode": "similarity",
+      "corpus_size": 600,
+      "num_queries": 150,
+      "ndcg_at_10": 0.7983,
+      "mrr_at_10": 0.8572,
+      "recall_at_10": 0.8544,
+      "hit_at_10": 0.9533,
+      "recall_at_4": 0.7179,
+      "hit_at_4": 0.9067,
+      "avg_ms": 201.82,
+      "p50_ms": 195.64,
+      "p95_ms": 273.58
+    },
+    {
+      "dataset": "fiqa",
+      "mode": "hybrid",
+      "corpus_size": 600,
+      "num_queries": 150,
+      "ndcg_at_10": 0.7227,
+      "mrr_at_10": 0.7701,
+      "recall_at_10": 0.8126,
+      "hit_at_10": 0.9333,
+      "recall_at_4": 0.6485,
+      "hit_at_4": 0.8467,
+      "avg_ms": 224.98,
+      "p50_ms": 209.99,
+      "p95_ms": 299.69
+    },
+    {
+      "dataset": "fiqa",
+      "mode": "hybrid_rerank",
+      "corpus_size": 600,
+      "num_queries": 150,
+      "ndcg_at_10": 0.757,
+      "mrr_at_10": 0.8251,
+      "recall_at_10": 0.7944,
+      "hit_at_10": 0.9133,
+      "recall_at_4": 0.6826,
+      "hit_at_4": 0.8733,
+      "avg_ms": 9906.3,
+      "p50_ms": 8829.4,
+      "p95_ms": 15974.93
+    }
+  ],
+  "failure_analysis": {
+    "counts": {
+      "total_queries": 150,
+      "similarity_missed_top4": 14,
+      "similarity_missed_top10": 7,
+      "hybrid_recovered_top4": 3,
+      "hybrid_rerank_recovered_top4": 3,
+      "rerank_promoted_over_hybrid": 9,
+      "all_stages_missed_top10": 7
+    },
+    "similarity_fail_rerank_wins": [
+      {
+        "query_id": "9771",
+        "query": "Is there any emprical research done on 'adding to a loser'",
+        "gold_doc_ids": [
+          "263955",
+          "28740"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.1111,
+          "first_rank": 9,
+          "top_doc_ids": [
+            "523872",
+            "362808",
+            "273718",
+            "49601",
+            "190377"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.1429,
+          "first_rank": 7,
+          "top_doc_ids": [
+            "273718",
+            "363204",
+            "293531",
+            "523872",
+            "362808"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top_doc_ids": [
+            "263955",
+            "273718",
+            "363204",
+            "190377",
+            "293531"
+          ]
+        }
+      },
+      {
+        "query_id": "988",
+        "query": "Where should I invest my savings?",
+        "gold_doc_ids": [
+          "107688",
+          "226053"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.1667,
+          "first_rank": 6,
+          "top_doc_ids": [
+            "119165",
+            "521996",
+            "393009",
+            "6666",
+            "328691"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.25,
+          "first_rank": 4,
+          "top_doc_ids": [
+            "594257",
+            "115741",
+            "345199",
+            "226053",
+            "119165"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top_doc_ids": [
+            "226053",
+            "115741",
+            "396537",
+            "393009",
+            "328691"
+          ]
+        }
+      },
+      {
+        "query_id": "2895",
+        "query": "Where should a young student put their money?",
+        "gold_doc_ids": [
+          "328691",
+          "521996"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.2,
+          "first_rank": 5,
+          "top_doc_ids": [
+            "512096",
+            "568473",
+            "127838",
+            "46381",
+            "521996"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top_doc_ids": [
+            "176498",
+            "521996",
+            "414534",
+            "73310",
+            "226053"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.25,
+          "first_rank": 4,
+          "top_doc_ids": [
+            "512096",
+            "73310",
+            "127838",
+            "521996",
+            "115741"
+          ]
+        }
+      }
+    ],
+    "rerank_promotions": [
+      {
+        "query_id": "9771",
+        "query": "Is there any emprical research done on 'adding to a loser'",
+        "gold_doc_ids": [
+          "263955",
+          "28740"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.1111,
+          "first_rank": 9,
+          "top_doc_ids": [
+            "523872",
+            "362808",
+            "273718",
+            "49601",
+            "190377"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.1429,
+          "first_rank": 7,
+          "top_doc_ids": [
+            "273718",
+            "363204",
+            "293531",
+            "523872",
+            "362808"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top_doc_ids": [
+            "263955",
+            "273718",
+            "363204",
+            "190377",
+            "293531"
+          ]
+        }
+      },
+      {
+        "query_id": "988",
+        "query": "Where should I invest my savings?",
+        "gold_doc_ids": [
+          "107688",
+          "226053"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.1667,
+          "first_rank": 6,
+          "top_doc_ids": [
+            "119165",
+            "521996",
+            "393009",
+            "6666",
+            "328691"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.25,
+          "first_rank": 4,
+          "top_doc_ids": [
+            "594257",
+            "115741",
+            "345199",
+            "226053",
+            "119165"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top_doc_ids": [
+            "226053",
+            "115741",
+            "396537",
+            "393009",
+            "328691"
+          ]
+        }
+      },
+      {
+        "query_id": "8034",
+        "query": "What is the average cost of a portfolio on a trading site?",
+        "gold_doc_ids": [
+          "597351"
+        ],
+        "similarity": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.3333,
+          "first_rank": 3,
+          "top_doc_ids": [
+            "122485",
+            "154989",
+            "597351",
+            "146632",
+            "99131"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.2,
+          "first_rank": 5,
+          "top_doc_ids": [
+            "364735",
+            "122485",
+            "230666",
+            "154989",
+            "597351"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top_doc_ids": [
+            "597351",
+            "230666",
+            "99131",
+            "122485",
+            "442048"
+          ]
+        }
+      },
+      {
+        "query_id": "2088",
+        "query": "How would I go about selling the stock of a privately held company?",
+        "gold_doc_ids": [
+          "399875",
+          "599524"
+        ],
+        "similarity": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top_doc_ids": [
+            "457294",
+            "399875",
+            "400614",
+            "523158",
+            "401329"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.25,
+          "first_rank": 4,
+          "top_doc_ids": [
+            "401329",
+            "457294",
+            "275902",
+            "599524",
+            "289120"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top_doc_ids": [
+            "599524",
+            "401329",
+            "42521",
+            "400614",
+            "457294"
+          ]
+        }
+      },
+      {
+        "query_id": "858",
+        "query": "Is it bad practice to invest in stocks that fluctuate by single points throughout the day?",
+        "gold_doc_ids": [
+          "122485",
+          "146632",
+          "278450",
+          "45185"
+        ],
+        "similarity": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top_doc_ids": [
+            "396038",
+            "146632",
+            "570787",
+            "508610",
+            "230666"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.3333,
+          "first_rank": 3,
+          "top_doc_ids": [
+            "570787",
+            "442048",
+            "278450",
+            "588607",
+            "472585"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top_doc_ids": [
+            "122485",
+            "278450",
+            "146632",
+            "319599",
+            "396038"
+          ]
+        }
+      },
+      {
+        "query_id": "859",
+        "query": "Any reason to keep around my account with my old, 'big' bank?",
+        "gold_doc_ids": [
+          "18749",
+          "449630"
+        ],
+        "similarity": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top_doc_ids": [
+            "319213",
+            "449630",
+            "64556",
+            "239632",
+            "217683"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.25,
+          "first_rank": 4,
+          "top_doc_ids": [
+            "64556",
+            "217683",
+            "239632",
+            "449630",
+            "307083"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top_doc_ids": [
+            "449630",
+            "64556",
+            "239632",
+            "307083",
+            "413229"
+          ]
+        }
+      },
+      {
+        "query_id": "9644",
+        "query": "If early exercise is a bad idea, why American option is more expensive than European [duplicate]",
+        "gold_doc_ids": [
+          "194605"
+        ],
+        "similarity": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top_doc_ids": [
+            "6771",
+            "194605",
+            "135363",
+            "157759",
+            "345410"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top_doc_ids": [
+            "6771",
+            "194605",
+            "135363",
+            "157759",
+            "345410"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0,
+          "first_rank": 1,
+          "top_doc_ids": [
+            "194605",
+            "6771",
+            "345410",
+            "157759",
+            "135363"
+          ]
+        }
+      },
+      {
+        "query_id": "9108",
+        "query": "Starting an investment portfolio with Rs 5,000/-",
+        "gold_doc_ids": [
+          "272021",
+          "472585"
+        ],
+        "similarity": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.3333,
+          "first_rank": 3,
+          "top_doc_ids": [
+            "328691",
+            "119165",
+            "472585",
+            "454102",
+            "129255"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.3333,
+          "first_rank": 3,
+          "top_doc_ids": [
+            "226053",
+            "22221",
+            "272021",
+            "328691",
+            "99131"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.5,
+          "first_rank": 2,
+          "top_doc_ids": [
+            "99131",
+            "272021",
+            "226053",
+            "345294",
+            "129255"
+          ]
+        }
+      },
+      {
+        "query_id": "7622",
+        "query": "Best way to pay off debt?",
+        "gold_doc_ids": [
+          "253369",
+          "378594"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.1,
+          "first_rank": 10,
+          "top_doc_ids": [
+            "507544",
+            "160193",
+            "94373",
+            "63698",
+            "379487"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "507544",
+            "345895",
+            "63698",
+            "94373",
+            "149500"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 0.0,
+          "hit@10": 1.0,
+          "mrr@10": 0.1111,
+          "first_rank": 9,
+          "top_doc_ids": [
+            "507544",
+            "345895",
+            "392163",
+            "94373",
+            "160193"
+          ]
+        }
+      }
+    ],
+    "all_stages_failures": [
+      {
+        "query_id": "4031",
+        "query": "28 years old and just inherited large amount of money and real estate - unsure what to do with it",
+        "gold_doc_ids": [
+          "115741"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "242124",
+            "66626",
+            "63698",
+            "328300",
+            "446646"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "286017",
+            "230261",
+            "388646",
+            "242124",
+            "66626"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "230261",
+            "286017",
+            "63698",
+            "482077",
+            "388646"
+          ]
+        }
+      },
+      {
+        "query_id": "547",
+        "query": "What percentage of my company should I have if I only put money?",
+        "gold_doc_ids": [
+          "278629",
+          "6349"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "523158",
+            "457294",
+            "454102",
+            "99131",
+            "306430"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "523158",
+            "69873",
+            "457294",
+            "411910",
+            "454102"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "99131",
+            "523158",
+            "268261",
+            "247486",
+            "275902"
+          ]
+        }
+      },
+      {
+        "query_id": "6004",
+        "query": "Put-Call parity - what is the difference between the two representations?",
+        "gold_doc_ids": [
+          "149555"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "345410",
+            "416307",
+            "292609",
+            "13260",
+            "154989"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "13260",
+            "245082",
+            "134864",
+            "345410",
+            "416307"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "345410",
+            "13260",
+            "320101",
+            "154989",
+            "416307"
+          ]
+        }
+      },
+      {
+        "query_id": "6629",
+        "query": "Tax treatment of a boxed trade?",
+        "gold_doc_ids": [
+          "444405"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "390089",
+            "321114",
+            "569461",
+            "352052",
+            "77573"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "42521",
+            "77573",
+            "265167",
+            "405342",
+            "390089"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "42521",
+            "146632",
+            "265167",
+            "289120",
+            "337243"
+          ]
+        }
+      },
+      {
+        "query_id": "68",
+        "query": "Intentions of Deductible Amount for Small Business",
+        "gold_doc_ids": [
+          "19183"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "245447",
+            "466718",
+            "85014",
+            "352638",
+            "89008"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "245447",
+            "55666",
+            "409230",
+            "466718",
+            "275902"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "409230",
+            "245447",
+            "55666",
+            "275902",
+            "466718"
+          ]
+        }
+      },
+      {
+        "query_id": "9245",
+        "query": "Stock Options for a company bought out in cash and stock",
+        "gold_doc_ids": [
+          "194561"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "457294",
+            "378594",
+            "154989",
+            "240562",
+            "253369"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "457294",
+            "441999",
+            "253369",
+            "275902",
+            "378594"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "441999",
+            "154989",
+            "457294",
+            "27401",
+            "378594"
+          ]
+        }
+      },
+      {
+        "query_id": "9403",
+        "query": "Abundance of Cash - What should I do?",
+        "gold_doc_ids": [
+          "328086",
+          "345199",
+          "6666"
+        ],
+        "similarity": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "494666",
+            "190590",
+            "170594",
+            "63698",
+            "46381"
+          ]
+        },
+        "hybrid": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "190590",
+            "389356",
+            "508754",
+            "494666",
+            "507903"
+          ]
+        },
+        "hybrid_rerank": {
+          "hit@4": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0,
+          "first_rank": 0,
+          "top_doc_ids": [
+            "378594",
+            "46381",
+            "170594",
+            "437427",
+            "494666"
+          ]
+        }
+      }
+    ]
+  }
+}

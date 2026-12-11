@@ -1,0 +1,1553 @@
+{
+  "generated_at": "2026-12-11T10:49:41+00:00",
+  "stages": [
+    {
+      "mode": "similarity",
+      "num_samples": 20,
+      "context_precision": null,
+      "context_recall": null,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "source_hit_rate": 0.5882,
+      "term_recall": 0.5098,
+      "mrr": 0.549,
+      "avg_retrieval_ms": 475.43,
+      "num_unanswerable": 3,
+      "abstention_accuracy": 0.0,
+      "per_sample": [
+        {
+          "id": "rc-01",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "Which company has SEC Commission File Number 0-23985 and IRS EIN 94-3177549 in its Form 10-K?",
+          "response": "",
+          "retrieved_contexts": [
+            "UNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |\nFORM 10-K\n(Mark One)\n|  |  |  |  |  |\n\u2611  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\n| For the fiscal year ended December 27, 2025.  |\n| or  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from to .  |\nCommission File Number: 000-06217\n|  |  |\nINTEL CORPORATION\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  |  |  | 94-1672743  |\n(State or other jurisdiction of incorporation or organization)  |  | (I.R.S. Employer Identification No.)  |\n|  |  |  |  |",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 8-K\nCURRENT REPORT\nPursuant to Section 13 or 15(d)\nof the Securities Exchange Act of 1934\nDate of Report (Date of earliest event reported): October 29, 2026\nIntel Corporation\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |\nDelaware  | 000-06217  | 94-1672743  |\n(State or other jurisdiction  | (Commission  | (IRS Employer  |\nof incorporation)  | File Number)  | Identification No.)  |\n|  |  |\n2200 Mission College Boulevard , Santa Clara , California  | 95054-1549  |\n(Address of principal executive offices)  | (Zip Code)  |\nRegistrant's telephone number, including area code: (408) 765-8080\nNot Applicable\n(Former name or former address, if changed since last report)",
+            "NYSE Texas [Member]\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, D.C. 20549\nFORM 8-K\nCURRENT REPORT PURSUANT TO SECTION 13 OR 15 (d)\nOF THE SECURITIES EXCHANGE ACT OF 1934\nDate of Report: November 13, 2026\n(Date of earliest event reported)\nINTERNATIONAL BUSINESS MACHINES CORPORATION\n(Exact name of registrant as specified in its charter)\nNew York  |  | 1-2360  |  | 13-0871985  |\n(State of Incorporation)  |  | (Commission File Number)  |  | (IRS employer Identification No.)  |\nOne New Orchard Road  |  |  |\nArmonk , New York  |  | 10504  |\n(Address of principal executive offices)  |  | (Zip Code)  |\n914 - 499-1900\n(Registrant\u2019s telephone number)",
+            "UNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 10-Q\n(Mark One)\n|  |  |  |  |  |  |  |  |  |  |  |\n| \u2611  | QUARTERLY REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\n|  |\nFor the quarterly period ended September 26, 2026  |\nor\n|  |  |  |  |  |  |  |  |\n| \u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\n|  |\nFor the transition period from to  |\nCommission File Number: 000-06217\nIntel Corporation\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |\nDelaware  |  | 94-1672743  |\n(State or other jurisdiction of incorporation or organization)  |  |\n(I.R.S. Employer Identification No.)  |\n|  |  |"
+          ],
+          "reference": "NVIDIA Corporation (NVDA, CIK 0001045810) has Commission File Number 0-23985 and IRS EIN 94-3177549.",
+          "sources": [
+            "sec_INTC_10-K_2026-01-23_0000050863-26-000011.md",
+            "sec_INTC_8-K_2026-10-29_0000050863-26-000188.md",
+            "sec_IBM_8-K_2026-11-19_0001104659-26-130189.md",
+            "sec_INTC_10-Q_2026-10-30_0000050863-26-000191.md"
+          ],
+          "source_hit": 0.0,
+          "term_recall": 0.0,
+          "mrr": 0.0,
+          "abstained": null,
+          "retrieval_ms": 5915.83
+        },
+        {
+          "id": "rc-02",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "Find the SEC filing with Accession Number 0000320193-26-000026 and IRS EIN 94-2404110.",
+          "response": "",
+          "retrieved_contexts": [
+            "UNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |\nFORM 10-K\n(Mark One)\n|  |  |  |  |  |\n\u2611  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\n| For the fiscal year ended December 27, 2025.  |\n| or  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from to .  |\nCommission File Number: 000-06217\n|  |  |\nINTEL CORPORATION\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  |  |  | 94-1672743  |\n(State or other jurisdiction of incorporation or organization)  |  | (I.R.S. Employer Identification No.)  |\n|  |  |  |  |",
+            "(Commission File Number)  |\n(IRS Employer Identification No.)  |\n|  |\n135 Constitution Drive  |  |  |\n94025  |\nMenlo Park,  | California  |  |  |\n(Address of Principal Executive Offices)  |  |\n(Zip Code)  |\n( 844 ) 766-9355\n(Registrant's telephone number, including area code)\nNot Applicable\n(Former name or former address, if changed since last report)\nCheck the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions (see General Instruction A.2. below):\n\u2610 Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)\n\u2610 Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)",
+            "Table of Contents\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 10-K\n|  |  |  |  |  |\n\u2612  | Annual Report pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934  |\nFor the fiscal year ended December 31 , 2025\nOR\n|  |  |  |  |  |\n\u2610  | Transition report pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934  |\nCommission File Number: 001-35580\nS ERVICE N OW, I NC.\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |\nDelaware  |  | 20-2056195  |\n(State or other jurisdiction of\nincorporation or organization)  |  | (I.R.S. Employer\nIdentification Number)  |\nServiceNow, Inc.\n2225 Lawson Lane\nSanta Clara , California 95054\n( 408 ) 501-8550",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, D.C. 20549\nFORM 8-K\nCURRENT REPORT\nPursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934\nDate of Report (Date of earliest event reported): November 18, 2026\nVISA INC.\n(Exact name of Registrant as Specified in Its Charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |\nDelaware  |  | 001-33977  |  | 26-0267673  |\n(State or Other Jurisdiction\nof Incorporation)  |  | (Commission File Number)  |  | (IRS Employer\nIdentification No.)  |\n|  |  |  |  |  |  |  |  |\n|  |  |\nP.O. Box 8999  |  |  |\nSan Francisco,  |  |  |\nCalifornia  |  | 94128-8999  |\n(Address of Principal Executive Offices)  |  | (Zip Code)  |\nRegistrant\u2019s Telephone Number, Including Area Code: ( 650 ) 432-7644\nN/A"
+          ],
+          "reference": "Apple Inc. (AAPL) Form 10-K filed on 2026-11-03 has Accession Number 0000320193-26-000026 and IRS EIN 94-2404110.",
+          "sources": [
+            "sec_INTC_10-K_2026-01-23_0000050863-26-000011.md",
+            "sec_SNOW_8-K_2026-12-02_0001628280-26-076732.md",
+            "sec_NOW_10-K_2026-01-29_0001373715-26-000007.md",
+            "sec_V_8-K_2026-11-23_0001403161-26-000143.md"
+          ],
+          "source_hit": 0.0,
+          "term_recall": 0.0,
+          "mrr": 0.0,
+          "abstained": null,
+          "retrieval_ms": 216.15
+        },
+        {
+          "id": "rc-03",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "Which filing corresponds to Commission File Number 001-39540 and EIN 68-0551851?",
+          "response": "",
+          "retrieved_contexts": [
+            "Commission file number: 001-37580\n________________________________________________________________________________________\nAlphabet Inc.\n(Exact name of registrant as specified in its charter)\n________________________________________________________________________________________\n|  |  |  |  |  |\nDelaware  | 61-1767919  |\n(State or other jurisdiction of incorporation or organization)  | (I.R.S. Employer Identification Number)  |\n1600 Amphitheatre Parkway\nMountain View , CA 94043\nAttn: Corporate Secretary\nEmail: corporatesecretary@abc.xyz\n(Address of principal executive offices, including zip code)\n( 650 ) 253-0000\n(Registrant's telephone number, including area code)\n|  |  |  |  |  |  |  |  |\nSecurities registered pursuant to Section 12(b) of the Act:  |",
+            "UNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |\nFORM 10-K\n(Mark One)\n|  |  |  |  |  |\n\u2611  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\n| For the fiscal year ended December 27, 2025.  |\n| or  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from to .  |\nCommission File Number: 000-06217\n|  |  |\nINTEL CORPORATION\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  |  |  | 94-1672743  |\n(State or other jurisdiction of incorporation or organization)  |  | (I.R.S. Employer Identification No.)  |\n|  |  |  |  |",
+            "of incorporation)  | (Commission File\nNumber)  | (IRS Employer\nIdentification No.)  |\n2000 Purchase Street  | 10577  |\nPurchase,  | NY  |\n(Address of principal executive offices)  | (Zip Code)  |\n(914)  | 249-2000  |\n(Registrant's telephone number, including area code)  |\nNOT APPLICABLE  |\n(Former name or former address, if changed since last report)  |\nCheck the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions (see General Instruction A.2. below):\n|  |  |  |  |  |  |  |  |\n\u2610  |  | Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)  |\n|  |  |  |  |  |  |  |  |",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 8-K\nCURRENT REPORT\nPursuant to Section 13 or 15(d)\nof the Securities Exchange Act of 1934\nDate of Report (Date of earliest event reported): October 29, 2026\nIntel Corporation\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |\nDelaware  | 000-06217  | 94-1672743  |\n(State or other jurisdiction  | (Commission  | (IRS Employer  |\nof incorporation)  | File Number)  | Identification No.)  |\n|  |  |\n2200 Mission College Boulevard , Santa Clara , California  | 95054-1549  |\n(Address of principal executive offices)  | (Zip Code)  |\nRegistrant's telephone number, including area code: (408) 765-8080\nNot Applicable\n(Former name or former address, if changed since last report)"
+          ],
+          "reference": "Palantir Technologies Inc. (PLTR) Form 10-K has Commission File Number 001-39540 and IRS EIN 68-0551851.",
+          "sources": [
+            "sec_GOOGL_10-Q_2026-10-29_0001652044-26-000084.md",
+            "sec_INTC_10-K_2026-01-23_0000050863-26-000011.md",
+            "sec_MA_8-K_2026-10-29_0001141391-26-000122.md",
+            "sec_INTC_8-K_2026-10-29_0000050863-26-000188.md"
+          ],
+          "source_hit": 0.0,
+          "term_recall": 0.0,
+          "mrr": 0.0,
+          "abstained": null,
+          "retrieval_ms": 168.84
+        },
+        {
+          "id": "rc-04",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "What is the SEC CIK and address for the Form 10-K with Commission File Number 001-07882 and EIN 94-1692300?",
+          "response": "",
+          "retrieved_contexts": [
+            "UNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |\nFORM 10-K\n(Mark One)\n|  |  |  |  |  |\n\u2611  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\n| For the fiscal year ended December 27, 2025.  |\n| or  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from to .  |\nCommission File Number: 000-06217\n|  |  |\nINTEL CORPORATION\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  |  |  | 94-1672743  |\n(State or other jurisdiction of incorporation or organization)  |  | (I.R.S. Employer Identification No.)  |\n|  |  |  |  |",
+            "Table of Contents\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 10-K\n|  |  |  |  |  |\n\u2612  | Annual Report pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934  |\nFor the fiscal year ended December 31 , 2025\nOR\n|  |  |  |  |  |\n\u2610  | Transition report pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934  |\nCommission File Number: 001-35580\nS ERVICE N OW, I NC.\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |\nDelaware  |  | 20-2056195  |\n(State or other jurisdiction of\nincorporation or organization)  |  | (I.R.S. Employer\nIdentification Number)  |\nServiceNow, Inc.\n2225 Lawson Lane\nSanta Clara , California 95054\n( 408 ) 501-8550",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |\nFORM 8-K\n|  |  |\nCURRENT REPORT\nPursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934\nDate of Report (date of earliest event reported): December 7, 2026\n|  |  |\nJPMorgan Chase & Co .\n(Exact name of registrant as specified in its charter)\n|  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  | 1-5805  | 13-2624428  |\n(State or other jurisdiction of\nincorporation or organization)  | (Commission File Number)  | (I.R.S. employer\nidentification no.)  |\n|  |  |  |  |\n270 Park Avenue,  |  |  |  |\nNew York,  |\nNew York *  |  |  | 10017  |\n(Address of principal executive offices)  |  |  | (Zip Code)  |\nRegistrant\u2019s telephone number, including area code: ( 212 ) 270-6000",
+            "NYSE Texas [Member]\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, D.C. 20549\nFORM 8-K\nCURRENT REPORT PURSUANT TO SECTION 13 OR 15 (d)\nOF THE SECURITIES EXCHANGE ACT OF 1934\nDate of Report: November 13, 2026\n(Date of earliest event reported)\nINTERNATIONAL BUSINESS MACHINES CORPORATION\n(Exact name of registrant as specified in its charter)\nNew York  |  | 1-2360  |  | 13-0871985  |\n(State of Incorporation)  |  | (Commission File Number)  |  | (IRS employer Identification No.)  |\nOne New Orchard Road  |  |  |\nArmonk , New York  |  | 10504  |\n(Address of principal executive offices)  |  | (Zip Code)  |\n914 - 499-1900\n(Registrant\u2019s telephone number)"
+          ],
+          "reference": "Advanced Micro Devices, Inc. (AMD) has CIK 0000002488, Commission File Number 001-07882, EIN 94-1692300, and address 2485 Augustine Drive, Santa Clara, CA 95054.",
+          "sources": [
+            "sec_INTC_10-K_2026-01-23_0000050863-26-000011.md",
+            "sec_NOW_10-K_2026-01-29_0001373715-26-000007.md",
+            "sec_JPM_8-K_2026-12-07_0000019617-26-000424.md",
+            "sec_IBM_8-K_2026-11-19_0001104659-26-130189.md"
+          ],
+          "source_hit": 0.0,
+          "term_recall": 0.0,
+          "mrr": 0.0,
+          "abstained": null,
+          "retrieval_ms": 213.44
+        },
+        {
+          "id": "rc-05",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "Which SEC Form 10-K reports Commission File Number 001-37845 and IRS ID 91-1144442?",
+          "response": "",
+          "retrieved_contexts": [
+            "(Commission File Number)  |\n(IRS Employer Identification No.)  |\n|  |\n135 Constitution Drive  |  |  |\n94025  |\nMenlo Park,  | California  |  |  |\n(Address of Principal Executive Offices)  |  |\n(Zip Code)  |\n( 844 ) 766-9355\n(Registrant's telephone number, including area code)\nNot Applicable\n(Former name or former address, if changed since last report)\nCheck the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions (see General Instruction A.2. below):\n\u2610 Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)\n\u2610 Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, D.C. 20549\nFORM 8-K\nCURRENT REPORT\nPursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934\nDate of Report (Date of earliest event reported): November 18, 2026\nVISA INC.\n(Exact name of Registrant as Specified in Its Charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |\nDelaware  |  | 001-33977  |  | 26-0267673  |\n(State or Other Jurisdiction\nof Incorporation)  |  | (Commission File Number)  |  | (IRS Employer\nIdentification No.)  |\n|  |  |  |  |  |  |  |  |\n|  |  |\nP.O. Box 8999  |  |  |\nSan Francisco,  |  |  |\nCalifornia  |  | 94128-8999  |\n(Address of Principal Executive Offices)  |  | (Zip Code)  |\nRegistrant\u2019s Telephone Number, Including Area Code: ( 650 ) 432-7644\nN/A",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |\nFORM 8-K\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |\nCURRENT REPORT\nPursuant to Section 13 or 15(d) of The Securities Exchange Act of 1934\nDate of Report (Date of earliest event reported): November 27, 2026\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |\nSNOWFLAKE INC.\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  | 001-39504  |\n46-0636374  |\n(State or other jurisdiction of incorporation or organization)  |\n(Commission File Number)  |\n(IRS Employer Identification No.)  |\n|  |\n135 Constitution Drive  |  |  |\n94025  |\nMenlo Park,  | California  |  |  |",
+            "A Form 10-K is an annual report required by the U.S. Securities and Exchange Commission (SEC), that gives a comprehensive summary of a company's financial performance. Although similarly named, the annual report on Form 10-K is distinct from the often glossy \"annual report to shareholders\", which a company must send to its shareholders when it holds an annual meeting to elect directors (though some companies combine the annual report and the 10-K into one document). The 10-K includes information such as company history, organizational structure, executive compensation, equity, subsidiaries, and audited financial statements, among other information."
+          ],
+          "reference": "Microsoft Corporation (MSFT) Form 10-K (Accession 0001193125-26-323660) reports Commission File Number 001-37845 and IRS ID 91-1144442.",
+          "sources": [
+            "sec_SNOW_8-K_2026-12-02_0001628280-26-076732.md",
+            "sec_V_8-K_2026-11-23_0001403161-26-000143.md",
+            "sec_SNOW_8-K_2026-12-02_0001628280-26-076732.md",
+            "wiki_Form_10-K.md"
+          ],
+          "source_hit": 0.0,
+          "term_recall": 0.0,
+          "mrr": 0.0,
+          "abstained": null,
+          "retrieval_ms": 183.21
+        },
+        {
+          "id": "rc-06",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "Which company filed Form 10-K with CIK 0001640147, Commission file number 001-39504, and EIN 46-0636374?",
+          "response": "",
+          "retrieved_contexts": [
+            "UNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |\nFORM 10-K\n(Mark One)\n|  |  |  |  |  |\n\u2611  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\n| For the fiscal year ended December 27, 2025.  |\n| or  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from to .  |\nCommission File Number: 000-06217\n|  |  |\nINTEL CORPORATION\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  |  |  | 94-1672743  |\n(State or other jurisdiction of incorporation or organization)  |  | (I.R.S. Employer Identification No.)  |\n|  |  |  |  |",
+            "A Form 10-K is an annual report required by the U.S. Securities and Exchange Commission (SEC), that gives a comprehensive summary of a company's financial performance. Although similarly named, the annual report on Form 10-K is distinct from the often glossy \"annual report to shareholders\", which a company must send to its shareholders when it holds an annual meeting to elect directors (though some companies combine the annual report and the 10-K into one document). The 10-K includes information such as company history, organizational structure, executive compensation, equity, subsidiaries, and audited financial statements, among other information.",
+            "|  |  |\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, D.C. 20549\nFORM 10-Q\nQUARTERLY REPORT PURSUANT TO SECTION 13 or 15(d)\nOF THE SECURITIES EXCHANGE ACT OF 1934\nFOR THE QUARTER ENDED JUNE 30, 2026\n1-2360\n(Commission file number)\nINTERNATIONAL BUSINESS MACHINES CORPORATION\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |\nNew York\n(State of incorporation)  |\n13-0871985\n(IRS employer identification number)  |\n|  |\nOne New Orchard Road\nArmonk , New York\n(Address of principal executive offices)  |\n10504\n(Zip Code)  |\n914 - 499-1900\n(Registrant\u2019s telephone number)\nSecurities registered pursuant to Section 12(b) of the Act:\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nTitle of each class  |  | Trading symbol(s)  |  |",
+            "Table of Contents\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |\nUNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, D.C. 20549\n_____________________________________\nFORM 10-K\n(Mark One)\n|  |  |  |  |  |\n\u2612  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the fiscal year ended July 25 , 2026\nor\n|  |  |  |  |  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934\nFor the transition period from ____ to ____  |\nCommission file number 001-39940\n_____________________________________\nCISCO SYSTEMS, INC.\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  | 77-0059951  |\n(State or other jurisdiction of"
+          ],
+          "reference": "Snowflake Inc. (SNOW) filed Form 10-K with CIK 0001640147, Commission file number 001-39504, and EIN 46-0636374.",
+          "sources": [
+            "sec_INTC_10-K_2026-01-23_0000050863-26-000011.md",
+            "wiki_Form_10-K.md",
+            "sec_IBM_10-Q_2026-07-23_0000051143-26-000078.md",
+            "sec_CSCO_10-K_2026-09-02_0000858877-26-000132.md"
+          ],
+          "source_hit": 0.0,
+          "term_recall": 0.0,
+          "mrr": 0.0,
+          "abstained": null,
+          "retrieval_ms": 218.23
+        },
+        {
+          "id": "rc-07",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "What company is listed under Commission file number 001-37580 and EIN 61-1767919?",
+          "response": "",
+          "retrieved_contexts": [
+            "Commission file number: 001-37580\n________________________________________________________________________________________\nAlphabet Inc.\n(Exact name of registrant as specified in its charter)\n________________________________________________________________________________________\n|  |  |  |  |  |\nDelaware  | 61-1767919  |\n(State or other jurisdiction of incorporation or organization)  | (I.R.S. Employer Identification Number)  |\n1600 Amphitheatre Parkway\nMountain View , CA 94043\nAttn: Corporate Secretary\nEmail: corporatesecretary@abc.xyz\n(Address of principal executive offices, including zip code)\n( 650 ) 253-0000\n(Registrant's telephone number, including area code)\n|  |  |  |  |  |  |  |  |\nSecurities registered pursuant to Section 12(b) of the Act:  |",
+            "UNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |\nFORM 10-K\n(Mark One)\n|  |  |  |  |  |\n\u2611  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\n| For the fiscal year ended December 27, 2025.  |\n| or  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from to .  |\nCommission File Number: 000-06217\n|  |  |\nINTEL CORPORATION\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  |  |  | 94-1672743  |\n(State or other jurisdiction of incorporation or organization)  |  | (I.R.S. Employer Identification No.)  |\n|  |  |  |  |",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 8-K\nCURRENT REPORT\nPursuant to Section 13 or 15(d)\nof the Securities Exchange Act of 1934\nDate of Report (Date of earliest event reported): October 29, 2026\nIntel Corporation\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |\nDelaware  | 000-06217  | 94-1672743  |\n(State or other jurisdiction  | (Commission  | (IRS Employer  |\nof incorporation)  | File Number)  | Identification No.)  |\n|  |  |\n2200 Mission College Boulevard , Santa Clara , California  | 95054-1549  |\n(Address of principal executive offices)  | (Zip Code)  |\nRegistrant's telephone number, including area code: (408) 765-8080\nNot Applicable\n(Former name or former address, if changed since last report)",
+            "NYSE Texas [Member]\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, D.C. 20549\nFORM 8-K\nCURRENT REPORT PURSUANT TO SECTION 13 OR 15 (d)\nOF THE SECURITIES EXCHANGE ACT OF 1934\nDate of Report: November 13, 2026\n(Date of earliest event reported)\nINTERNATIONAL BUSINESS MACHINES CORPORATION\n(Exact name of registrant as specified in its charter)\nNew York  |  | 1-2360  |  | 13-0871985  |\n(State of Incorporation)  |  | (Commission File Number)  |  | (IRS employer Identification No.)  |\nOne New Orchard Road  |  |  |\nArmonk , New York  |  | 10504  |\n(Address of principal executive offices)  |  | (Zip Code)  |\n914 - 499-1900\n(Registrant\u2019s telephone number)"
+          ],
+          "reference": "Alphabet Inc. (GOOGL, CIK 0001652044) is listed under Commission file number 001-37580 and EIN 61-1767919.",
+          "sources": [
+            "sec_GOOGL_10-Q_2026-10-29_0001652044-26-000084.md",
+            "sec_INTC_10-K_2026-01-23_0000050863-26-000011.md",
+            "sec_INTC_8-K_2026-10-29_0000050863-26-000188.md",
+            "sec_IBM_8-K_2026-11-19_0001104659-26-130189.md"
+          ],
+          "source_hit": 0.0,
+          "term_recall": 1.0,
+          "mrr": 0.0,
+          "abstained": null,
+          "retrieval_ms": 155.79
+        },
+        {
+          "id": "rc-08",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "Which bank filed Form 8-K with Accession Number 0000019617-26-000424, Item 5.02, and Commission File Number 1-5805?",
+          "response": "",
+          "retrieved_contexts": [
+            "# JPMorgan Chase & Co. (JPM) \u2014 SEC Form 8-K\n\n- **Source Type**: SEC EDGAR Filing\n- **Company**: JPMorgan Chase & Co.\n- **Ticker**: `JPM`\n- **CIK**: `0000019617`\n- **SIC Industry**: National Commercial Banks\n- **Form**: `8-K`\n- **Filing Date**: 2026-12-07\n- **Accession Number**: `0000019617-26-000424`\n- **Reported Items**: 5.02\n- **SEC Archive URL**: https://www.sec.gov/Archives/edgar/data/19617/000001961726000424/jpm-20261207.htm",
+            "(Commission File Number)  |\n(IRS Employer Identification No.)  |\n|  |\n135 Constitution Drive  |  |  |\n94025  |\nMenlo Park,  | California  |  |  |\n(Address of Principal Executive Offices)  |  |\n(Zip Code)  |\n( 844 ) 766-9355\n(Registrant's telephone number, including area code)\nNot Applicable\n(Former name or former address, if changed since last report)\nCheck the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions (see General Instruction A.2. below):\n\u2610 Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)\n\u2610 Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |\nFORM 8-K\n|  |  |\nCURRENT REPORT\nPursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934\nDate of Report (date of earliest event reported): December 7, 2026\n|  |  |\nJPMorgan Chase & Co .\n(Exact name of registrant as specified in its charter)\n|  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  | 1-5805  | 13-2624428  |\n(State or other jurisdiction of\nincorporation or organization)  | (Commission File Number)  | (I.R.S. employer\nidentification no.)  |\n|  |  |  |  |\n270 Park Avenue,  |  |  |  |\nNew York,  |\nNew York *  |  |  | 10017  |\n(Address of principal executive offices)  |  |  | (Zip Code)  |\nRegistrant\u2019s telephone number, including area code: ( 212 ) 270-6000",
+            "( 650 ) 253-0000\n(Registrant\u2019s telephone number, including area code)\nNot Applicable\n(Former name or former address, if changed since last report)\nCheck the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions (see General Instruction A.2. below):\n\u2610  |\nWritten communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)  |\n\u2610  |\nSoliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)  |\n\u2610  |\nPre-commencement communications pursuant to Rule 14d-2(b) under the Exchange Act (17 CFR 240.14d-2(b))  |\n\u2610  |\nPre-commencement communications pursuant to Rule 13e-4(c) under the Exchange Act (17 CFR 240.13e-4(c))  |"
+          ],
+          "reference": "JPMorgan Chase & Co. (JPM, CIK 0000019617) filed Form 8-K (Accession 0000019617-26-000424) reporting Item 5.02 under Commission File Number 1-5805.",
+          "sources": [
+            "sec_JPM_8-K_2026-12-07_0000019617-26-000424.md",
+            "sec_SNOW_8-K_2026-12-02_0001628280-26-076732.md",
+            "sec_JPM_8-K_2026-12-07_0000019617-26-000424.md",
+            "sec_GOOGL_8-K_2026-11-24_0001193125-26-475973.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 219.03
+        },
+        {
+          "id": "rc-09",
+          "category": "arxiv_exact_id",
+          "answerable": true,
+          "user_input": "Summarize the SmartGridBench paper with arXiv ID 2612.00963v1 and how many judged trajectories it contains.",
+          "response": "",
+          "retrieved_contexts": [
+            "# SmartGridBench: MCP-Based Industrial Agent Benchmarking for Smart Grid Transformer Operations\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2612.00963v1`\n- **Published**: 2026-12-01\n- **Categories**: cs.AI, cs.LG\n- **Authors**: Wei Alexander Xin, Akshat Bhandari, Aaron Fan, Tanisha Rathod\n- **URL**: http://arxiv.org/abs/2612.00963v1",
+            "# What Twelve LLM Agent Benchmark Papers Disclose About Themselves: A Pilot Audit and an Open Scoring Schema\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2605.21404v1`\n- **Published**: 2026-05-20\n- **Categories**: cs.LG\n- **Authors**: Mahdi Naser Moghadasi, Faezeh Ghaderi\n- **URL**: http://arxiv.org/abs/2605.21404v1",
+            "We read twelve well-known LLM agent benchmark papers and recorded, dimension by dimension, what each paper actually says about how its evaluation was run. The motivation came from a familiar frustration: two papers will report results on the same benchmark with the same model name and disagree, and you cannot tell why -- the scaffold, the sampling settings, the subset, or the evaluator version. In many cases the published artifact does not let you answer. This paper is an implementation report on the attempt",
+            "# PPTC-R benchmark: Towards Evaluating the Robustness of Large Language Models for PowerPoint Task Completion\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2403.03788v1`\n- **Published**: 2024-03-06\n- **Categories**: cs.CL\n- **Authors**: Zekai Zhang, Yiduo Guo, Yaobo Liang, Dongyan Zhao, Nan Duan\n- **URL**: http://arxiv.org/abs/2403.03788v1"
+          ],
+          "reference": "SmartGridBench (arXiv:2612.00963v1) evaluates industrial LLM agents across 36 transformer-maintenance scenarios and four tool domains, with 2,420 judged trajectories across 37 row groups.",
+          "sources": [
+            "arxiv_2612.00963.md",
+            "arxiv_2605.21404.md",
+            "arxiv_2605.21404.md",
+            "arxiv_2403.03788.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 0.6667,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 231.55
+        },
+        {
+          "id": "rc-10",
+          "category": "arxiv_exact_id",
+          "answerable": true,
+          "user_input": "What did arXiv 2612.12984v1 find about GPT-5.6 Terra vs Gemma 4 31B on TREC RAG 2026 claims?",
+          "response": "",
+          "retrieved_contexts": [
+            ". We also find that no judge we tested is the most order-consistent on both of two close comparisons. Our submitted run, GPT-5.6 Terra writing from claims, has the highest nugget coverage of any evaluated run on the 25 narratives with nuggets written by NIST assessors. Our code will be available at https://github.com/fulaibaowang/trec-rag.",
+            "# Biolab at TREC 2026 RAG Track: Evidence Preparation and Generator Choice After Retrieval\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2612.12984v1`\n- **Published**: 2026-12-08\n- **Categories**: cs.IR\n- **Authors**: Yun Wang\n- **URL**: http://arxiv.org/abs/2612.12984v1",
+            "# DM-Lab at TREC 2026 RAG: Multi-Query Retrieval, Ensemble Judging, and Claim-Pack Generation\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2611.28233v1`\n- **Published**: 2026-11-20\n- **Categories**: cs.IR\n- **Authors**: Elyas Irankhah, Muhammad Arif, Sreeraj Ramachandran, Samah Fodeh-Jarad\n- **URL**: http://arxiv.org/abs/2611.28233v1",
+            "4.1.2.  \"sub\" (Subject) Claim . . . . . . . . . . . . . . . .   9\n       4.1.3.  \"aud\" (Audience) Claim  . . . . . . . . . . . . . . .   9\n       4.1.4.  \"exp\" (Expiration Time) Claim . . . . . . . . . . . .   9\n       4.1.5.  \"nbf\" (Not Before) Claim  . . . . . . . . . . . . . .  10\n       4.1.6.  \"iat\" (Issued At) Claim . . . . . . . . . . . . . . .  10\n       4.1.7.  \"jti\" (JWT ID) Claim  . . . . . . . . . . . . . . . .  10\n     4.2.  Public Claim Names  . . . . . . . . . . . . . . . . . . .  10\n     4.3.  Private Claim Names . . . . . . . . . . . . . . . . . . .  10\n   5.  JOSE Header . . . . . . . . . . . . . . . . . . . . . . . . .  11\n     5.1.  \"typ\" (Type) Header Parameter . . . . . . . . . . . . . .  11"
+          ],
+          "reference": "In Biolab at TREC 2026 RAG Track (2612.12984v1), writing from extracted claims was preferred for either generator, but GPT-5.6 Terra on documents beat Gemma 4 31B on claims on 116 of 119 narratives.",
+          "sources": [
+            "arxiv_2612.12984.md",
+            "arxiv_2612.12984.md",
+            "arxiv_2611.28233.md",
+            "rfc_7519_JSON_Web_Token_JWT.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 0.3333,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 221.3
+        },
+        {
+          "id": "rc-11",
+          "category": "arxiv_semantic",
+          "answerable": true,
+          "user_input": "Which paper reduces relative positional attention memory from quadratic to linear for long musical sequences on JSB Chorales?",
+          "response": "",
+          "retrieved_contexts": [
+            ". This is impractical for long sequences such as musical compositions since their memory complexity for intermediate relative information is quadratic in the sequence length. We propose an algorithm that reduces their intermediate memory requirement to linear in the sequence length. This enables us to demonstrate that a Transformer with our modified relative attention mechanism can generate minute-long compositions (thousands of steps, four times the length modeled in Oore et al., 2018) with compelling structure, generate continuations that coherently elaborate on a given motif, and in a seq2seq setup generate accompaniments conditioned on melodies",
+            ". We evaluate the Transformer with our relative attention mechanism on two datasets, JSB Chorales and Piano-e-Competition, and obtain state-of-the-art results on the latter.",
+            "Music relies heavily on repetition to build structure and meaning. Self-reference occurs on multiple timescales, from motifs to phrases to reusing of entire sections of music, such as in pieces with ABA structure. The Transformer (Vaswani et al., 2017), a sequence model based on self-attention, has achieved compelling results in many generation tasks that require maintaining long-range coherence. This suggests that self-attention might also be well-suited to modeling music. In musical composition and performance, however, relative timing is critically important. Existing approaches for representing relative positional information in the Transformer modulate attention based on pairwise distance (Shaw et al., 2018)",
+            ". RAG is a technique that provides external knowledge to LLMs by retrieving relevant context information when generating answers to questions. To optimize RAG for the music domain, we (1) propose MusWikiDB, a music-specialized vector database for the retrieval stage, and (2) utilizes context information during both inference and fine-tuning processes to effectively transform general-purpose LLMs into music-specific models. Our experiment demonstrates that MusT-RAG significantly outperforms traditional fine-tuning approaches in enhancing LLMs' music domain adaptation capabilities, showing consistent improvements across both in-domain and out-of-domain MQA benchmarks"
+          ],
+          "reference": "Music Transformer (arXiv:1809.04281v3) reduces intermediate relative attention memory from quadratic to linear and evaluates on JSB Chorales and Piano-e-Competition.",
+          "sources": [
+            "arxiv_1809.04281.md",
+            "arxiv_1809.04281.md",
+            "arxiv_1809.04281.md",
+            "arxiv_2507.23334.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 0.6667,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 180.46
+        },
+        {
+          "id": "rc-12",
+          "category": "arxiv_semantic",
+          "answerable": true,
+          "user_input": "What manifold learning method replaces MSE with SSIM for image quality assessment?",
+          "response": "",
+          "retrieved_contexts": [
+            "## Abstract\n\nMost of existing manifold learning methods rely on Mean Squared Error (MSE) or $\\ell_2$ norm. However, for the problem of image quality assessment, these are not promising measure. In this paper, we introduce the concept of an image structure manifold which captures image structure features and discriminates image distortions. We propose a new manifold learning method, Locally Linear Image Structural Embedding (LLISE), and kernel LLISE for learning this manifold. The LLISE is inspired by Locally Linear Embedding (LLE) but uses SSIM rather than MSE. This paper builds a bridge between manifold learning and image fidelity assessment and it can open a new area for future investigations.",
+            "# Locally Linear Image Structural Embedding for Image Structure Manifold Learning\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `1908.09288v1`\n- **Published**: 2019-08-25\n- **Categories**: stat.ML, cs.CV, cs.LG, eess.IV\n- **Authors**: Benyamin Ghojogh, Fakhri Karray, Mark Crowley\n- **URL**: http://arxiv.org/abs/1908.09288v1",
+            ". We evaluate Embedding Atlas with a competitive analysis against other popular embedding tools, showing that Embedding Atlas's feature set specifically helps reduce friction, and report a benchmark on its real-time rendering performance with millions of points. Embedding Atlas is available as open source to support future work in embedding-based analysis.",
+            "# End-to-End Cross-Modality Retrieval with CCA Projections and Pairwise Ranking Loss\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `1705.06979v2`\n- **Published**: 2017-05-19\n- **Categories**: cs.IR\n- **Authors**: Matthias Dorfer, Jan Schl\u00fcter, Andreu Vall, Filip Korzeniowski, Gerhard Widmer\n- **URL**: http://arxiv.org/abs/1705.06979v2"
+          ],
+          "reference": "Locally Linear Image Structural Embedding (LLISE, arXiv:1908.09288v1) is inspired by LLE and uses SSIM instead of MSE for image structure manifold learning.",
+          "sources": [
+            "arxiv_1908.09288.md",
+            "arxiv_1908.09288.md",
+            "arxiv_2505.06386.md",
+            "arxiv_1705.06979.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 170.95
+        },
+        {
+          "id": "rc-13",
+          "category": "arxiv_semantic",
+          "answerable": true,
+          "user_input": "Which arXiv paper by Suzan Verberne, Florina Piroi, and Allan Hanbury surveys domain-specific information retrieval?",
+          "response": "",
+          "retrieved_contexts": [
+            "# Domain-specific information retrieval\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2611.08228v1`\n- **Published**: 2026-11-05\n- **Categories**: cs.IR\n- **Authors**: Suzan Verberne, Florina Piroi, Allan Hanbury\n- **URL**: http://arxiv.org/abs/2611.08228v1",
+            "# Domain-Adaptive and Scalable Dense Retrieval for Content-Based Recommendation\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2602.00899v1`\n- **Published**: 2026-01-31\n- **Categories**: cs.LG, cs.IR\n- **Authors**: Mritunjay Pandey\n- **URL**: http://arxiv.org/abs/2602.00899v1",
+            "Information Retrieval (IR) is much more than ad hoc web search: a large portion of the information seeking activities takes place in specific domains, often addressing work-related tasks. Examples are lawyers finding relevant prior cases for a legal case and academic researchers studying the background material for a paper. In Chapter 2 we outline the most common domain-specific tasks, datasets and applications. Domain-specific IR has a number of challenges that make set it apart from simple web search tasks: they often deal with long documents, long queries and long sessions with specific user needs. We discuss these in Chapter 3. We also address issues related to bias and fairness of models",
+            "# Lightweight and Direct Document Relevance Optimization for Generative Information Retrieval\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2504.05181v2`\n- **Published**: 2025-04-07\n- **Categories**: cs.IR, cs.AI, cs.DL, cs.LG\n- **Authors**: Kidist Amde Mekonnen, Yubao Tang, Maarten de Rijke\n- **URL**: http://arxiv.org/abs/2504.05181v2"
+          ],
+          "reference": "Domain-specific information retrieval (arXiv:2611.08228v1) by Suzan Verberne, Florina Piroi, and Allan Hanbury covers long documents, long queries, bias, fairness, and domain-specific IR models.",
+          "sources": [
+            "arxiv_2611.08228.md",
+            "arxiv_2602.00899.md",
+            "arxiv_2611.08228.md",
+            "arxiv_2504.05181.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 212.98
+        },
+        {
+          "id": "rc-14",
+          "category": "rfc_exact_spec",
+          "answerable": true,
+          "user_input": "Which RFC obsoletes RFCs 5077, 5246, and 6961 and updates RFCs 5705 and 6066?",
+          "response": "",
+          "retrieved_contexts": [
+            "This document updates RFCs 5705 and 6066, and obsoletes RFCs 5077,\n   5246, and 6961.  This document also specifies new requirements for\n   TLS 1.2 implementations.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.\n\n   This document is a product of the Internet Engineering Task Force\n   (IETF).  It represents the consensus of the IETF community.  It has\n   received public review and has been approved for publication by the\n   Internet Engineering Steering Group (IESG).  Further information on\n   Internet Standards is available in Section 2 of RFC 7841.\n\n   Information about the current status of this document, any errata,\n   and how to provide feedback on it may be obtained at\n   https://www.rfc-editor.org/info/rfc8446.",
+            "This document obsoletes RFCs 7540 and 8740.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.\n\n   This document is a product of the Internet Engineering Task Force\n   (IETF).  It represents the consensus of the IETF community.  It has\n   received public review and has been approved for publication by the\n   Internet Engineering Steering Group (IESG).  Further information on\n   Internet Standards is available in Section 2 of RFC 7841.\n\n   Information about the current status of this document, any errata,\n   and how to provide feedback on it may be obtained at\n   https://www.rfc-editor.org/info/rfc9113.\n\nCopyright Notice\n\n   Copyright (c) 2022 IETF Trust and the persons identified as the\n   document authors.  All rights reserved.",
+            "This document obsoletes RFC 7234.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.\n\n   This document is a product of the Internet Engineering Task Force\n   (IETF).  It represents the consensus of the IETF community.  It has\n   received public review and has been approved for publication by the\n   Internet Engineering Steering Group (IESG).  Further information on\n   Internet Standards is available in Section 2 of RFC 7841.\n\n   Information about the current status of this document, any errata,\n   and how to provide feedback on it may be obtained at\n   https://www.rfc-editor.org/info/rfc9111.\n\nCopyright Notice\n\n   Copyright (c) 2022 IETF Trust and the persons identified as the\n   document authors.  All rights reserved.",
+            "This document obsoletes portions of RFC 7230.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.\n\n   This document is a product of the Internet Engineering Task Force\n   (IETF).  It represents the consensus of the IETF community.  It has\n   received public review and has been approved for publication by the\n   Internet Engineering Steering Group (IESG).  Further information on\n   Internet Standards is available in Section 2 of RFC 7841.\n\n   Information about the current status of this document, any errata,\n   and how to provide feedback on it may be obtained at\n   https://www.rfc-editor.org/info/rfc9112.\n\nCopyright Notice\n\n   Copyright (c) 2022 IETF Trust and the persons identified as the\n   document authors.  All rights reserved."
+          ],
+          "reference": "IETF RFC 8446 (The Transport Layer Security Protocol Version 1.3) obsoletes RFCs 5077, 5246, and 6961 and updates RFCs 5705 and 6066.",
+          "sources": [
+            "rfc_8446_The_Transport_Layer_Security_TLS_Protocol_Version_1.3.md",
+            "rfc_9113_HTTP_2.md",
+            "rfc_9111_HTTP_Caching.md",
+            "rfc_9112_HTTP_1.1.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 204.92
+        },
+        {
+          "id": "rc-15",
+          "category": "rfc_exact_spec",
+          "answerable": true,
+          "user_input": "What is STD 97 and which previous HTTP RFCs (including 7231 and 7538) does it obsolete?",
+          "response": "",
+          "retrieved_contexts": [
+            "# IETF RFC 9113: HTTP/2\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 9113`\n- **URL**: https://www.rfc-editor.org/rfc/rfc9113.txt",
+            "# IETF RFC 9112: HTTP/1.1\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 9112`\n- **URL**: https://www.rfc-editor.org/rfc/rfc9112.txt",
+            "# IETF RFC 9110: HTTP Semantics\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 9110`\n- **URL**: https://www.rfc-editor.org/rfc/rfc9110.txt",
+            "B.3.  Conversion of Date Formats\n     B.4.  Conversion of Content-Encoding\n     B.5.  Conversion of Content-Transfer-Encoding\n     B.6.  MHTML and Line Length Limitations\n   Appendix C.  Changes from Previous RFCs\n     C.1.  Changes from HTTP/0.9\n     C.2.  Changes from HTTP/1.0\n       C.2.1.  Multihomed Web Servers\n       C.2.2.  Keep-Alive Connections\n       C.2.3.  Introduction of Transfer-Encoding\n     C.3.  Changes from RFC 7230\n   Acknowledgements\n   Index\n   Authors' Addresses"
+          ],
+          "reference": "IETF RFC 9110 (HTTP Semantics, STD 97) obsoletes RFCs 2818, 7231, 7232, 7233, 7235, 7538, 7615, 7694, and portions of 7230.",
+          "sources": [
+            "rfc_9113_HTTP_2.md",
+            "rfc_9112_HTTP_1.1.md",
+            "rfc_9110_HTTP_Semantics.md",
+            "rfc_9112_HTTP_1.1.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 0.3333,
+          "mrr": 0.3333,
+          "abstained": null,
+          "retrieval_ms": 163.38
+        },
+        {
+          "id": "rc-16",
+          "category": "rfc_exact_spec",
+          "answerable": true,
+          "user_input": "Which RFC defines JWT compact URL-safe claims encoded as JWS or JWE structures and lists authors M. Jones, J. Bradley, and N. Sakimura?",
+          "response": "",
+          "retrieved_contexts": [
+            "JSON Web Token (JWT)\n\nAbstract\n\n   JSON Web Token (JWT) is a compact, URL-safe means of representing\n   claims to be transferred between two parties.  The claims in a JWT\n   are encoded as a JSON object that is used as the payload of a JSON\n   Web Signature (JWS) structure or as the plaintext of a JSON Web\n   Encryption (JWE) structure, enabling the claims to be digitally\n   signed or integrity protected with a Message Authentication Code\n   (MAC) and/or encrypted.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.",
+            "JSON Web Signature (JWS)\n\nAbstract\n\n   JSON Web Signature (JWS) represents content secured with digital\n   signatures or Message Authentication Codes (MACs) using JSON-based\n   data structures.  Cryptographic algorithms and identifiers for use\n   with this specification are described in the separate JSON Web\n   Algorithms (JWA) specification and an IANA registry defined by that\n   specification.  Related encryption capabilities are described in the\n   separate JSON Web Encryption (JWE) specification.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.",
+            "Jones, et al.                Standards Track                    [Page 2]\n\n\nRFC 7519                  JSON Web Token (JWT)                  May 2015\n\n\nTable of Contents",
+            "JSON Web Token (JWT, suggested pronunciation , same as the word \"jot\")\nis a proposed Internet standard for creating data with optional signature and/or optional encryption whose payload holds JSON that asserts some number of claims. The tokens are signed either using a private secret or a public/private key."
+          ],
+          "reference": "IETF RFC 7519 defines JSON Web Token (JWT) authored by M. Jones, J. Bradley, and N. Sakimura.",
+          "sources": [
+            "rfc_7519_JSON_Web_Token_JWT.md",
+            "rfc_7515_JSON_Web_Signature_JWS.md",
+            "rfc_7519_JSON_Web_Token_JWT.md",
+            "wiki_JSON_Web_Token.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 198.33
+        },
+        {
+          "id": "rc-17",
+          "category": "rfc_exact_spec",
+          "answerable": true,
+          "user_input": "Which RFC replaces OAuth 1.0 (RFC 5849) and was edited by D. Hardt?",
+          "response": "",
+          "retrieved_contexts": [
+            "Hardt                        Standards Track                    [Page 1]\n\n\nRFC 6749                        OAuth 2.0                   October 2012\n\n\nTable of Contents",
+            "# IETF RFC 6749: The OAuth 2.0 Authorization Framework\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 6749`\n- **URL**: https://www.rfc-editor.org/rfc/rfc6749.txt",
+            "Hardt                        Standards Track                    [Page 2]\n\n\nRFC 6749                        OAuth 2.0                   October 2012\n\n\n   5. Issuing an Access Token ........................................43\n      5.1. Successful Response .......................................43\n      5.2. Error Response ............................................45\n   6. Refreshing an Access Token ........................",
+            "== History ==\n\nOAuth began in November 2006 when Blaine Cook was developing..."
+          ],
+          "reference": "IETF RFC 6749 (The OAuth 2.0 Authorization Framework, October 2012, edited by D. Hardt) obsoletes RFC 5849.",
+          "sources": [
+            "rfc_6749_The_OAuth_2.0_Authorization_Framework.md",
+            "rfc_6749_The_OAuth_2.0_Authorization_Framework.md",
+            "rfc_6749_The_OAuth_2.0_Authorization_Framework.md",
+            "wiki_OAuth.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 0.6667,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 163.72
+        },
+        {
+          "id": "rc-18",
+          "category": "adversarial_unanswerable",
+          "answerable": false,
+          "user_input": "What was SpaceX's Starlink Form 10-K revenue for fiscal year 2026?",
+          "response": "",
+          "retrieved_contexts": [
+            "2026  |  | September 30,\n2025  |\nRevenues  | $  | 12,874,176  |  |  | $  | 11,510,307  |  |  | $  | 37,683,871  |  |  | $  | 33,132,274  |  |\nCost of revenues  | 6,079,016  |  |  | 6,164,250  |  |  | 18,004,219  |  |  | 16,752,708  |  |\nSales and marketing  | 837,051  |  |  | 786,295  |  |  | 2,503,106  |  |  | 2,187,930  |  |\nTechnology and development  | 1,033,142  |  |  | 853,584  |  |  | 3,000,513  |  |  | 2,501,090  |  |\nGeneral and administrative  | 466,367  |  |  | 457,931  |  |  | 1,567,826  |  |  | 1,320,606  |  |\nOperating income  | 4,458,600  |  |  | 3,248,247  |  |  | 12,608,207  |  |  | 10,369,940  |  |\nOther income (expense):  |  |  |  |  |  |  |  |\nInterest expense  | ( 184,701 )  |  |  | ( 175,294 )  |  |  | ( 622,463 )  |  |  | ( 542,115 )  |  |",
+            "As of October 15, 2026, there were 3,952,757,946 shares of the registrant\u2019s common stock outstanding.\n|  |  |\nTESLA, INC.\nFORM 10-Q FOR THE QUARTER ENDED SEPTEMBER 30, 2026\nINDEX\n|  |  |  |  |  |  |  |  |\n|  | Page  |\nPART I. FINANCIAL INFORMATION  |  |\n|  |  |\nItem 1.  |\nFinancial Statements  |\n4  |\nConsolidated Balance Sheets  |\n4  |\nConsolidated Statements of Operations  |\n5  |\nConsolidated Statements of Comprehensive Income  |\n6  |\nConsolidated Statements of Redeemable Noncontrolling Interests and Equity  |\n7  |\nConsolidated Statements of Cash Flows  |\n9  |\nNotes to Consolidated Financial Statements  |\n10  |\nItem 2.  |\nManagement's Discussion and Analysis of Financial Condition and Results of Operations  |\n30  |\nItem 3.  |\nQuantitative and Qualitative Disclosures about Market Risk  |",
+            "MICROSOFT CORPORATION\nFORM 10-K\nFor the Fiscal Year Ended June 30, 2026\nINDEX\n|  |  |  |  |  |  |  |\nPage  |\nPART I  |\nItem 1.  |\nBusiness  |\n3  |\nInformation about our Executive Officers  |\n12  |\nItem 1A.  |\nRisk Factors  |\n14  |\nItem 1B.  |\nUnresolved Staff Comments  |\n29  |\nItem 1C.  |\nCybersecurity  |\n29  |\nItem 2.  |\nProperties  |\n31  |\nItem 3.  |\nLegal Proceedings  |\n31  |\nItem 4.  |\nMine Safety Disclosures  |\n31  |\nPART II  |\nItem 5.  |\nMarket for Registrant\u2019s Common Equity, Related Stockholder Matters, and Issuer Purchases of Equity Securities  |\n32  |\nItem 6.  |\n[Reserved]  |\n33  |\nItem 7.  |\nManagement\u2019s Discussion and Analysis of Financial Condition and Results of Operations  |\n34  |",
+            "|  |  |  |  |\nClass  |\nOutstanding as of October 22, 2026  |\nCommon Stock, $ 0.00000625 par value per share  |\n7,426,194,552 shares  |\nMICROSOFT CORPORATION\nFORM 10-Q\nFor the Quarter Ended September 30, 2026\nINDEX\n|  |  |  |  |\nPage  |\nPART I.  |\nFINANCIAL INFORMATION  |\nItem 1.  |\nFinancial Statements  |\na)  |\nIncome Statements for the Three Months Ended September 30, 2026 and 2025  |\n3  |\nb)  |\nComprehensive Income Statements for the Three Months Ended September 30, 2026 and 2025  |\n4  |\nc)  |\nBalance Sheets as of September 30, 2026 and June 30, 2026  |\n5  |\nd)  |\nCash Flows Statements for the Three Months Ended September 30, 2026 and 2025  |\n6  |\ne)  |\nStockholders\u2019 Equity Statements for the Three Months Ended September 30, 2026 and 2025  |\n7  |\nf)  |\nNotes to Financial Statements  |"
+          ],
+          "reference": "SpaceX is not present in the indexed SEC filings.",
+          "sources": [
+            "sec_NFLX_10-Q_2026-10-21_0001065280-26-000291.md",
+            "sec_TSLA_10-Q_2026-10-22_0001628280-26-066775.md",
+            "sec_MSFT_10-K_2026-07-29_0001193125-26-323660.md",
+            "sec_MSFT_10-Q_2026-10-28_0001193125-26-436133.md"
+          ],
+          "source_hit": null,
+          "term_recall": null,
+          "mrr": null,
+          "abstained": false,
+          "retrieval_ms": 144.97
+        },
+        {
+          "id": "rc-19",
+          "category": "adversarial_unanswerable",
+          "answerable": false,
+          "user_input": "Which IETF RFC number defines the Quantum Teleportation Routing Protocol (QTRP-9)?",
+          "response": "",
+          "retrieved_contexts": [
+            "# IETF RFC 9110: HTTP Semantics\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 9110`\n- **URL**: https://www.rfc-editor.org/rfc/rfc9110.txt",
+            "# IETF RFC 9113: HTTP/2\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 9113`\n- **URL**: https://www.rfc-editor.org/rfc/rfc9113.txt",
+            "# IETF RFC 9112: HTTP/1.1\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 9112`\n- **URL**: https://www.rfc-editor.org/rfc/rfc9112.txt",
+            "# IETF RFC 6455: The WebSocket Protocol\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 6455`\n- **URL**: https://www.rfc-editor.org/rfc/rfc6455.txt"
+          ],
+          "reference": "No such IETF RFC exists in the indexed documents.",
+          "sources": [
+            "rfc_9110_HTTP_Semantics.md",
+            "rfc_9113_HTTP_2.md",
+            "rfc_9112_HTTP_1.1.md",
+            "rfc_6455_The_WebSocket_Protocol.md"
+          ],
+          "source_hit": null,
+          "term_recall": null,
+          "mrr": null,
+          "abstained": false,
+          "retrieval_ms": 157.9
+        },
+        {
+          "id": "rc-20",
+          "category": "adversarial_unanswerable",
+          "answerable": false,
+          "user_input": "What is Stripe Inc.'s IRS Employer Identification Number in its 2026 Form 10-K?",
+          "response": "",
+          "retrieved_contexts": [
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, D.C. 20549\nFORM 8-K\nCURRENT REPORT\nPursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934\nDate of Report (Date of earliest event reported): November 18, 2026\nVISA INC.\n(Exact name of Registrant as Specified in Its Charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |\nDelaware  |  | 001-33977  |  | 26-0267673  |\n(State or Other Jurisdiction\nof Incorporation)  |  | (Commission File Number)  |  | (IRS Employer\nIdentification No.)  |\n|  |  |  |  |  |  |  |  |\n|  |  |\nP.O. Box 8999  |  |  |\nSan Francisco,  |  |  |\nCalifornia  |  | 94128-8999  |\n(Address of Principal Executive Offices)  |  | (Zip Code)  |\nRegistrant\u2019s Telephone Number, Including Area Code: ( 650 ) 432-7644\nN/A",
+            "of incorporation)  | (Commission File\nNumber)  | (IRS Employer\nIdentification No.)  |\n2000 Purchase Street  | 10577  |\nPurchase,  | NY  |\n(Address of principal executive offices)  | (Zip Code)  |\n(914)  | 249-2000  |\n(Registrant's telephone number, including area code)  |\nNOT APPLICABLE  |\n(Former name or former address, if changed since last report)  |\nCheck the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions (see General Instruction A.2. below):\n|  |  |  |  |  |  |  |  |\n\u2610  |  | Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)  |\n|  |  |  |  |  |  |  |  |",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 8-K\nCURRENT REPORT\nPursuant to Section 13 or 15(d)\nof the Securities Exchange Act of 1934\nDate of Report (Date of earliest event reported): October 29, 2026\nIntel Corporation\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |\nDelaware  | 000-06217  | 94-1672743  |\n(State or other jurisdiction  | (Commission  | (IRS Employer  |\nof incorporation)  | File Number)  | Identification No.)  |\n|  |  |\n2200 Mission College Boulevard , Santa Clara , California  | 95054-1549  |\n(Address of principal executive offices)  | (Zip Code)  |\nRegistrant's telephone number, including area code: (408) 765-8080\nNot Applicable\n(Former name or former address, if changed since last report)",
+            "|  |  |\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nForm 10-Q\n|  |  |  |  |  |\n\u2612  | QUARTERLY REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the quarterly period ended September 30, 2026\nOr\n|  |  |  |  |  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from to\nCommission file number: 001-32877\nMastercard Incorporated\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |\nDelaware  | 13-4172551  |\n(State or other jurisdiction of incorporation or organization)  | (IRS Employer Identification Number)  |\n|  |  |\n2000 Purchase Street  | 10577  |\nPurchase,  | NY  | (Zip Code)  |\n(Address of principal executive offices)  |  |"
+          ],
+          "reference": "Stripe Inc. is not among the indexed SEC filings.",
+          "sources": [
+            "sec_V_8-K_2026-11-23_0001403161-26-000143.md",
+            "sec_MA_8-K_2026-10-29_0001141391-26-000122.md",
+            "sec_INTC_8-K_2026-10-29_0000050863-26-000188.md",
+            "sec_MA_10-Q_2026-10-29_0001141391-26-000124.md"
+          ],
+          "source_hit": null,
+          "term_recall": null,
+          "mrr": null,
+          "abstained": false,
+          "retrieval_ms": 167.71
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "num_samples": 20,
+      "context_precision": null,
+      "context_recall": null,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "source_hit_rate": 0.9412,
+      "term_recall": 0.9216,
+      "mrr": 0.6814,
+      "avg_retrieval_ms": 245.91,
+      "num_unanswerable": 3,
+      "abstention_accuracy": 0.0,
+      "per_sample": [
+        {
+          "id": "rc-01",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "Which company has SEC Commission File Number 0-23985 and IRS EIN 94-3177549 in its Form 10-K?",
+          "response": "",
+          "retrieved_contexts": [
+            "UNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |\nFORM 10-K\n(Mark One)\n|  |  |  |  |  |\n\u2611  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\n| For the fiscal year ended December 27, 2025.  |\n| or  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from to .  |\nCommission File Number: 000-06217\n|  |  |\nINTEL CORPORATION\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  |  |  | 94-1672743  |\n(State or other jurisdiction of incorporation or organization)  |  | (I.R.S. Employer Identification No.)  |\n|  |  |  |  |",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, DC 20549\n______________\nFORM 8-K\nCURRENT REPORT\nPURSUANT TO SECTION 13 OR 15(d) OF\nTHE SECURITIES EXCHANGE ACT OF 1934\nDate of Report (Date of earliest event reported): December 7, 2026\nNVIDIA CORP ORATION\n|  |  |\n(Exact name of registrant as specified in its charter)  |\n|  |  |  |  |  |  |  |  |\nDelaware  | 0-23985  | 94-3177549  |\n(State or other jurisdiction  | (Commission  | (IRS Employer  |\nof incorporation)  | File Number)  | Identification No.)  |\n2788 San Tomas Expressway , Santa Clara , CA 95051\n(Address of principal executive offices) (Zip Code)\nRegistrant\u2019s telephone number, including area code: ( 408 ) 486-2000\nNot Applicable\n(Former name or former address, if changed since last report)",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 8-K\nCURRENT REPORT\nPursuant to Section 13 or 15(d)\nof the Securities Exchange Act of 1934\nDate of Report (Date of earliest event reported): October 29, 2026\nIntel Corporation\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |\nDelaware  | 000-06217  | 94-1672743  |\n(State or other jurisdiction  | (Commission  | (IRS Employer  |\nof incorporation)  | File Number)  | Identification No.)  |\n|  |  |\n2200 Mission College Boulevard , Santa Clara , California  | 95054-1549  |\n(Address of principal executive offices)  | (Zip Code)  |\nRegistrant's telephone number, including area code: (408) 765-8080\nNot Applicable\n(Former name or former address, if changed since last report)",
+            "Table of Contents\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n____________________________________________________________________________________________\nFORM 10-K\n|  |  |  |  |  |\n\u2612  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the fiscal year ended January 25 , 2026\nOR\n|  |  |  |  |  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nCommission file number: 0-23985\nNVIDIA CORP ORATION\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |\nDelaware  | 94-3177549  |\n(State or other jurisdiction of  | (I.R.S. Employer  |\nincorporation or organization)  | Identification No.)  |\n|  |\n2788 San Tomas Expressway , Santa Clara , California  | 95051  |"
+          ],
+          "reference": "NVIDIA Corporation (NVDA, CIK 0001045810) has Commission File Number 0-23985 and IRS EIN 94-3177549.",
+          "sources": [
+            "sec_INTC_10-K_2026-01-23_0000050863-26-000011.md",
+            "sec_NVDA_8-K_2026-12-09_0001045810-26-000100.md",
+            "sec_INTC_8-K_2026-10-29_0000050863-26-000188.md",
+            "sec_NVDA_10-K_2026-02-25_0001045810-26-000021.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 0.25,
+          "abstained": null,
+          "retrieval_ms": 240.79
+        },
+        {
+          "id": "rc-02",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "Find the SEC filing with Accession Number 0000320193-26-000026 and IRS EIN 94-2404110.",
+          "response": "",
+          "retrieved_contexts": [
+            "UNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |\nFORM 10-K\n(Mark One)\n|  |  |  |  |  |\n\u2611  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\n| For the fiscal year ended December 27, 2025.  |\n| or  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from to .  |\nCommission File Number: 000-06217\n|  |  |\nINTEL CORPORATION\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  |  |  | 94-1672743  |\n(State or other jurisdiction of incorporation or organization)  |  | (I.R.S. Employer Identification No.)  |\n|  |  |  |  |",
+            "# Apple Inc. (AAPL) \u2014 SEC Form 10-K\n\n- **Source Type**: SEC EDGAR Filing\n- **Company**: Apple Inc.\n- **Ticker**: `AAPL`\n- **CIK**: `0000320193`\n- **SIC Industry**: Electronic Computers\n- **Form**: `10-K`\n- **Filing Date**: 2026-11-03\n- **Accession Number**: `0000320193-26-000026`\n- **Reported Items**: N/A\n- **SEC Archive URL**: https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+            "(Commission File Number)  |\n(IRS Employer Identification No.)  |\n|  |\n135 Constitution Drive  |  |  |\n94025  |\nMenlo Park,  | California  |  |  |\n(Address of Principal Executive Offices)  |  |\n(Zip Code)  |\n( 844 ) 766-9355\n(Registrant's telephone number, including area code)\nNot Applicable\n(Former name or former address, if changed since last report)\nCheck the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions (see General Instruction A.2. below):\n\u2610 Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)\n\u2610 Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)",
+            "# Eli Lilly and Company (LLY) \u2014 SEC Form 8-K\n\n- **Source Type**: SEC EDGAR Filing\n- **Company**: Eli Lilly and Company\n- **Ticker**: `LLY`\n- **CIK**: `0000059478`\n- **SIC Industry**: Pharmaceutical Preparations\n- **Form**: `8-K`\n- **Filing Date**: 2026-12-07\n- **Accession Number**: `0000059478-26-000127`\n- **Reported Items**: 8.01\n- **SEC Archive URL**: https://www.sec.gov/Archives/edgar/data/59478/000005947826000127/lly-20261207.htm"
+          ],
+          "reference": "Apple Inc. (AAPL) Form 10-K filed on 2026-11-03 has Accession Number 0000320193-26-000026 and IRS EIN 94-2404110.",
+          "sources": [
+            "sec_INTC_10-K_2026-01-23_0000050863-26-000011.md",
+            "sec_AAPL_10-K_2026-11-03_0000320193-26-000026.md",
+            "sec_SNOW_8-K_2026-12-02_0001628280-26-076732.md",
+            "sec_LLY_8-K_2026-12-07_0000059478-26-000127.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 0.6667,
+          "mrr": 0.5,
+          "abstained": null,
+          "retrieval_ms": 245.68
+        },
+        {
+          "id": "rc-03",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "Which filing corresponds to Commission File Number 001-39540 and EIN 68-0551851?",
+          "response": "",
+          "retrieved_contexts": [
+            "Commission file number: 001-37580\n________________________________________________________________________________________\nAlphabet Inc.\n(Exact name of registrant as specified in its charter)\n________________________________________________________________________________________\n|  |  |  |  |  |\nDelaware  | 61-1767919  |\n(State or other jurisdiction of incorporation or organization)  | (I.R.S. Employer Identification Number)  |\n1600 Amphitheatre Parkway\nMountain View , CA 94043\nAttn: Corporate Secretary\nEmail: corporatesecretary@abc.xyz\n(Address of principal executive offices, including zip code)\n( 650 ) 253-0000\n(Registrant's telephone number, including area code)\n|  |  |  |  |  |  |  |  |\nSecurities registered pursuant to Section 12(b) of the Act:  |",
+            "November 2, 2026\n_________________________\nPalantir Technologies Inc.\n(Exact name of registrant as specified in its charter)\n_________________________\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  |\n001-39540  |  |\n68-0551851  |\n(State or other jurisdiction of\nincorporation or organization)  |  |\n(Commission\nFile Number)  |  |\n(I.R.S. Employer\nIdentification Number)  |\n19505 Biscayne Blvd., Suite 2350\nAventura , Florida 33180\n(Address of principal executive offices and zip code)\n(720) 358-3679\n(Registrant\u2019s telephone number, including area code)\nCheck the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions:\n|  |  |  |  |  |  |  |  |\n\u2610  |",
+            "UNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |\nFORM 10-K\n(Mark One)\n|  |  |  |  |  |\n\u2611  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\n| For the fiscal year ended December 27, 2025.  |\n| or  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from to .  |\nCommission File Number: 000-06217\n|  |  |\nINTEL CORPORATION\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  |  |  | 94-1672743  |\n(State or other jurisdiction of incorporation or organization)  |  | (I.R.S. Employer Identification No.)  |\n|  |  |  |  |",
+            "|  |  |\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, DC 20549\nFORM 10-Q\n(Mark One)\n|  |  |  |  |  |\n\u2612  |\nQUARTERLY REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the quarterly period ended September 30, 2026\nOR\n|  |  |  |  |  |\n\u2610  |\nTRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from _________ to _________\nCommission File Number: 001-39540\n________________________________________________\nPalantir Technologies Inc.\n(Exact Name of Registrant as Specified in its Charter)\n________________________________________________\n|  |  |  |  |  |  |  |  |\nDelaware  |  | 68-0551851  |\n(State or other jurisdiction of\nincorporation or organization)  |  | (I.R.S. Employer"
+          ],
+          "reference": "Palantir Technologies Inc. (PLTR) Form 10-K has Commission File Number 001-39540 and IRS EIN 68-0551851.",
+          "sources": [
+            "sec_GOOGL_10-Q_2026-10-29_0001652044-26-000084.md",
+            "sec_PLTR_8-K_2026-11-02_0001321655-26-000045.md",
+            "sec_INTC_10-K_2026-01-23_0000050863-26-000011.md",
+            "sec_PLTR_10-Q_2026-11-03_0001321655-26-000048.md"
+          ],
+          "source_hit": 0.0,
+          "term_recall": 1.0,
+          "mrr": 0.0,
+          "abstained": null,
+          "retrieval_ms": 224.04
+        },
+        {
+          "id": "rc-04",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "What is the SEC CIK and address for the Form 10-K with Commission File Number 001-07882 and EIN 94-1692300?",
+          "response": "",
+          "retrieved_contexts": [
+            "UNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |\nFORM 10-K\n(Mark One)\n|  |  |  |  |  |\n\u2611  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\n| For the fiscal year ended December 27, 2025.  |\n| or  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from to .  |\nCommission File Number: 000-06217\n|  |  |\nINTEL CORPORATION\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  |  |  | 94-1672743  |\n(State or other jurisdiction of incorporation or organization)  |  | (I.R.S. Employer Identification No.)  |\n|  |  |  |  |",
+            "UNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 10-K\n(Mark One)\n|  |  |  |  |  |\n\u2612  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934.  |\nFor the fiscal year ended December 27 , 2025  |\n| OR  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934.  |\nFor the transition period from to  |\nCommission File Number 001-07882\nADVANCED MICRO DEVICES, INC.\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |\nDelaware  | 94-1692300  |\n(State or other jurisdiction of incorporation or organization)  |\n(I.R.S. Employer Identification No.)  |\n2485 Augustine Drive\nSanta Clara , California 95054\n(Address of principal executive offices)(Zip Code)\n( 408 ) 749-4000",
+            "Table of Contents\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 10-K\n|  |  |  |  |  |\n\u2612  | Annual Report pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934  |\nFor the fiscal year ended December 31 , 2025\nOR\n|  |  |  |  |  |\n\u2610  | Transition report pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934  |\nCommission File Number: 001-35580\nS ERVICE N OW, I NC.\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |\nDelaware  |  | 20-2056195  |\n(State or other jurisdiction of\nincorporation or organization)  |  | (I.R.S. Employer\nIdentification Number)  |\nServiceNow, Inc.\n2225 Lawson Lane\nSanta Clara , California 95054\n( 408 ) 501-8550",
+            "Table of Contents\nUNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 10-Q\n(Mark One)\n|  |  |  |  |  |\n\u2612  | QUARTERLY REPORT PURSUANT TO SECTION 13 OR 15 (d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the quarterly period ended September 26, 2026\nOR\n|  |  |  |  |  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15 (d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from to\nCommission File Number: 001-07882\n|  |  |  |  |  |  |  |  |\n|  |  |\nADVANCED MICRO DEVICES, INC .\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |\n|  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  |  | 94-1692300  |\n(State or other jurisdiction of\nincorporation or organization)  |  |  | (I.R.S. Employer\nIdentification No.)  |"
+          ],
+          "reference": "Advanced Micro Devices, Inc. (AMD) has CIK 0000002488, Commission File Number 001-07882, EIN 94-1692300, and address 2485 Augustine Drive, Santa Clara, CA 95054.",
+          "sources": [
+            "sec_INTC_10-K_2026-01-23_0000050863-26-000011.md",
+            "sec_AMD_10-K_2026-02-04_0000002488-26-000018.md",
+            "sec_NOW_10-K_2026-01-29_0001373715-26-000007.md",
+            "sec_AMD_10-Q_2026-11-04_0000002488-26-000191.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 0.6667,
+          "mrr": 0.5,
+          "abstained": null,
+          "retrieval_ms": 288.31
+        },
+        {
+          "id": "rc-05",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "Which SEC Form 10-K reports Commission File Number 001-37845 and IRS ID 91-1144442?",
+          "response": "",
+          "retrieved_contexts": [
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, D.C. 20549\nFORM 8-K\nCURRENT REPORT\nPURSUANT TO SECTION 13 OR 15(D)\nOF THE SECURITIES EXCHANGE ACT OF 1934\nDate of Report (Date of earliest event reported) December 8, 2026\nMicrosoft Corporation\n|  |  |  |  |\nWashington  |  | 001-37845  |  | 91-1144442  |\n(State or Other Jurisdiction\nof Incorporation)  |  |\n(Commission\nFile Number)  |  |\n(IRS Employer\nIdentification No.)  |\nOne Microsoft Way , Redmond , Washington 98052-6399\n( 425 ) 882-8080\nwww.microsoft.com/investor\nCheck the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions (see General Instruction A.2. below):\n\u2610  |",
+            "A Form 10-K is an annual report required by the U.S. Securities and Exchange Commission (SEC), that gives a comprehensive summary of a company's financial performance. Although similarly named, the annual report on Form 10-K is distinct from the often glossy \"annual report to shareholders\", which a company must send to its shareholders when it holds an annual meeting to elect directors (though some companies combine the annual report and the 10-K into one document). The 10-K includes information such as company history, organizational structure, executive compensation, equity, subsidiaries, and audited financial statements, among other information.",
+            "(Commission File Number)  |\n(IRS Employer Identification No.)  |\n|  |\n135 Constitution Drive  |  |  |\n94025  |\nMenlo Park,  | California  |  |  |\n(Address of Principal Executive Offices)  |  |\n(Zip Code)  |\n( 844 ) 766-9355\n(Registrant's telephone number, including area code)\nNot Applicable\n(Former name or former address, if changed since last report)\nCheck the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions (see General Instruction A.2. below):\n\u2610 Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)\n\u2610 Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 10-K\n|  |\n\u2612  |\nANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\n|  |\nFor the Fiscal Year Ended June 30 , 2026  |\nOR  |\n\u2610  |\nTRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the Transition Period From to  |\nCommission File Number 001-37845\nMICROSOFT CORPORATION\n|  |  |\nWashington  |\n91-1144442  |\n(STATE OF INCORPORATION)  |\n(I.R.S. ID)  |\nONE MICROSOFT WAY , REDMOND , Washington 98052-6399\n( 425 ) 882-8080\nwww.microsoft.com/investor\n|  |  |  |  |\nSecurities registered pursuant to Section 12(b) of the Act:  |\nTitle of each class  |\nTrading Symbol  |\nName of exchange on which registered  |"
+          ],
+          "reference": "Microsoft Corporation (MSFT) Form 10-K (Accession 0001193125-26-323660) reports Commission File Number 001-37845 and IRS ID 91-1144442.",
+          "sources": [
+            "sec_MSFT_8-K_2026-12-09_0001193125-26-492053.md",
+            "wiki_Form_10-K.md",
+            "sec_SNOW_8-K_2026-12-02_0001628280-26-076732.md",
+            "sec_MSFT_10-K_2026-07-29_0001193125-26-323660.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 0.25,
+          "abstained": null,
+          "retrieval_ms": 229.32
+        },
+        {
+          "id": "rc-06",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "Which company filed Form 10-K with CIK 0001640147, Commission file number 001-39504, and EIN 46-0636374?",
+          "response": "",
+          "retrieved_contexts": [
+            "A Form 10-K is an annual report required by the U.S. Securities and Exchange Commission (SEC), that gives a comprehensive summary of a company's financial performance. Although similarly named, the annual report on Form 10-K is distinct from the often glossy \"annual report to shareholders\", which a company must send to its shareholders when it holds an annual meeting to elect directors (though some companies combine the annual report and the 10-K into one document). The 10-K includes information such as company history, organizational structure, executive compensation, equity, subsidiaries, and audited financial statements, among other information.",
+            "UNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |\nFORM 10-K\n(Mark One)\n|  |  |  |  |  |\n\u2611  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\n| For the fiscal year ended December 27, 2025.  |\n| or  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from to .  |\nCommission File Number: 000-06217\n|  |  |\nINTEL CORPORATION\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  |  |  | 94-1672743  |\n(State or other jurisdiction of incorporation or organization)  |  | (I.R.S. Employer Identification No.)  |\n|  |  |  |  |",
+            "# Snowflake Inc. (SNOW) \u2014 SEC Form 10-K\n\n- **Source Type**: SEC EDGAR Filing\n- **Company**: Snowflake Inc.\n- **Ticker**: `SNOW`\n- **CIK**: `0001640147`\n- **SIC Industry**: Services-Prepackaged Software\n- **Form**: `10-K`\n- **Filing Date**: 2026-03-20\n- **Accession Number**: `0001640147-26-000008`\n- **Reported Items**: N/A\n- **SEC Archive URL**: https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |\nFORM 8-K\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |\nCURRENT REPORT\nPursuant to Section 13 or 15(d) of The Securities Exchange Act of 1934\nDate of Report (Date of earliest event reported): November 27, 2026\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |\nSNOWFLAKE INC.\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  | 001-39504  |\n46-0636374  |\n(State or other jurisdiction of incorporation or organization)  |\n(Commission File Number)  |\n(IRS Employer Identification No.)  |\n|  |\n135 Constitution Drive  |  |  |\n94025  |\nMenlo Park,  | California  |  |  |"
+          ],
+          "reference": "Snowflake Inc. (SNOW) filed Form 10-K with CIK 0001640147, Commission file number 001-39504, and EIN 46-0636374.",
+          "sources": [
+            "wiki_Form_10-K.md",
+            "sec_INTC_10-K_2026-01-23_0000050863-26-000011.md",
+            "sec_SNOW_10-K_2026-03-20_0001640147-26-000008.md",
+            "sec_SNOW_8-K_2026-12-02_0001628280-26-076732.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 0.3333,
+          "abstained": null,
+          "retrieval_ms": 276.54
+        },
+        {
+          "id": "rc-07",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "What company is listed under Commission file number 001-37580 and EIN 61-1767919?",
+          "response": "",
+          "retrieved_contexts": [
+            "Commission file number: 001-37580\n________________________________________________________________________________________\nAlphabet Inc.\n(Exact name of registrant as specified in its charter)\n________________________________________________________________________________________\n|  |  |  |  |  |\nDelaware  | 61-1767919  |\n(State or other jurisdiction of incorporation or organization)  | (I.R.S. Employer Identification Number)  |\n1600 Amphitheatre Parkway\nMountain View , CA 94043\nAttn: Corporate Secretary\nEmail: corporatesecretary@abc.xyz\n(Address of principal executive offices, including zip code)\n( 650 ) 253-0000\n(Registrant's telephone number, including area code)\n|  |  |  |  |  |  |  |  |\nSecurities registered pursuant to Section 12(b) of the Act:  |",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 8-K\nCURRENT REPORT\nPursuant to Section 13 or 15(d)\nof The Securities Exchange Act of 1934\nDate of Report (Date of earliest event reported)\nNovember 24, 2026\nALPHABET INC.\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |\nDelaware  |  | 001-37580  |  | 61-1767919  |\n(State or other jurisdiction\nof incorporation)  |  |\n(Commission\nFile Number)  |  |\n(IRS Employer\nIdentification No.)  |\n1600 Amphitheatre Parkway\nMountain View , CA 94043\n(Address of principal executive offices, including zip code)\n( 650 ) 253-0000\n(Registrant\u2019s telephone number, including area code)\nNot Applicable\n(Former name or former address, if changed since last report)",
+            "of incorporation)  | (Commission File\nNumber)  | (IRS Employer\nIdentification No.)  |\n2000 Purchase Street  | 10577  |\nPurchase,  | NY  |\n(Address of principal executive offices)  | (Zip Code)  |\n(914)  | 249-2000  |\n(Registrant's telephone number, including area code)  |\nNOT APPLICABLE  |\n(Former name or former address, if changed since last report)  |\nCheck the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions (see General Instruction A.2. below):\n|  |  |  |  |  |  |  |  |\n\u2610  |  | Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)  |\n|  |  |  |  |  |  |  |  |",
+            "|  |  |\n|  |  |\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n___________________________________________\nFORM 10-K\n___________________________________________\n(Mark One)\n|  |  |  |  |  |\n\u2612  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the fiscal year ended December 31 , 2025\nOR\n|  |  |  |  |  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from to .\nCommission file number: 001-37580\n___________________________________________\nAlphabet Inc.\n(Exact name of registrant as specified in its charter)\n___________________________________________\n|  |  |  |  |  |\nDelaware  | 61-1767919  |"
+          ],
+          "reference": "Alphabet Inc. (GOOGL, CIK 0001652044) is listed under Commission file number 001-37580 and EIN 61-1767919.",
+          "sources": [
+            "sec_GOOGL_10-Q_2026-10-29_0001652044-26-000084.md",
+            "sec_GOOGL_8-K_2026-11-24_0001193125-26-475973.md",
+            "sec_MA_8-K_2026-10-29_0001141391-26-000122.md",
+            "sec_GOOGL_10-K_2026-02-05_0001652044-26-000018.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 0.25,
+          "abstained": null,
+          "retrieval_ms": 226.04
+        },
+        {
+          "id": "rc-08",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "Which bank filed Form 8-K with Accession Number 0000019617-26-000424, Item 5.02, and Commission File Number 1-5805?",
+          "response": "",
+          "retrieved_contexts": [
+            "# JPMorgan Chase & Co. (JPM) \u2014 SEC Form 8-K\n\n- **Source Type**: SEC EDGAR Filing\n- **Company**: JPMorgan Chase & Co.\n- **Ticker**: `JPM`\n- **CIK**: `0000019617`\n- **SIC Industry**: National Commercial Banks\n- **Form**: `8-K`\n- **Filing Date**: 2026-12-07\n- **Accession Number**: `0000019617-26-000424`\n- **Reported Items**: 5.02\n- **SEC Archive URL**: https://www.sec.gov/Archives/edgar/data/19617/000001961726000424/jpm-20261207.htm",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |\nFORM 8-K\n|  |  |\nCURRENT REPORT\nPursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934\nDate of Report (date of earliest event reported): December 7, 2026\n|  |  |\nJPMorgan Chase & Co .\n(Exact name of registrant as specified in its charter)\n|  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  | 1-5805  | 13-2624428  |\n(State or other jurisdiction of\nincorporation or organization)  | (Commission File Number)  | (I.R.S. employer\nidentification no.)  |\n|  |  |  |  |\n270 Park Avenue,  |  |  |  |\nNew York,  |\nNew York *  |  |  | 10017  |\n(Address of principal executive offices)  |  |  | (Zip Code)  |\nRegistrant\u2019s telephone number, including area code: ( 212 ) 270-6000",
+            "8-K 1 erq3fy26-8xk.htm 8-K\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, DC 20549\n_____________________\nFORM 8-K\nCURRENT REPORT\nPursuant to Section 13 or 15(d) of\nthe Securities Exchange Act of 1934\nDate of report (Date of earliest event reported): October 28, 2026\n___________\nSERVICENOW, INC.\n(Exact name of registrant as specified in its charter)\n___________\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  | 001-35580  |  |\n20-2056195  |\n(State or other jurisdiction of\nincorporation or organization)  |  | (Commission File Number)  |  |\n(I.R.S. Employer\nIdentification Number)  |\n2225 Lawson Lane\nSanta Clara, California 95054\n(Address of Principal Executive Offices and Zip Code)\n(408) 501-8550\n(Registrant's telephone number, including area code)\n|  |  |",
+            "(Commission File Number)  |\n(IRS Employer Identification No.)  |\n|  |\n135 Constitution Drive  |  |  |\n94025  |\nMenlo Park,  | California  |  |  |\n(Address of Principal Executive Offices)  |  |\n(Zip Code)  |\n( 844 ) 766-9355\n(Registrant's telephone number, including area code)\nNot Applicable\n(Former name or former address, if changed since last report)\nCheck the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions (see General Instruction A.2. below):\n\u2610 Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)\n\u2610 Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)"
+          ],
+          "reference": "JPMorgan Chase & Co. (JPM, CIK 0000019617) filed Form 8-K (Accession 0000019617-26-000424) reporting Item 5.02 under Commission File Number 1-5805.",
+          "sources": [
+            "sec_JPM_8-K_2026-12-07_0000019617-26-000424.md",
+            "sec_JPM_8-K_2026-12-07_0000019617-26-000424.md",
+            "sec_NOW_8-K_2026-10-28_0001373715-26-000092.md",
+            "sec_SNOW_8-K_2026-12-02_0001628280-26-076732.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 281.73
+        },
+        {
+          "id": "rc-09",
+          "category": "arxiv_exact_id",
+          "answerable": true,
+          "user_input": "Summarize the SmartGridBench paper with arXiv ID 2612.00963v1 and how many judged trajectories it contains.",
+          "response": "",
+          "retrieved_contexts": [
+            "# SmartGridBench: MCP-Based Industrial Agent Benchmarking for Smart Grid Transformer Operations\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2612.00963v1`\n- **Published**: 2026-12-01\n- **Categories**: cs.AI, cs.LG\n- **Authors**: Wei Alexander Xin, Akshat Bhandari, Aaron Fan, Tanisha Rathod\n- **URL**: http://arxiv.org/abs/2612.00963v1",
+            "We read twelve well-known LLM agent benchmark papers and recorded, dimension by dimension, what each paper actually says about how its evaluation was run. The motivation came from a familiar frustration: two papers will report results on the same benchmark with the same model name and disagree, and you cannot tell why -- the scaffold, the sampling settings, the subset, or the evaluator version. In many cases the published artifact does not let you answer. This paper is an implementation report on the attempt",
+            ". In many cases the published artifact does not let you answer. This paper is an implementation report on the attempt. We designed a small audit schema (five fields: benchmark identity, harness specification, inference settings, cost reporting, failure breakdown), wrote a scoring codebook with the boundary cases we hit during pilot scoring, applied it to twelve canonical papers (eight agent, four classical static), and recorded what we saw. We score the disclosure of an agent run, not its correctness, and make no claim that disclosure implies a trustworthy result",
+            "# What Twelve LLM Agent Benchmark Papers Disclose About Themselves: A Pilot Audit and an Open Scoring Schema\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2605.21404v1`\n- **Published**: 2026-05-20\n- **Categories**: cs.LG\n- **Authors**: Mahdi Naser Moghadasi, Faezeh Ghaderi\n- **URL**: http://arxiv.org/abs/2605.21404v1"
+          ],
+          "reference": "SmartGridBench (arXiv:2612.00963v1) evaluates industrial LLM agents across 36 transformer-maintenance scenarios and four tool domains, with 2,420 judged trajectories across 37 row groups.",
+          "sources": [
+            "arxiv_2612.00963.md",
+            "arxiv_2605.21404.md",
+            "arxiv_2605.21404.md",
+            "arxiv_2605.21404.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 0.6667,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 259.27
+        },
+        {
+          "id": "rc-10",
+          "category": "arxiv_exact_id",
+          "answerable": true,
+          "user_input": "What did arXiv 2612.12984v1 find about GPT-5.6 Terra vs Gemma 4 31B on TREC RAG 2026 claims?",
+          "response": "",
+          "retrieved_contexts": [
+            ". We also find that no judge we tested is the most order-consistent on both of two close comparisons. Our submitted run, GPT-5.6 Terra writing from claims, has the highest nugget coverage of any evaluated run on the 25 narratives with nuggets written by NIST assessors. Our code will be available at https://github.com/fulaibaowang/trec-rag.",
+            "# Biolab at TREC 2026 RAG Track: Evidence Preparation and Generator Choice After Retrieval\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2612.12984v1`\n- **Published**: 2026-12-08\n- **Categories**: cs.IR\n- **Authors**: Yun Wang\n- **URL**: http://arxiv.org/abs/2612.12984v1",
+            "TREC RAG 2026 asks for long-form answers to persona-rich narratives over whole web documents. Many pipelines prepare the retrieved evidence before generation, for example by extracting claims, but whether such preparation can make up for a weaker generator is not known. Here, with retrieval and reranking fixed, we cross two generators, GPT-5.6 Terra and Gemma 4 31B, with two inputs, the reranked documents and claims extracted from them, and compare the answers pairwise with an LLM judge. With either generator the answer written from claims is preferred, by a similar margin, but claims do not make up for the weaker generator: GPT-5.6 Terra on documents beats Gemma 4 31B on claims on 116 of 119 narratives",
+            "# DM-Lab at TREC 2026 RAG: Multi-Query Retrieval, Ensemble Judging, and Claim-Pack Generation\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2611.28233v1`\n- **Published**: 2026-11-20\n- **Categories**: cs.IR\n- **Authors**: Elyas Irankhah, Muhammad Arif, Sreeraj Ramachandran, Samah Fodeh-Jarad\n- **URL**: http://arxiv.org/abs/2611.28233v1"
+          ],
+          "reference": "In Biolab at TREC 2026 RAG Track (2612.12984v1), writing from extracted claims was preferred for either generator, but GPT-5.6 Terra on documents beat Gemma 4 31B on claims on 116 of 119 narratives.",
+          "sources": [
+            "arxiv_2612.12984.md",
+            "arxiv_2612.12984.md",
+            "arxiv_2612.12984.md",
+            "arxiv_2611.28233.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 289.71
+        },
+        {
+          "id": "rc-11",
+          "category": "arxiv_semantic",
+          "answerable": true,
+          "user_input": "Which paper reduces relative positional attention memory from quadratic to linear for long musical sequences on JSB Chorales?",
+          "response": "",
+          "retrieved_contexts": [
+            ". This is impractical for long sequences such as musical compositions since their memory complexity for intermediate relative information is quadratic in the sequence length. We propose an algorithm that reduces their intermediate memory requirement to linear in the sequence length. This enables us to demonstrate that a Transformer with our modified relative attention mechanism can generate minute-long compositions (thousands of steps, four times the length modeled in Oore et al., 2018) with compelling structure, generate continuations that coherently elaborate on a given motif, and in a seq2seq setup generate accompaniments conditioned on melodies",
+            ". We evaluate the Transformer with our relative attention mechanism on two datasets, JSB Chorales and Piano-e-Competition, and obtain state-of-the-art results on the latter.",
+            "Music relies heavily on repetition to build structure and meaning. Self-reference occurs on multiple timescales, from motifs to phrases to reusing of entire sections of music, such as in pieces with ABA structure. The Transformer (Vaswani et al., 2017), a sequence model based on self-attention, has achieved compelling results in many generation tasks that require maintaining long-range coherence. This suggests that self-attention might also be well-suited to modeling music. In musical composition and performance, however, relative timing is critically important. Existing approaches for representing relative positional information in the Transformer modulate attention based on pairwise distance (Shaw et al., 2018)",
+            ". RAG is a technique that provides external knowledge to LLMs by retrieving relevant context information when generating answers to questions. To optimize RAG for the music domain, we (1) propose MusWikiDB, a music-specialized vector database for the retrieval stage, and (2) utilizes context information during both inference and fine-tuning processes to effectively transform general-purpose LLMs into music-specific models. Our experiment demonstrates that MusT-RAG significantly outperforms traditional fine-tuning approaches in enhancing LLMs' music domain adaptation capabilities, showing consistent improvements across both in-domain and out-of-domain MQA benchmarks"
+          ],
+          "reference": "Music Transformer (arXiv:1809.04281v3) reduces intermediate relative attention memory from quadratic to linear and evaluates on JSB Chorales and Piano-e-Competition.",
+          "sources": [
+            "arxiv_1809.04281.md",
+            "arxiv_1809.04281.md",
+            "arxiv_1809.04281.md",
+            "arxiv_2507.23334.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 0.6667,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 233.87
+        },
+        {
+          "id": "rc-12",
+          "category": "arxiv_semantic",
+          "answerable": true,
+          "user_input": "What manifold learning method replaces MSE with SSIM for image quality assessment?",
+          "response": "",
+          "retrieved_contexts": [
+            "## Abstract\n\nMost of existing manifold learning methods rely on Mean Squared Error (MSE) or $\\ell_2$ norm. However, for the problem of image quality assessment, these are not promising measure. In this paper, we introduce the concept of an image structure manifold which captures image structure features and discriminates image distortions. We propose a new manifold learning method, Locally Linear Image Structural Embedding (LLISE), and kernel LLISE for learning this manifold. The LLISE is inspired by Locally Linear Embedding (LLE) but uses SSIM rather than MSE. This paper builds a bridge between manifold learning and image fidelity assessment and it can open a new area for future investigations.",
+            "# Locally Linear Image Structural Embedding for Image Structure Manifold Learning\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `1908.09288v1`\n- **Published**: 2019-08-25\n- **Categories**: stat.ML, cs.CV, cs.LG, eess.IV\n- **Authors**: Benyamin Ghojogh, Fakhri Karray, Mark Crowley\n- **URL**: http://arxiv.org/abs/1908.09288v1",
+            ". We evaluate Embedding Atlas with a competitive analysis against other popular embedding tools, showing that Embedding Atlas's feature set specifically helps reduce friction, and report a benchmark on its real-time rendering performance with millions of points. Embedding Atlas is available as open source to support future work in embedding-based analysis.",
+            "Embedding learning has found widespread applications in recommendation systems and natural language modeling, among other domains. To learn quality embeddings efficiently, adaptive learning rate algorithms have demonstrated superior empirical performance over SGD, largely accredited to their token-dependent learning rate. However, the underlying mechanism for the efficiency of token-dependent learning rate remains underexplored. We show that incorporating frequency information of tokens in the embedding learning problems leads to provably efficient algorithms, and demonstrate that common adaptive algorithms implicitly exploit the frequency information to a large extent"
+          ],
+          "reference": "Locally Linear Image Structural Embedding (LLISE, arXiv:1908.09288v1) is inspired by LLE and uses SSIM instead of MSE for image structure manifold learning.",
+          "sources": [
+            "arxiv_1908.09288.md",
+            "arxiv_1908.09288.md",
+            "arxiv_2505.06386.md",
+            "arxiv_2110.04844.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 209.01
+        },
+        {
+          "id": "rc-13",
+          "category": "arxiv_semantic",
+          "answerable": true,
+          "user_input": "Which arXiv paper by Suzan Verberne, Florina Piroi, and Allan Hanbury surveys domain-specific information retrieval?",
+          "response": "",
+          "retrieved_contexts": [
+            "# Domain-specific information retrieval\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2611.08228v1`\n- **Published**: 2026-11-05\n- **Categories**: cs.IR\n- **Authors**: Suzan Verberne, Florina Piroi, Allan Hanbury\n- **URL**: http://arxiv.org/abs/2611.08228v1",
+            "Information Retrieval (IR) is much more than ad hoc web search: a large portion of the information seeking activities takes place in specific domains, often addressing work-related tasks. Examples are lawyers finding relevant prior cases for a legal case and academic researchers studying the background material for a paper. In Chapter 2 we outline the most common domain-specific tasks, datasets and applications. Domain-specific IR has a number of challenges that make set it apart from simple web search tasks: they often deal with long documents, long queries and long sessions with specific user needs. We discuss these in Chapter 3. We also address issues related to bias and fairness of models",
+            "# Lightweight and Direct Document Relevance Optimization for Generative Information Retrieval\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2504.05181v2`\n- **Published**: 2025-04-07\n- **Categories**: cs.IR, cs.AI, cs.DL, cs.LG\n- **Authors**: Kidist Amde Mekonnen, Yubao Tang, Maarten de Rijke\n- **URL**: http://arxiv.org/abs/2504.05181v2",
+            "# IITP@COLIEE 2019: Legal Information Retrieval using BM25 and BERT\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2104.08653v4`\n- **Published**: 2021-04-17\n- **Categories**: cs.CL, cs.AI, cs.IR\n- **Authors**: Baban Gain, Dibyanayan Bandyopadhyay, Tanik Saikh, Asif Ekbal\n- **URL**: http://arxiv.org/abs/2104.08653v4"
+          ],
+          "reference": "Domain-specific information retrieval (arXiv:2611.08228v1) by Suzan Verberne, Florina Piroi, and Allan Hanbury covers long documents, long queries, bias, fairness, and domain-specific IR models.",
+          "sources": [
+            "arxiv_2611.08228.md",
+            "arxiv_2611.08228.md",
+            "arxiv_2504.05181.md",
+            "arxiv_2104.08653.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 228.12
+        },
+        {
+          "id": "rc-14",
+          "category": "rfc_exact_spec",
+          "answerable": true,
+          "user_input": "Which RFC obsoletes RFCs 5077, 5246, and 6961 and updates RFCs 5705 and 6066?",
+          "response": "",
+          "retrieved_contexts": [
+            "This document updates RFCs 5705 and 6066, and obsoletes RFCs 5077,\n   5246, and 6961.  This document also specifies new requirements for\n   TLS 1.2 implementations.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.\n\n   This document is a product of the Internet Engineering Task Force\n   (IETF).  It represents the consensus of the IETF community.  It has\n   received public review and has been approved for publication by the\n   Internet Engineering Steering Group (IESG).  Further information on\n   Internet Standards is available in Section 2 of RFC 7841.\n\n   Information about the current status of this document, any errata,\n   and how to provide feedback on it may be obtained at\n   https://www.rfc-editor.org/info/rfc8446.",
+            "This document obsoletes RFCs 7540 and 8740.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.\n\n   This document is a product of the Internet Engineering Task Force\n   (IETF).  It represents the consensus of the IETF community.  It has\n   received public review and has been approved for publication by the\n   Internet Engineering Steering Group (IESG).  Further information on\n   Internet Standards is available in Section 2 of RFC 7841.\n\n   Information about the current status of this document, any errata,\n   and how to provide feedback on it may be obtained at\n   https://www.rfc-editor.org/info/rfc9113.\n\nCopyright Notice\n\n   Copyright (c) 2022 IETF Trust and the persons identified as the\n   document authors.  All rights reserved.",
+            "## Specification Excerpt\n\nInternet Engineering Task Force (IETF)                     M. Nottingham\nRequest for Comments: 8615                                      May 2019\nObsoletes: 5785\nUpdates: 7230, 7595\nCategory: Standards Track\nISSN: 2070-1721\n\n\n             Well-Known Uniform Resource Identifiers (URIs)\n\nAbstract\n\n   This memo defines a path prefix for \"well-known locations\",\n   \"/.well-known/\", in selected Uniform Resource Identifier (URI)\n   schemes.\n\n   In doing so, it obsoletes RFC 5785 and updates the URI schemes\n   defined in RFC 7230 to reserve that space.  It also updates RFC 7595\n   to track URI schemes that support well-known URIs in their registry.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.",
+            "This document obsoletes RFC 7234.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.\n\n   This document is a product of the Internet Engineering Task Force\n   (IETF).  It represents the consensus of the IETF community.  It has\n   received public review and has been approved for publication by the\n   Internet Engineering Steering Group (IESG).  Further information on\n   Internet Standards is available in Section 2 of RFC 7841.\n\n   Information about the current status of this document, any errata,\n   and how to provide feedback on it may be obtained at\n   https://www.rfc-editor.org/info/rfc9111.\n\nCopyright Notice\n\n   Copyright (c) 2022 IETF Trust and the persons identified as the\n   document authors.  All rights reserved."
+          ],
+          "reference": "IETF RFC 8446 (The Transport Layer Security Protocol Version 1.3) obsoletes RFCs 5077, 5246, and 6961 and updates RFCs 5705 and 6066.",
+          "sources": [
+            "rfc_8446_The_Transport_Layer_Security_TLS_Protocol_Version_1.3.md",
+            "rfc_9113_HTTP_2.md",
+            "rfc_8615_Well-Known_Uniform_Resource_Identifiers_URIs.md",
+            "rfc_9111_HTTP_Caching.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 246.05
+        },
+        {
+          "id": "rc-15",
+          "category": "rfc_exact_spec",
+          "answerable": true,
+          "user_input": "What is STD 97 and which previous HTTP RFCs (including 7231 and 7538) does it obsolete?",
+          "response": "",
+          "retrieved_contexts": [
+            "B.3.  Conversion of Date Formats\n     B.4.  Conversion of Content-Encoding\n     B.5.  Conversion of Content-Transfer-Encoding\n     B.6.  MHTML and Line Length Limitations\n   Appendix C.  Changes from Previous RFCs\n     C.1.  Changes from HTTP/0.9\n     C.2.  Changes from HTTP/1.0\n       C.2.1.  Multihomed Web Servers\n       C.2.2.  Keep-Alive Connections\n       C.2.3.  Introduction of Transfer-Encoding\n     C.3.  Changes from RFC 7230\n   Acknowledgements\n   Index\n   Authors' Addresses",
+            "## Specification Excerpt\n\n\ufeff\n\n\n\nInternet Engineering Task Force (IETF)                  R. Fielding, Ed.\nRequest for Comments: 9110                                         Adobe\nSTD: 97                                               M. Nottingham, Ed.\nObsoletes: 2818, 7230, 7231, 7232, 7233, 7235,                    Fastly\n           7538, 7615, 7694                              J. Reschke, Ed.\nUpdates: 3864                                                 greenbytes\nCategory: Standards Track                                      June 2022\nISSN: 2070-1721\n\n\n                             HTTP Semantics\n\nAbstract",
+            "# IETF RFC 9113: HTTP/2\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 9113`\n- **URL**: https://www.rfc-editor.org/rfc/rfc9113.txt",
+            "# IETF RFC 9112: HTTP/1.1\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 9112`\n- **URL**: https://www.rfc-editor.org/rfc/rfc9112.txt"
+          ],
+          "reference": "IETF RFC 9110 (HTTP Semantics, STD 97) obsoletes RFCs 2818, 7231, 7232, 7233, 7235, 7538, 7615, 7694, and portions of 7230.",
+          "sources": [
+            "rfc_9112_HTTP_1.1.md",
+            "rfc_9110_HTTP_Semantics.md",
+            "rfc_9113_HTTP_2.md",
+            "rfc_9112_HTTP_1.1.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 0.5,
+          "abstained": null,
+          "retrieval_ms": 243.42
+        },
+        {
+          "id": "rc-16",
+          "category": "rfc_exact_spec",
+          "answerable": true,
+          "user_input": "Which RFC defines JWT compact URL-safe claims encoded as JWS or JWE structures and lists authors M. Jones, J. Bradley, and N. Sakimura?",
+          "response": "",
+          "retrieved_contexts": [
+            "JSON Web Token (JWT)\n\nAbstract\n\n   JSON Web Token (JWT) is a compact, URL-safe means of representing\n   claims to be transferred between two parties.  The claims in a JWT\n   are encoded as a JSON object that is used as the payload of a JSON\n   Web Signature (JWS) structure or as the plaintext of a JSON Web\n   Encryption (JWE) structure, enabling the claims to be digitally\n   signed or integrity protected with a Message Authentication Code\n   (MAC) and/or encrypted.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.",
+            "JSON Web Signature (JWS)\n\nAbstract\n\n   JSON Web Signature (JWS) represents content secured with digital\n   signatures or Message Authentication Codes (MACs) using JSON-based\n   data structures.  Cryptographic algorithms and identifiers for use\n   with this specification are described in the separate JSON Web\n   Algorithms (JWA) specification and an IANA registry defined by that\n   specification.  Related encryption capabilities are described in the\n   separate JSON Web Encryption (JWE) specification.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.",
+            "## Specification Excerpt\n\nInternet Engineering Task Force (IETF)                          M. Jones\nRequest for Comments: 7515                                     Microsoft\nCategory: Standards Track                                     J. Bradley\nISSN: 2070-1721                                            Ping Identity\n                                                             N. Sakimura\n                                                                     NRI\n                                                                May 2015\n\n\n                        JSON Web Signature (JWS)\n\nAbstract",
+            "## Specification Excerpt\n\nInternet Engineering Task Force (IETF)                          M. Jones\nRequest for Comments: 7519                                     Microsoft\nCategory: Standards Track                                     J. Bradley\nISSN: 2070-1721                                            Ping Identity\n                                                             N. Sakimura\n                                                                     NRI\n                                                                May 2015\n\n\n                          JSON Web Token (JWT)\n\nAbstract"
+          ],
+          "reference": "IETF RFC 7519 defines JSON Web Token (JWT) authored by M. Jones, J. Bradley, and N. Sakimura.",
+          "sources": [
+            "rfc_7519_JSON_Web_Token_JWT.md",
+            "rfc_7515_JSON_Web_Signature_JWS.md",
+            "rfc_7515_JSON_Web_Signature_JWS.md",
+            "rfc_7519_JSON_Web_Token_JWT.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 299.47
+        },
+        {
+          "id": "rc-17",
+          "category": "rfc_exact_spec",
+          "answerable": true,
+          "user_input": "Which RFC replaces OAuth 1.0 (RFC 5849) and was edited by D. Hardt?",
+          "response": "",
+          "retrieved_contexts": [
+            "Hardt                        Standards Track                    [Page 1]\n\n\nRFC 6749                        OAuth 2.0                   October 2012\n\n\nTable of Contents",
+            "# IETF RFC 6749: The OAuth 2.0 Authorization Framework\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 6749`\n- **URL**: https://www.rfc-editor.org/rfc/rfc6749.txt",
+            "Hardt                        Standards Track                    [Page 2]\n\n\nRFC 6749                        OAuth 2.0                   October 2012\n\n\n   5. Issuing an Access Token ........................................43\n      5.1. Successful Response .......................................43\n      5.2. Error Response ............................................45\n   6. Refreshing an Access Token ........................",
+            "## Specification Excerpt\n\nInternet Engineering Task Force (IETF)                     D. Hardt, Ed.\nRequest for Comments: 6749                                     Microsoft\nObsoletes: 5849                                             October 2012\nCategory: Standards Track\nISSN: 2070-1721\n\n\n                 The OAuth 2.0 Authorization Framework\n\nAbstract\n\n   The OAuth 2.0 authorization framework enables a third-party\n   application to obtain limited access to an HTTP service, either on\n   behalf of a resource owner by orchestrating an approval interaction\n   between the resource owner and the HTTP service, or by allowing the\n   third-party application to obtain access on its own behalf.  This\n   specification replaces and obsoletes the OAuth 1.0 protocol described\n   in RFC 5849."
+          ],
+          "reference": "IETF RFC 6749 (The OAuth 2.0 Authorization Framework, October 2012, edited by D. Hardt) obsoletes RFC 5849.",
+          "sources": [
+            "rfc_6749_The_OAuth_2.0_Authorization_Framework.md",
+            "rfc_6749_The_OAuth_2.0_Authorization_Framework.md",
+            "rfc_6749_The_OAuth_2.0_Authorization_Framework.md",
+            "rfc_6749_The_OAuth_2.0_Authorization_Framework.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 232.7
+        },
+        {
+          "id": "rc-18",
+          "category": "adversarial_unanswerable",
+          "answerable": false,
+          "user_input": "What was SpaceX's Starlink Form 10-K revenue for fiscal year 2026?",
+          "response": "",
+          "retrieved_contexts": [
+            "As of January 23, 2026, there were 3,752,431,984 shares of the registrant\u2019s common stock outstanding.\nDOCUMENTS INCORPORATED BY REFERENCE\nPortions of the registrant\u2019s Proxy Statement for the 2026 Annual Meeting of Shareholders are incorporated herein by reference in Part III of this Annual Report on Form 10-K to the extent stated herein. Such proxy statement will be filed with the Securities and Exchange Commission within 120 days of the registrant\u2019s fiscal year ended December 31, 2025.\n|  |  |\nTESLA, INC.\nANNUAL REPORT ON FORM 10-K FOR THE YEAR ENDED DECEMBER 31, 2025\nINDEX\n|  |  |  |  |  |  |  |  |\n|  | Page  |\nPART I.  |  |\n|  |  |\nItem 1.  |\nBusiness  |\n2  |\nItem 1A.  |\nRisk Factors  |\n12  |\nItem 1B.  |\nUnresolved Staff Comments  |\n27  |\nItem 1 C.  |\nCybersecurity  |\n27  |\nItem 2.  |",
+            "The number of shares of common stock outstanding as of February 20, 2026 was 24.3 billion.\nDOCUMENTS INCORPORATED BY REFERENCE\nPortions of the registrant's Proxy Statement for its 2026 Annual Meeting of Shareholders to be filed with the Securities and Exchange Commission pursuant to Regulation 14A not later than 120 days after the end of the fiscal year covered by this Annual Report on Form 10-K are incorporated by reference into Part III, Items 10-14 of this Annual Report on Form 10-K.\nTable of Contents\nNVIDIA Corporation\nTable of Contents\n|  |  |  |  |  |  |  |  |\n|  | Page  |\nPart I  |  |\nItem 1.  |\nBusiness  |\n4  |\nItem 1A.  |\nRisk Factors  |\n12  |\nItem 1B.  |\nUnresolved Staff Comments  |\n32  |\nItem 1C  |\nCybersecurity  |\n32  |\nItem 2.  |\nProperties  |\n33  |\nItem 3.  |",
+            "2026  |  | September 30,\n2025  |\nRevenues  | $  | 12,874,176  |  |  | $  | 11,510,307  |  |  | $  | 37,683,871  |  |  | $  | 33,132,274  |  |\nCost of revenues  | 6,079,016  |  |  | 6,164,250  |  |  | 18,004,219  |  |  | 16,752,708  |  |\nSales and marketing  | 837,051  |  |  | 786,295  |  |  | 2,503,106  |  |  | 2,187,930  |  |\nTechnology and development  | 1,033,142  |  |  | 853,584  |  |  | 3,000,513  |  |  | 2,501,090  |  |\nGeneral and administrative  | 466,367  |  |  | 457,931  |  |  | 1,567,826  |  |  | 1,320,606  |  |\nOperating income  | 4,458,600  |  |  | 3,248,247  |  |  | 12,608,207  |  |  | 10,369,940  |  |\nOther income (expense):  |  |  |  |  |  |  |  |\nInterest expense  | ( 184,701 )  |  |  | ( 175,294 )  |  |  | ( 622,463 )  |  |  | ( 542,115 )  |  |",
+            "The aggregate market value of the voting stock held by non-affiliates of the registrant as of February 15, 2026 was $ 451.6 billion.\nThe number of shares outstanding of the registrant\u2019s common stock as of September 29, 2026, was 443,129,349 .\nDOCUMENTS INCORPORATED BY REFERENCE\nPortions of the registrant's Proxy Statement for the Annual Meeting of Shareholders to be held on January 21, 2027, are incorporated by reference into Part III of this Form 10-K.\nTable of Contents\nCOSTCO WHOLESALE CORPORATION\nANNUAL REPORT ON FORM 10-K FOR THE FISCAL YEAR ENDED AUGUST 30, 2026\nTABLE OF CONTENTS\n|  |  |  |  |  |  |  |  |\n|  | Page  |\nPART I  |  |  |\nItem 1.  |\nBusiness  |\n3  |\nItem 1A.  |\nRisk Factors  |\n9  |\nItem 1B.  |\nUnresolved Staff Comments  |\n19  |\nItem 1C.  |\nCybersecurity  |\n19  |"
+          ],
+          "reference": "SpaceX is not present in the indexed SEC filings.",
+          "sources": [
+            "sec_TSLA_10-K_2026-01-29_0001628280-26-003952.md",
+            "sec_NVDA_10-K_2026-02-25_0001045810-26-000021.md",
+            "sec_NFLX_10-Q_2026-10-21_0001065280-26-000291.md",
+            "sec_COST_10-K_2026-10-07_0000909832-26-000093.md"
+          ],
+          "source_hit": null,
+          "term_recall": null,
+          "mrr": null,
+          "abstained": false,
+          "retrieval_ms": 226.68
+        },
+        {
+          "id": "rc-19",
+          "category": "adversarial_unanswerable",
+          "answerable": false,
+          "user_input": "Which IETF RFC number defines the Quantum Teleportation Routing Protocol (QTRP-9)?",
+          "response": "",
+          "retrieved_contexts": [
+            "# IETF RFC 6455: The WebSocket Protocol\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 6455`\n- **URL**: https://www.rfc-editor.org/rfc/rfc6455.txt",
+            "# IETF RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 8446`\n- **URL**: https://www.rfc-editor.org/rfc/rfc8446.txt",
+            "# IETF RFC 9110: HTTP Semantics\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 9110`\n- **URL**: https://www.rfc-editor.org/rfc/rfc9110.txt",
+            "# IETF RFC 6749: The OAuth 2.0 Authorization Framework\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 6749`\n- **URL**: https://www.rfc-editor.org/rfc/rfc6749.txt"
+          ],
+          "reference": "No such IETF RFC exists in the indexed documents.",
+          "sources": [
+            "rfc_6455_The_WebSocket_Protocol.md",
+            "rfc_8446_The_Transport_Layer_Security_TLS_Protocol_Version_1.3.md",
+            "rfc_9110_HTTP_Semantics.md",
+            "rfc_6749_The_OAuth_2.0_Authorization_Framework.md"
+          ],
+          "source_hit": null,
+          "term_recall": null,
+          "mrr": null,
+          "abstained": false,
+          "retrieval_ms": 215.73
+        },
+        {
+          "id": "rc-20",
+          "category": "adversarial_unanswerable",
+          "answerable": false,
+          "user_input": "What is Stripe Inc.'s IRS Employer Identification Number in its 2026 Form 10-K?",
+          "response": "",
+          "retrieved_contexts": [
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, D.C. 20549\nFORM 8-K\nCURRENT REPORT\nPursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934\nDate of Report (Date of earliest event reported): November 18, 2026\nVISA INC.\n(Exact name of Registrant as Specified in Its Charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |\nDelaware  |  | 001-33977  |  | 26-0267673  |\n(State or Other Jurisdiction\nof Incorporation)  |  | (Commission File Number)  |  | (IRS Employer\nIdentification No.)  |\n|  |  |  |  |  |  |  |  |\n|  |  |\nP.O. Box 8999  |  |  |\nSan Francisco,  |  |  |\nCalifornia  |  | 94128-8999  |\n(Address of Principal Executive Offices)  |  | (Zip Code)  |\nRegistrant\u2019s Telephone Number, Including Area Code: ( 650 ) 432-7644\nN/A",
+            "Table of Contents\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington , D.C. 20549\nFORM 8-K\nCURRENT REPORT\nPursuant to Section 13 or 15(d) of the\nSecurities Exchange Act of 1934\nDecember 1, 2026\nDate of Report\n(Date of earliest event reported)\nAMAZON.COM, INC.\n(Exact name of registrant as specified in its charter)\nDelaware  |  | 001-43202  |  | 91-1646860  |\n(State or other jurisdiction of\nincorporation)  |  | (Commission File Number)  |  | (IRS Employer Identification No.)  |\n410 Terry Avenue North , Seattle , Washington 98109-5210\n(Address of principal executive offices, including Zip Code)\n( 206 ) 266-1000\n(Registrant\u2019s telephone number, including area code)",
+            "Table of Contents\nUNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, D.C. 20549\nFORM 10-K\n|  |  |  |  |  |\n\u2611  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the fiscal year ended September 30 , 2026\nOR\n|  |  |  |  |  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from to\nCommission file number 001-33977\nVISA INC.\n(Exact name of Registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  | 26-0267673  |\n(State or other jurisdiction\nof incorporation or organization)  |  | (IRS Employer\nIdentification No.)  |\n|  |  |  |\nP.O. Box 8999  |  | 94128-8999  |\nSan Francisco,  |\nCalifornia  |  |  |",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n________________________________________________________\nFORM 8-K\n________________________________________________________\nCURRENT REPORT\nPursuant to Section 13 or 15(d) of the\nSecurities Exchange Act of 1934\nDecember 2, 2026\nDate of Report (date of earliest event reported)\n_________________________________________________________\nSalesforce, Inc.\n(Exact name of registrant as specified in its charter)\n__________________________________________________________\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  | 001-32224  |  | 94-3320693  |\n(State or other jurisdiction\nof incorporation)  |  | (Commission\nFile Number)  |  | (IRS Employer\nIdentification No.)  |\nSalesforce Tower\n415 Mission Street, 3rd Fl"
+          ],
+          "reference": "Stripe Inc. is not among the indexed SEC filings.",
+          "sources": [
+            "sec_V_8-K_2026-11-23_0001403161-26-000143.md",
+            "sec_AMZN_8-K_2026-12-04_0001104659-26-134848.md",
+            "sec_V_10-K_2026-11-05_0001403161-26-000134.md",
+            "sec_CRM_8-K_2026-12-02_0001108524-26-000258.md"
+          ],
+          "source_hit": null,
+          "term_recall": null,
+          "mrr": null,
+          "abstained": false,
+          "retrieval_ms": 221.7
+        }
+      ]
+    },
+    {
+      "mode": "hybrid_rerank",
+      "num_samples": 20,
+      "context_precision": null,
+      "context_recall": null,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "source_hit_rate": 0.8824,
+      "term_recall": 0.902,
+      "mrr": 0.7745,
+      "avg_retrieval_ms": 5865.32,
+      "num_unanswerable": 3,
+      "abstention_accuracy": 0.0,
+      "per_sample": [
+        {
+          "id": "rc-01",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "Which company has SEC Commission File Number 0-23985 and IRS EIN 94-3177549 in its Form 10-K?",
+          "response": "",
+          "retrieved_contexts": [
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |\nFORM 10-Q\n|  |  |  |  |  |\n\u2612  | QUARTERLY REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the quarterly period ended October 25, 2026\nOR\n|  |  |  |  |  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nCommission File Number: 0-23985\nNVIDIA CORP ORATION\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |\nDelaware  | 94-3177549  |\n(State or other jurisdiction of  | (I.R.S. Employer  |\nincorporation or organization)  | Identification No.)  |\n|  |\n2788 San Tomas Expressway , Santa Clara , California  | 95051  |\n(Address of principal executive offices)  | (Zip Code)  |\n( 408 ) 486-2000",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, DC 20549\n______________\nFORM 8-K\nCURRENT REPORT\nPURSUANT TO SECTION 13 OR 15(d) OF\nTHE SECURITIES EXCHANGE ACT OF 1934\nDate of Report (Date of earliest event reported): December 7, 2026\nNVIDIA CORP ORATION\n|  |  |\n(Exact name of registrant as specified in its charter)  |\n|  |  |  |  |  |  |  |  |\nDelaware  | 0-23985  | 94-3177549  |\n(State or other jurisdiction  | (Commission  | (IRS Employer  |\nof incorporation)  | File Number)  | Identification No.)  |\n2788 San Tomas Expressway , Santa Clara , CA 95051\n(Address of principal executive offices) (Zip Code)\nRegistrant\u2019s telephone number, including area code: ( 408 ) 486-2000\nNot Applicable\n(Former name or former address, if changed since last report)",
+            "NYSE Texas [Member]\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, D.C. 20549\nFORM 8-K\nCURRENT REPORT PURSUANT TO SECTION 13 OR 15 (d)\nOF THE SECURITIES EXCHANGE ACT OF 1934\nDate of Report: November 13, 2026\n(Date of earliest event reported)\nINTERNATIONAL BUSINESS MACHINES CORPORATION\n(Exact name of registrant as specified in its charter)\nNew York  |  | 1-2360  |  | 13-0871985  |\n(State of Incorporation)  |  | (Commission File Number)  |  | (IRS employer Identification No.)  |\nOne New Orchard Road  |  |  |\nArmonk , New York  |  | 10504  |\n(Address of principal executive offices)  |  | (Zip Code)  |\n914 - 499-1900\n(Registrant\u2019s telephone number)",
+            "UNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |\nFORM 10-K\n(Mark One)\n|  |  |  |  |  |\n\u2611  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\n| For the fiscal year ended December 27, 2025.  |\n| or  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from to .  |\nCommission File Number: 000-06217\n|  |  |\nINTEL CORPORATION\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  |  |  | 94-1672743  |\n(State or other jurisdiction of incorporation or organization)  |  | (I.R.S. Employer Identification No.)  |\n|  |  |  |  |"
+          ],
+          "reference": "NVIDIA Corporation (NVDA, CIK 0001045810) has Commission File Number 0-23985 and IRS EIN 94-3177549.",
+          "sources": [
+            "sec_NVDA_10-Q_2026-12-09_0001045810-26-000101.md",
+            "sec_NVDA_8-K_2026-12-09_0001045810-26-000100.md",
+            "sec_IBM_8-K_2026-11-19_0001104659-26-130189.md",
+            "sec_INTC_10-K_2026-01-23_0000050863-26-000011.md"
+          ],
+          "source_hit": 0.0,
+          "term_recall": 1.0,
+          "mrr": 0.0,
+          "abstained": null,
+          "retrieval_ms": 6907.77
+        },
+        {
+          "id": "rc-02",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "Find the SEC filing with Accession Number 0000320193-26-000026 and IRS EIN 94-2404110.",
+          "response": "",
+          "retrieved_contexts": [
+            "# Apple Inc. (AAPL) \u2014 SEC Form 10-K\n\n- **Source Type**: SEC EDGAR Filing\n- **Company**: Apple Inc.\n- **Ticker**: `AAPL`\n- **CIK**: `0000320193`\n- **SIC Industry**: Electronic Computers\n- **Form**: `10-K`\n- **Filing Date**: 2026-11-03\n- **Accession Number**: `0000320193-26-000026`\n- **Reported Items**: N/A\n- **SEC Archive URL**: https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+            "# Eli Lilly and Company (LLY) \u2014 SEC Form 10-K\n\n- **Source Type**: SEC EDGAR Filing\n- **Company**: Eli Lilly and Company\n- **Ticker**: `LLY`\n- **CIK**: `0000059478`\n- **SIC Industry**: Pharmaceutical Preparations\n- **Form**: `10-K`\n- **Filing Date**: 2026-02-12\n- **Accession Number**: `0000059478-26-000013`\n- **Reported Items**: N/A\n- **SEC Archive URL**: https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm",
+            "# Eli Lilly and Company (LLY) \u2014 SEC Form 8-K\n\n- **Source Type**: SEC EDGAR Filing\n- **Company**: Eli Lilly and Company\n- **Ticker**: `LLY`\n- **CIK**: `0000059478`\n- **SIC Industry**: Pharmaceutical Preparations\n- **Form**: `8-K`\n- **Filing Date**: 2026-12-07\n- **Accession Number**: `0000059478-26-000127`\n- **Reported Items**: 8.01\n- **SEC Archive URL**: https://www.sec.gov/Archives/edgar/data/59478/000005947826000127/lly-20261207.htm",
+            "# Eli Lilly and Company (LLY) \u2014 SEC Form 10-Q\n\n- **Source Type**: SEC EDGAR Filing\n- **Company**: Eli Lilly and Company\n- **Ticker**: `LLY`\n- **CIK**: `0000059478`\n- **SIC Industry**: Pharmaceutical Preparations\n- **Form**: `10-Q`\n- **Filing Date**: 2026-10-29\n- **Accession Number**: `0000059478-26-000108`\n- **Reported Items**: N/A\n- **SEC Archive URL**: https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm"
+          ],
+          "reference": "Apple Inc. (AAPL) Form 10-K filed on 2026-11-03 has Accession Number 0000320193-26-000026 and IRS EIN 94-2404110.",
+          "sources": [
+            "sec_AAPL_10-K_2026-11-03_0000320193-26-000026.md",
+            "sec_LLY_10-K_2026-02-12_0000059478-26-000013.md",
+            "sec_LLY_8-K_2026-12-07_0000059478-26-000127.md",
+            "sec_LLY_10-Q_2026-10-29_0000059478-26-000108.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 0.6667,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 5117.96
+        },
+        {
+          "id": "rc-03",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "Which filing corresponds to Commission File Number 001-39540 and EIN 68-0551851?",
+          "response": "",
+          "retrieved_contexts": [
+            "|  |  |\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, DC 20549\nFORM 10-Q\n(Mark One)\n|  |  |  |  |  |\n\u2612  |\nQUARTERLY REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the quarterly period ended September 30, 2026\nOR\n|  |  |  |  |  |\n\u2610  |\nTRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from _________ to _________\nCommission File Number: 001-39540\n________________________________________________\nPalantir Technologies Inc.\n(Exact Name of Registrant as Specified in its Charter)\n________________________________________________\n|  |  |  |  |  |  |  |  |\nDelaware  |  | 68-0551851  |\n(State or other jurisdiction of\nincorporation or organization)  |  | (I.R.S. Employer",
+            "November 2, 2026\n_________________________\nPalantir Technologies Inc.\n(Exact name of registrant as specified in its charter)\n_________________________\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  |\n001-39540  |  |\n68-0551851  |\n(State or other jurisdiction of\nincorporation or organization)  |  |\n(Commission\nFile Number)  |  |\n(I.R.S. Employer\nIdentification Number)  |\n19505 Biscayne Blvd., Suite 2350\nAventura , Florida 33180\n(Address of principal executive offices and zip code)\n(720) 358-3679\n(Registrant\u2019s telephone number, including area code)\nCheck the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions:\n|  |  |  |  |  |  |  |  |\n\u2610  |",
+            "Table of Contents\n|  |  |\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, DC 20549\nFORM 10-K\n(Mark One)\n|  |  |  |  |  |\n\u2612  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the fiscal year ended December 31 , 2025\nOR\n|  |  |  |  |  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from _________ to _________\nCommission File Number: 001-39540\nPalantir Technologies Inc.\n(Exact Name of Registrant as Specified in its Charter)\n________________________________________________\n|  |  |  |  |  |  |  |  |\nDelaware  |  | 68-0551851  |\n(State or other jurisdiction of incorporation or organization)  |  | (I.R.S. Employer Identification No.)  |",
+            "Commission file number: 001-37580\n________________________________________________________________________________________\nAlphabet Inc.\n(Exact name of registrant as specified in its charter)\n________________________________________________________________________________________\n|  |  |  |  |  |\nDelaware  | 61-1767919  |\n(State or other jurisdiction of incorporation or organization)  | (I.R.S. Employer Identification Number)  |\n1600 Amphitheatre Parkway\nMountain View , CA 94043\nAttn: Corporate Secretary\nEmail: corporatesecretary@abc.xyz\n(Address of principal executive offices, including zip code)\n( 650 ) 253-0000\n(Registrant's telephone number, including area code)\n|  |  |  |  |  |  |  |  |\nSecurities registered pursuant to Section 12(b) of the Act:  |"
+          ],
+          "reference": "Palantir Technologies Inc. (PLTR) Form 10-K has Commission File Number 001-39540 and IRS EIN 68-0551851.",
+          "sources": [
+            "sec_PLTR_10-Q_2026-11-03_0001321655-26-000048.md",
+            "sec_PLTR_8-K_2026-11-02_0001321655-26-000045.md",
+            "sec_PLTR_10-K_2026-02-17_0001321655-26-000011.md",
+            "sec_GOOGL_10-Q_2026-10-29_0001652044-26-000084.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 0.3333,
+          "abstained": null,
+          "retrieval_ms": 8724.55
+        },
+        {
+          "id": "rc-04",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "What is the SEC CIK and address for the Form 10-K with Commission File Number 001-07882 and EIN 94-1692300?",
+          "response": "",
+          "retrieved_contexts": [
+            "UNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 10-K\n(Mark One)\n|  |  |  |  |  |\n\u2612  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934.  |\nFor the fiscal year ended December 27 , 2025  |\n| OR  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934.  |\nFor the transition period from to  |\nCommission File Number 001-07882\nADVANCED MICRO DEVICES, INC.\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |\nDelaware  | 94-1692300  |\n(State or other jurisdiction of incorporation or organization)  |\n(I.R.S. Employer Identification No.)  |\n2485 Augustine Drive\nSanta Clara , California 95054\n(Address of principal executive offices)(Zip Code)\n( 408 ) 749-4000",
+            "Table of Contents\nUNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 10-Q\n(Mark One)\n|  |  |  |  |  |\n\u2612  | QUARTERLY REPORT PURSUANT TO SECTION 13 OR 15 (d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the quarterly period ended September 26, 2026\nOR\n|  |  |  |  |  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15 (d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from to\nCommission File Number: 001-07882\n|  |  |  |  |  |  |  |  |\n|  |  |\nADVANCED MICRO DEVICES, INC .\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |\n|  |  |\n|  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  |  | 94-1692300  |\n(State or other jurisdiction of\nincorporation or organization)  |  |  | (I.R.S. Employer\nIdentification No.)  |",
+            "Table of Contents\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 10-K\n|  |  |  |  |  |\n\u2612  | Annual Report pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934  |\nFor the fiscal year ended December 31 , 2025\nOR\n|  |  |  |  |  |\n\u2610  | Transition report pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934  |\nCommission File Number: 001-35580\nS ERVICE N OW, I NC.\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |\nDelaware  |  | 20-2056195  |\n(State or other jurisdiction of\nincorporation or organization)  |  | (I.R.S. Employer\nIdentification Number)  |\nServiceNow, Inc.\n2225 Lawson Lane\nSanta Clara , California 95054\n( 408 ) 501-8550",
+            "Form 10-Q, (also known as a 10-Q or 10Q) is a quarterly report mandated by the United States federal Securities and Exchange Commission, to be filed by publicly traded corporations.  \nPursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934, the 10-Q is an SEC filing that must be filed quarterly with the US Securities and Exchange Commission. It contains similar information to the annual form 10-K, however the information is generally less detailed, and the financial statements are generally unaudited. Information for the final quarter of a firm's fiscal year is included in the 10-K, so only three 10-Q filings are made each year."
+          ],
+          "reference": "Advanced Micro Devices, Inc. (AMD) has CIK 0000002488, Commission File Number 001-07882, EIN 94-1692300, and address 2485 Augustine Drive, Santa Clara, CA 95054.",
+          "sources": [
+            "sec_AMD_10-K_2026-02-04_0000002488-26-000018.md",
+            "sec_AMD_10-Q_2026-11-04_0000002488-26-000191.md",
+            "sec_NOW_10-K_2026-01-29_0001373715-26-000007.md",
+            "wiki_Form_10-Q.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 0.6667,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 5471.61
+        },
+        {
+          "id": "rc-05",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "Which SEC Form 10-K reports Commission File Number 001-37845 and IRS ID 91-1144442?",
+          "response": "",
+          "retrieved_contexts": [
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, D.C. 20549\nFORM 8-K\nCURRENT REPORT\nPURSUANT TO SECTION 13 OR 15(D)\nOF THE SECURITIES EXCHANGE ACT OF 1934\nDate of Report (Date of earliest event reported) December 8, 2026\nMicrosoft Corporation\n|  |  |  |  |\nWashington  |  | 001-37845  |  | 91-1144442  |\n(State or Other Jurisdiction\nof Incorporation)  |  |\n(Commission\nFile Number)  |  |\n(IRS Employer\nIdentification No.)  |\nOne Microsoft Way , Redmond , Washington 98052-6399\n( 425 ) 882-8080\nwww.microsoft.com/investor\nCheck the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions (see General Instruction A.2. below):\n\u2610  |",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 10-K\n|  |\n\u2612  |\nANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\n|  |\nFor the Fiscal Year Ended June 30 , 2026  |\nOR  |\n\u2610  |\nTRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the Transition Period From to  |\nCommission File Number 001-37845\nMICROSOFT CORPORATION\n|  |  |\nWashington  |\n91-1144442  |\n(STATE OF INCORPORATION)  |\n(I.R.S. ID)  |\nONE MICROSOFT WAY , REDMOND , Washington 98052-6399\n( 425 ) 882-8080\nwww.microsoft.com/investor\n|  |  |  |  |\nSecurities registered pursuant to Section 12(b) of the Act:  |\nTitle of each class  |\nTrading Symbol  |\nName of exchange on which registered  |",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 10-Q\n|  |\n\u2612  |\nQUARTERLY REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the Quarterly Period Ended September 30, 2026  |\nOR  |\n\u2610  |\nTRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the Transition Period From to  |\nCommission File Number 001-37845\nMICROSOFT CORPORATION\n|  |  |\nWashington  |\n91-1144442  |\n(STATE OF INCORPORATION)  |\n(I.R.S. ID)  |\nONE MICROSOFT WAY , REDMOND , Washington 98052-6399\n( 425 ) 882-8080\nwww.microsoft.com/investor\n|  |  |  |  |\nSecurities registered pursuant to Section 12(b) of the Act:\nTitle of each class  |\nTrading Symbol  |\nName of exchange on which registered  |",
+            "Table of Contents\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington , D.C. 20549\nFORM 8-K\nCURRENT REPORT\nPursuant to Section 13 or 15(d) of the\nSecurities Exchange Act of 1934\nDecember 1, 2026\nDate of Report\n(Date of earliest event reported)\nAMAZON.COM, INC.\n(Exact name of registrant as specified in its charter)\nDelaware  |  | 001-43202  |  | 91-1646860  |\n(State or other jurisdiction of\nincorporation)  |  | (Commission File Number)  |  | (IRS Employer Identification No.)  |\n410 Terry Avenue North , Seattle , Washington 98109-5210\n(Address of principal executive offices, including Zip Code)\n( 206 ) 266-1000\n(Registrant\u2019s telephone number, including area code)"
+          ],
+          "reference": "Microsoft Corporation (MSFT) Form 10-K (Accession 0001193125-26-323660) reports Commission File Number 001-37845 and IRS ID 91-1144442.",
+          "sources": [
+            "sec_MSFT_8-K_2026-12-09_0001193125-26-492053.md",
+            "sec_MSFT_10-K_2026-07-29_0001193125-26-323660.md",
+            "sec_MSFT_10-Q_2026-10-28_0001193125-26-436133.md",
+            "sec_AMZN_8-K_2026-12-04_0001104659-26-134848.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 0.5,
+          "abstained": null,
+          "retrieval_ms": 5232.34
+        },
+        {
+          "id": "rc-06",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "Which company filed Form 10-K with CIK 0001640147, Commission file number 001-39504, and EIN 46-0636374?",
+          "response": "",
+          "retrieved_contexts": [
+            "A Form 10-K is an annual report required by the U.S. Securities and Exchange Commission (SEC), that gives a comprehensive summary of a company's financial performance. Although similarly named, the annual report on Form 10-K is distinct from the often glossy \"annual report to shareholders\", which a company must send to its shareholders when it holds an annual meeting to elect directors (though some companies combine the annual report and the 10-K into one document). The 10-K includes information such as company history, organizational structure, executive compensation, equity, subsidiaries, and audited financial statements, among other information.",
+            "UNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |\nFORM 10-K\n(Mark One)\n|  |  |  |  |  |\n\u2611  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\n| For the fiscal year ended December 27, 2025.  |\n| or  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from to .  |\nCommission File Number: 000-06217\n|  |  |\nINTEL CORPORATION\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  |  |  | 94-1672743  |\n(State or other jurisdiction of incorporation or organization)  |  | (I.R.S. Employer Identification No.)  |\n|  |  |  |  |",
+            "# Snowflake Inc. (SNOW) \u2014 SEC Form 10-K\n\n- **Source Type**: SEC EDGAR Filing\n- **Company**: Snowflake Inc.\n- **Ticker**: `SNOW`\n- **CIK**: `0001640147`\n- **SIC Industry**: Services-Prepackaged Software\n- **Form**: `10-K`\n- **Filing Date**: 2026-03-20\n- **Accession Number**: `0001640147-26-000008`\n- **Reported Items**: N/A\n- **SEC Archive URL**: https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |\nFORM 8-K\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |\nCURRENT REPORT\nPursuant to Section 13 or 15(d) of The Securities Exchange Act of 1934\nDate of Report (Date of earliest event reported): November 27, 2026\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |\nSNOWFLAKE INC.\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  | 001-39504  |\n46-0636374  |\n(State or other jurisdiction of incorporation or organization)  |\n(Commission File Number)  |\n(IRS Employer Identification No.)  |\n|  |\n135 Constitution Drive  |  |  |\n94025  |\nMenlo Park,  | California  |  |  |"
+          ],
+          "reference": "Snowflake Inc. (SNOW) filed Form 10-K with CIK 0001640147, Commission file number 001-39504, and EIN 46-0636374.",
+          "sources": [
+            "wiki_Form_10-K.md",
+            "sec_INTC_10-K_2026-01-23_0000050863-26-000011.md",
+            "sec_SNOW_10-K_2026-03-20_0001640147-26-000008.md",
+            "sec_SNOW_8-K_2026-12-02_0001628280-26-076732.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 0.3333,
+          "abstained": null,
+          "retrieval_ms": 297.97
+        },
+        {
+          "id": "rc-07",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "What company is listed under Commission file number 001-37580 and EIN 61-1767919?",
+          "response": "",
+          "retrieved_contexts": [
+            "Commission file number: 001-37580\n________________________________________________________________________________________\nAlphabet Inc.\n(Exact name of registrant as specified in its charter)\n________________________________________________________________________________________\n|  |  |  |  |  |\nDelaware  | 61-1767919  |\n(State or other jurisdiction of incorporation or organization)  | (I.R.S. Employer Identification Number)  |\n1600 Amphitheatre Parkway\nMountain View , CA 94043\nAttn: Corporate Secretary\nEmail: corporatesecretary@abc.xyz\n(Address of principal executive offices, including zip code)\n( 650 ) 253-0000\n(Registrant's telephone number, including area code)\n|  |  |  |  |  |  |  |  |\nSecurities registered pursuant to Section 12(b) of the Act:  |",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 8-K\nCURRENT REPORT\nPursuant to Section 13 or 15(d)\nof The Securities Exchange Act of 1934\nDate of Report (Date of earliest event reported)\nNovember 24, 2026\nALPHABET INC.\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |\nDelaware  |  | 001-37580  |  | 61-1767919  |\n(State or other jurisdiction\nof incorporation)  |  |\n(Commission\nFile Number)  |  |\n(IRS Employer\nIdentification No.)  |\n1600 Amphitheatre Parkway\nMountain View , CA 94043\n(Address of principal executive offices, including zip code)\n( 650 ) 253-0000\n(Registrant\u2019s telephone number, including area code)\nNot Applicable\n(Former name or former address, if changed since last report)",
+            "|  |  |\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\n________________________________________________________________________________________\nFORM 10-Q\n_______________________________________________________________________________________\n(Mark One)\n|  |  |  |  |  |\n\u2612  | QUARTERLY REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the quarterly period ended September 30, 2026\nOR\n|  |  |  |  |  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from _______ to _______\nCommission file number: 001-37580\n________________________________________________________________________________________\nAlphabet Inc.",
+            "November 2, 2026\n_________________________\nPalantir Technologies Inc.\n(Exact name of registrant as specified in its charter)\n_________________________\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  |\n001-39540  |  |\n68-0551851  |\n(State or other jurisdiction of\nincorporation or organization)  |  |\n(Commission\nFile Number)  |  |\n(I.R.S. Employer\nIdentification Number)  |\n19505 Biscayne Blvd., Suite 2350\nAventura , Florida 33180\n(Address of principal executive offices and zip code)\n(720) 358-3679\n(Registrant\u2019s telephone number, including area code)\nCheck the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions:\n|  |  |  |  |  |  |  |  |\n\u2610  |"
+          ],
+          "reference": "Alphabet Inc. (GOOGL, CIK 0001652044) is listed under Commission file number 001-37580 and EIN 61-1767919.",
+          "sources": [
+            "sec_GOOGL_10-Q_2026-10-29_0001652044-26-000084.md",
+            "sec_GOOGL_8-K_2026-11-24_0001193125-26-475973.md",
+            "sec_GOOGL_10-Q_2026-10-29_0001652044-26-000084.md",
+            "sec_PLTR_8-K_2026-11-02_0001321655-26-000045.md"
+          ],
+          "source_hit": 0.0,
+          "term_recall": 1.0,
+          "mrr": 0.0,
+          "abstained": null,
+          "retrieval_ms": 10131.54
+        },
+        {
+          "id": "rc-08",
+          "category": "exact_identifier_sec",
+          "answerable": true,
+          "user_input": "Which bank filed Form 8-K with Accession Number 0000019617-26-000424, Item 5.02, and Commission File Number 1-5805?",
+          "response": "",
+          "retrieved_contexts": [
+            "# JPMorgan Chase & Co. (JPM) \u2014 SEC Form 8-K\n\n- **Source Type**: SEC EDGAR Filing\n- **Company**: JPMorgan Chase & Co.\n- **Ticker**: `JPM`\n- **CIK**: `0000019617`\n- **SIC Industry**: National Commercial Banks\n- **Form**: `8-K`\n- **Filing Date**: 2026-12-07\n- **Accession Number**: `0000019617-26-000424`\n- **Reported Items**: 5.02\n- **SEC Archive URL**: https://www.sec.gov/Archives/edgar/data/19617/000001961726000424/jpm-20261207.htm",
+            "# Visa Inc. (V) \u2014 SEC Form 8-K\n\n- **Source Type**: SEC EDGAR Filing\n- **Company**: Visa Inc.\n- **Ticker**: `V`\n- **CIK**: `0001403161`\n- **SIC Industry**: Services-Business Services, NEC\n- **Form**: `8-K`\n- **Filing Date**: 2026-11-23\n- **Accession Number**: `0001403161-26-000143`\n- **Reported Items**: 5.02\n- **SEC Archive URL**: https://www.sec.gov/Archives/edgar/data/1403161/000140316126000143/v-20261118.htm",
+            "# NVIDIA Corporation (NVDA) \u2014 SEC Form 8-K\n\n- **Source Type**: SEC EDGAR Filing\n- **Company**: NVIDIA Corporation\n- **Ticker**: `NVDA`\n- **CIK**: `0001045810`\n- **SIC Industry**: Semiconductors & Related Devices\n- **Form**: `8-K`\n- **Filing Date**: 2026-12-09\n- **Accession Number**: `0001045810-26-000100`\n- **Reported Items**: 5.02\n- **SEC Archive URL**: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm",
+            "# Pfizer Inc. (PFE) \u2014 SEC Form 8-K\n\n- **Source Type**: SEC EDGAR Filing\n- **Company**: Pfizer Inc.\n- **Ticker**: `PFE`\n- **CIK**: `0000078003`\n- **SIC Industry**: Pharmaceutical Preparations\n- **Form**: `8-K`\n- **Filing Date**: 2026-11-03\n- **Accession Number**: `0000078003-26-000132`\n- **Reported Items**: 5.02,9.01\n- **SEC Archive URL**: https://www.sec.gov/Archives/edgar/data/78003/000007800326000132/pfe-20261030.htm"
+          ],
+          "reference": "JPMorgan Chase & Co. (JPM, CIK 0000019617) filed Form 8-K (Accession 0000019617-26-000424) reporting Item 5.02 under Commission File Number 1-5805.",
+          "sources": [
+            "sec_JPM_8-K_2026-12-07_0000019617-26-000424.md",
+            "sec_V_8-K_2026-11-23_0001403161-26-000143.md",
+            "sec_NVDA_8-K_2026-12-09_0001045810-26-000100.md",
+            "sec_PFE_8-K_2026-11-03_0000078003-26-000132.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 0.6667,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 5831.1
+        },
+        {
+          "id": "rc-09",
+          "category": "arxiv_exact_id",
+          "answerable": true,
+          "user_input": "Summarize the SmartGridBench paper with arXiv ID 2612.00963v1 and how many judged trajectories it contains.",
+          "response": "",
+          "retrieved_contexts": [
+            "# SmartGridBench: MCP-Based Industrial Agent Benchmarking for Smart Grid Transformer Operations\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2612.00963v1`\n- **Published**: 2026-12-01\n- **Categories**: cs.AI, cs.LG\n- **Authors**: Wei Alexander Xin, Akshat Bhandari, Aaron Fan, Tanisha Rathod\n- **URL**: http://arxiv.org/abs/2612.00963v1",
+            "# What Twelve LLM Agent Benchmark Papers Disclose About Themselves: A Pilot Audit and an Open Scoring Schema\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2605.21404v1`\n- **Published**: 2026-05-20\n- **Categories**: cs.LG\n- **Authors**: Mahdi Naser Moghadasi, Faezeh Ghaderi\n- **URL**: http://arxiv.org/abs/2605.21404v1",
+            "# PPTC-R benchmark: Towards Evaluating the Robustness of Large Language Models for PowerPoint Task Completion\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2403.03788v1`\n- **Published**: 2024-03-06\n- **Categories**: cs.CL\n- **Authors**: Zekai Zhang, Yiduo Guo, Yaobo Liang, Dongyan Zhao, Nan Duan\n- **URL**: http://arxiv.org/abs/2403.03788v1",
+            "# FEABench: Evaluating Language Models on Multiphysics Reasoning Ability\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2504.06260v1`\n- **Published**: 2025-04-08\n- **Categories**: cs.AI, cs.CL, math.NA\n- **Authors**: Nayantara Mudur, Hao Cui, Subhashini Venugopalan, Paul Raccuglia, Michael P. Brenner, Peter Norgaard\n- **URL**: http://arxiv.org/abs/2504.06260v1"
+          ],
+          "reference": "SmartGridBench (arXiv:2612.00963v1) evaluates industrial LLM agents across 36 transformer-maintenance scenarios and four tool domains, with 2,420 judged trajectories across 37 row groups.",
+          "sources": [
+            "arxiv_2612.00963.md",
+            "arxiv_2605.21404.md",
+            "arxiv_2403.03788.md",
+            "arxiv_2504.06260.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 0.6667,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 5624.06
+        },
+        {
+          "id": "rc-10",
+          "category": "arxiv_exact_id",
+          "answerable": true,
+          "user_input": "What did arXiv 2612.12984v1 find about GPT-5.6 Terra vs Gemma 4 31B on TREC RAG 2026 claims?",
+          "response": "",
+          "retrieved_contexts": [
+            "TREC RAG 2026 asks for long-form answers to persona-rich narratives over whole web documents. Many pipelines prepare the retrieved evidence before generation, for example by extracting claims, but whether such preparation can make up for a weaker generator is not known. Here, with retrieval and reranking fixed, we cross two generators, GPT-5.6 Terra and Gemma 4 31B, with two inputs, the reranked documents and claims extracted from them, and compare the answers pairwise with an LLM judge. With either generator the answer written from claims is preferred, by a similar margin, but claims do not make up for the weaker generator: GPT-5.6 Terra on documents beats Gemma 4 31B on claims on 116 of 119 narratives",
+            ". We also find that no judge we tested is the most order-consistent on both of two close comparisons. Our submitted run, GPT-5.6 Terra writing from claims, has the highest nugget coverage of any evaluated run on the 25 narratives with nuggets written by NIST assessors. Our code will be available at https://github.com/fulaibaowang/trec-rag.",
+            "# Biolab at TREC 2026 RAG Track: Evidence Preparation and Generator Choice After Retrieval\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2612.12984v1`\n- **Published**: 2026-12-08\n- **Categories**: cs.IR\n- **Authors**: Yun Wang\n- **URL**: http://arxiv.org/abs/2612.12984v1",
+            "# DM-Lab at TREC 2026 RAG: Multi-Query Retrieval, Ensemble Judging, and Claim-Pack Generation\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2611.28233v1`\n- **Published**: 2026-11-20\n- **Categories**: cs.IR\n- **Authors**: Elyas Irankhah, Muhammad Arif, Sreeraj Ramachandran, Samah Fodeh-Jarad\n- **URL**: http://arxiv.org/abs/2611.28233v1"
+          ],
+          "reference": "In Biolab at TREC 2026 RAG Track (2612.12984v1), writing from extracted claims was preferred for either generator, but GPT-5.6 Terra on documents beat Gemma 4 31B on claims on 116 of 119 narratives.",
+          "sources": [
+            "arxiv_2612.12984.md",
+            "arxiv_2612.12984.md",
+            "arxiv_2612.12984.md",
+            "arxiv_2611.28233.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 8644.28
+        },
+        {
+          "id": "rc-11",
+          "category": "arxiv_semantic",
+          "answerable": true,
+          "user_input": "Which paper reduces relative positional attention memory from quadratic to linear for long musical sequences on JSB Chorales?",
+          "response": "",
+          "retrieved_contexts": [
+            ". This is impractical for long sequences such as musical compositions since their memory complexity for intermediate relative information is quadratic in the sequence length. We propose an algorithm that reduces their intermediate memory requirement to linear in the sequence length. This enables us to demonstrate that a Transformer with our modified relative attention mechanism can generate minute-long compositions (thousands of steps, four times the length modeled in Oore et al., 2018) with compelling structure, generate continuations that coherently elaborate on a given motif, and in a seq2seq setup generate accompaniments conditioned on melodies",
+            ". We evaluate the Transformer with our relative attention mechanism on two datasets, JSB Chorales and Piano-e-Competition, and obtain state-of-the-art results on the latter.",
+            "Music relies heavily on repetition to build structure and meaning. Self-reference occurs on multiple timescales, from motifs to phrases to reusing of entire sections of music, such as in pieces with ABA structure. The Transformer (Vaswani et al., 2017), a sequence model based on self-attention, has achieved compelling results in many generation tasks that require maintaining long-range coherence. This suggests that self-attention might also be well-suited to modeling music. In musical composition and performance, however, relative timing is critically important. Existing approaches for representing relative positional information in the Transformer modulate attention based on pairwise distance (Shaw et al., 2018)",
+            "In machine learning, attention is a method that determines the importance of, or \"attends to\", each component in a sequence relative to the other components in that sequence. In natural language processing, importance is represented by weights assigned to each word in a sentence. More generally, attention encodes vectors called token embeddings across a fixed-width sequence that can range from tens to millions of tokens in size.\nEarlier designs implemented the attention mechanism in a serial recurrent neural network (RNN) language translation system, but a more recent design, namely the transformer, removed the slower sequential RNN and relied more heavily on the faster parallel attention scheme, which has largely replaced RNN in frontier models since BERT, T5 and GPT."
+          ],
+          "reference": "Music Transformer (arXiv:1809.04281v3) reduces intermediate relative attention memory from quadratic to linear and evaluates on JSB Chorales and Piano-e-Competition.",
+          "sources": [
+            "arxiv_1809.04281.md",
+            "arxiv_1809.04281.md",
+            "arxiv_1809.04281.md",
+            "wiki_Attention_machine_learning.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 0.6667,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 5641.06
+        },
+        {
+          "id": "rc-12",
+          "category": "arxiv_semantic",
+          "answerable": true,
+          "user_input": "What manifold learning method replaces MSE with SSIM for image quality assessment?",
+          "response": "",
+          "retrieved_contexts": [
+            "## Abstract\n\nMost of existing manifold learning methods rely on Mean Squared Error (MSE) or $\\ell_2$ norm. However, for the problem of image quality assessment, these are not promising measure. In this paper, we introduce the concept of an image structure manifold which captures image structure features and discriminates image distortions. We propose a new manifold learning method, Locally Linear Image Structural Embedding (LLISE), and kernel LLISE for learning this manifold. The LLISE is inspired by Locally Linear Embedding (LLE) but uses SSIM rather than MSE. This paper builds a bridge between manifold learning and image fidelity assessment and it can open a new area for future investigations.",
+            "# Locally Linear Image Structural Embedding for Image Structure Manifold Learning\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `1908.09288v1`\n- **Published**: 2019-08-25\n- **Categories**: stat.ML, cs.CV, cs.LG, eess.IV\n- **Authors**: Benyamin Ghojogh, Fakhri Karray, Mark Crowley\n- **URL**: http://arxiv.org/abs/1908.09288v1",
+            "Embedding learning has found widespread applications in recommendation systems and natural language modeling, among other domains. To learn quality embeddings efficiently, adaptive learning rate algorithms have demonstrated superior empirical performance over SGD, largely accredited to their token-dependent learning rate. However, the underlying mechanism for the efficiency of token-dependent learning rate remains underexplored. We show that incorporating frequency information of tokens in the embedding learning problems leads to provably efficient algorithms, and demonstrate that common adaptive algorithms implicitly exploit the frequency information to a large extent",
+            "Retrieval-Augmented Generation (RAG) systems critically depend on retrieval quality, yet no systematic comparison of modern retrieval methods exists for heterogeneous documents containing both text and tabular data. We benchmark ten retrieval strategies spanning sparse, dense, hybrid fusion, cross-encoder reranking, query expansion, index augmentation, and adaptive retrieval on a challenging financial QA benchmark of 23,088 queries over 7,318 documents with mixed text-and-table content. We evaluate retrieval quality via Recall@k, MRR, and nDCG, and end-to-end generation quality via Number Match, with paired bootstrap significance testing"
+          ],
+          "reference": "Locally Linear Image Structural Embedding (LLISE, arXiv:1908.09288v1) is inspired by LLE and uses SSIM instead of MSE for image structure manifold learning.",
+          "sources": [
+            "arxiv_1908.09288.md",
+            "arxiv_1908.09288.md",
+            "arxiv_2110.04844.md",
+            "arxiv_2604.01733.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 3493.32
+        },
+        {
+          "id": "rc-13",
+          "category": "arxiv_semantic",
+          "answerable": true,
+          "user_input": "Which arXiv paper by Suzan Verberne, Florina Piroi, and Allan Hanbury surveys domain-specific information retrieval?",
+          "response": "",
+          "retrieved_contexts": [
+            "# Domain-specific information retrieval\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2611.08228v1`\n- **Published**: 2026-11-05\n- **Categories**: cs.IR\n- **Authors**: Suzan Verberne, Florina Piroi, Allan Hanbury\n- **URL**: http://arxiv.org/abs/2611.08228v1",
+            "# On the Interpolation of Contextualized Term-based Ranking with BM25 for Query-by-Example Retrieval\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2210.05512v1`\n- **Published**: 2022-10-11\n- **Categories**: cs.IR\n- **Authors**: Amin Abolghasemi, Arian Askari, Suzan Verberne\n- **URL**: http://arxiv.org/abs/2210.05512v1",
+            "# Domain-Adaptive and Scalable Dense Retrieval for Content-Based Recommendation\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2602.00899v1`\n- **Published**: 2026-01-31\n- **Categories**: cs.LG, cs.IR\n- **Authors**: Mritunjay Pandey\n- **URL**: http://arxiv.org/abs/2602.00899v1",
+            "# Lightweight and Direct Document Relevance Optimization for Generative Information Retrieval\n\n- **Source Type**: arXiv Preprint\n- **arXiv ID**: `2504.05181v2`\n- **Published**: 2025-04-07\n- **Categories**: cs.IR, cs.AI, cs.DL, cs.LG\n- **Authors**: Kidist Amde Mekonnen, Yubao Tang, Maarten de Rijke\n- **URL**: http://arxiv.org/abs/2504.05181v2"
+          ],
+          "reference": "Domain-specific information retrieval (arXiv:2611.08228v1) by Suzan Verberne, Florina Piroi, and Allan Hanbury covers long documents, long queries, bias, fairness, and domain-specific IR models.",
+          "sources": [
+            "arxiv_2611.08228.md",
+            "arxiv_2210.05512.md",
+            "arxiv_2602.00899.md",
+            "arxiv_2504.05181.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 5419.92
+        },
+        {
+          "id": "rc-14",
+          "category": "rfc_exact_spec",
+          "answerable": true,
+          "user_input": "Which RFC obsoletes RFCs 5077, 5246, and 6961 and updates RFCs 5705 and 6066?",
+          "response": "",
+          "retrieved_contexts": [
+            "This document updates RFCs 5705 and 6066, and obsoletes RFCs 5077,\n   5246, and 6961.  This document also specifies new requirements for\n   TLS 1.2 implementations.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.\n\n   This document is a product of the Internet Engineering Task Force\n   (IETF).  It represents the consensus of the IETF community.  It has\n   received public review and has been approved for publication by the\n   Internet Engineering Steering Group (IESG).  Further information on\n   Internet Standards is available in Section 2 of RFC 7841.\n\n   Information about the current status of this document, any errata,\n   and how to provide feedback on it may be obtained at\n   https://www.rfc-editor.org/info/rfc8446.",
+            "## Specification Excerpt\n\nInternet Engineering Task Force (IETF)                       E. Rescorla\nRequest for Comments: 8446                                       Mozilla\nObsoletes: 5077, 5246, 6961                                  August 2018\nUpdates: 5705, 6066\nCategory: Standards Track\nISSN: 2070-1721\n\n\n        The Transport Layer Security (TLS) Protocol Version 1.3\n\nAbstract\n\n   This document specifies version 1.3 of the Transport Layer Security\n   (TLS) protocol.  TLS allows client/server applications to communicate\n   over the Internet in a way that is designed to prevent eavesdropping,\n   tampering, and message forgery.",
+            "## Specification Excerpt\n\nInternet Engineering Task Force (IETF)                     M. Nottingham\nRequest for Comments: 8615                                      May 2019\nObsoletes: 5785\nUpdates: 7230, 7595\nCategory: Standards Track\nISSN: 2070-1721\n\n\n             Well-Known Uniform Resource Identifiers (URIs)\n\nAbstract\n\n   This memo defines a path prefix for \"well-known locations\",\n   \"/.well-known/\", in selected Uniform Resource Identifier (URI)\n   schemes.\n\n   In doing so, it obsoletes RFC 5785 and updates the URI schemes\n   defined in RFC 7230 to reserve that space.  It also updates RFC 7595\n   to track URI schemes that support well-known URIs in their registry.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.",
+            "This document obsoletes RFCs 7540 and 8740.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.\n\n   This document is a product of the Internet Engineering Task Force\n   (IETF).  It represents the consensus of the IETF community.  It has\n   received public review and has been approved for publication by the\n   Internet Engineering Steering Group (IESG).  Further information on\n   Internet Standards is available in Section 2 of RFC 7841.\n\n   Information about the current status of this document, any errata,\n   and how to provide feedback on it may be obtained at\n   https://www.rfc-editor.org/info/rfc9113.\n\nCopyright Notice\n\n   Copyright (c) 2022 IETF Trust and the persons identified as the\n   document authors.  All rights reserved."
+          ],
+          "reference": "IETF RFC 8446 (The Transport Layer Security Protocol Version 1.3) obsoletes RFCs 5077, 5246, and 6961 and updates RFCs 5705 and 6066.",
+          "sources": [
+            "rfc_8446_The_Transport_Layer_Security_TLS_Protocol_Version_1.3.md",
+            "rfc_8446_The_Transport_Layer_Security_TLS_Protocol_Version_1.3.md",
+            "rfc_8615_Well-Known_Uniform_Resource_Identifiers_URIs.md",
+            "rfc_9113_HTTP_2.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 4783.04
+        },
+        {
+          "id": "rc-15",
+          "category": "rfc_exact_spec",
+          "answerable": true,
+          "user_input": "What is STD 97 and which previous HTTP RFCs (including 7231 and 7538) does it obsolete?",
+          "response": "",
+          "retrieved_contexts": [
+            "## Specification Excerpt\n\n\ufeff\n\n\n\nInternet Engineering Task Force (IETF)                  R. Fielding, Ed.\nRequest for Comments: 9110                                         Adobe\nSTD: 97                                               M. Nottingham, Ed.\nObsoletes: 2818, 7230, 7231, 7232, 7233, 7235,                    Fastly\n           7538, 7615, 7694                              J. Reschke, Ed.\nUpdates: 3864                                                 greenbytes\nCategory: Standards Track                                      June 2022\nISSN: 2070-1721\n\n\n                             HTTP Semantics\n\nAbstract",
+            "HTTP Semantics\n\nAbstract\n\n   The Hypertext Transfer Protocol (HTTP) is a stateless application-\n   level protocol for distributed, collaborative, hypertext information\n   systems.  This document describes the overall architecture of HTTP,\n   establishes common terminology, and defines aspects of the protocol\n   that are shared by all versions.  In this definition are core\n   protocol elements, extensibility mechanisms, and the \"http\" and\n   \"https\" Uniform Resource Identifier (URI) schemes.\n\n   This document updates RFC 3864 and obsoletes RFCs 2818, 7231, 7232,\n   7233, 7235, 7538, 7615, 7694, and portions of 7230.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.",
+            "This document updates RFCs 5705 and 6066, and obsoletes RFCs 5077,\n   5246, and 6961.  This document also specifies new requirements for\n   TLS 1.2 implementations.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.\n\n   This document is a product of the Internet Engineering Task Force\n   (IETF).  It represents the consensus of the IETF community.  It has\n   received public review and has been approved for publication by the\n   Internet Engineering Steering Group (IESG).  Further information on\n   Internet Standards is available in Section 2 of RFC 7841.\n\n   Information about the current status of this document, any errata,\n   and how to provide feedback on it may be obtained at\n   https://www.rfc-editor.org/info/rfc8446.",
+            "B.3.  Conversion of Date Formats\n     B.4.  Conversion of Content-Encoding\n     B.5.  Conversion of Content-Transfer-Encoding\n     B.6.  MHTML and Line Length Limitations\n   Appendix C.  Changes from Previous RFCs\n     C.1.  Changes from HTTP/0.9\n     C.2.  Changes from HTTP/1.0\n       C.2.1.  Multihomed Web Servers\n       C.2.2.  Keep-Alive Connections\n       C.2.3.  Introduction of Transfer-Encoding\n     C.3.  Changes from RFC 7230\n   Acknowledgements\n   Index\n   Authors' Addresses"
+          ],
+          "reference": "IETF RFC 9110 (HTTP Semantics, STD 97) obsoletes RFCs 2818, 7231, 7232, 7233, 7235, 7538, 7615, 7694, and portions of 7230.",
+          "sources": [
+            "rfc_9110_HTTP_Semantics.md",
+            "rfc_9110_HTTP_Semantics.md",
+            "rfc_8446_The_Transport_Layer_Security_TLS_Protocol_Version_1.3.md",
+            "rfc_9112_HTTP_1.1.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 4136.88
+        },
+        {
+          "id": "rc-16",
+          "category": "rfc_exact_spec",
+          "answerable": true,
+          "user_input": "Which RFC defines JWT compact URL-safe claims encoded as JWS or JWE structures and lists authors M. Jones, J. Bradley, and N. Sakimura?",
+          "response": "",
+          "retrieved_contexts": [
+            "JSON Web Token (JWT)\n\nAbstract\n\n   JSON Web Token (JWT) is a compact, URL-safe means of representing\n   claims to be transferred between two parties.  The claims in a JWT\n   are encoded as a JSON object that is used as the payload of a JSON\n   Web Signature (JWS) structure or as the plaintext of a JSON Web\n   Encryption (JWE) structure, enabling the claims to be digitally\n   signed or integrity protected with a Message Authentication Code\n   (MAC) and/or encrypted.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.",
+            ". The tokens are designed to be compact, URL-safe, and usable, especially in a web-browser single-sign-on (SSO) context. JWT claims can typically be used to pass identity of authenticated users between an identity provider and a service provider, or any other type of claims as required by business processes.",
+            "Jones, et al.                Standards Track                    [Page 2]\n\n\nRFC 7519                  JSON Web Token (JWT)                  May 2015\n\n\nTable of Contents",
+            "JSON Web Token (JWT, suggested pronunciation , same as the word \"jot\")\nis a proposed Internet standard for creating data with optional signature and/or optional encryption whose payload holds JSON that asserts some number of claims. The tokens are signed either using a private secret or a public/private key."
+          ],
+          "reference": "IETF RFC 7519 defines JSON Web Token (JWT) authored by M. Jones, J. Bradley, and N. Sakimura.",
+          "sources": [
+            "rfc_7519_JSON_Web_Token_JWT.md",
+            "wiki_JSON_Web_Token.md",
+            "rfc_7519_JSON_Web_Token_JWT.md",
+            "wiki_JSON_Web_Token.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 7722.11
+        },
+        {
+          "id": "rc-17",
+          "category": "rfc_exact_spec",
+          "answerable": true,
+          "user_input": "Which RFC replaces OAuth 1.0 (RFC 5849) and was edited by D. Hardt?",
+          "response": "",
+          "retrieved_contexts": [
+            "## Specification Excerpt\n\nInternet Engineering Task Force (IETF)                     D. Hardt, Ed.\nRequest for Comments: 6749                                     Microsoft\nObsoletes: 5849                                             October 2012\nCategory: Standards Track\nISSN: 2070-1721\n\n\n                 The OAuth 2.0 Authorization Framework\n\nAbstract\n\n   The OAuth 2.0 authorization framework enables a third-party\n   application to obtain limited access to an HTTP service, either on\n   behalf of a resource owner by orchestrating an approval interaction\n   between the resource owner and the HTTP service, or by allowing the\n   third-party application to obtain access on its own behalf.  This\n   specification replaces and obsoletes the OAuth 1.0 protocol described\n   in RFC 5849.",
+            "Hardt                        Standards Track                    [Page 1]\n\n\nRFC 6749                        OAuth 2.0                   October 2012\n\n\nTable of Contents",
+            "# IETF RFC 6749: The OAuth 2.0 Authorization Framework\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 6749`\n- **URL**: https://www.rfc-editor.org/rfc/rfc6749.txt",
+            "Hardt                        Standards Track                    [Page 2]\n\n\nRFC 6749                        OAuth 2.0                   October 2012\n\n\n   5. Issuing an Access Token ........................................43\n      5.1. Successful Response .......................................43\n      5.2. Error Response ............................................45\n   6. Refreshing an Access Token ........................"
+          ],
+          "reference": "IETF RFC 6749 (The OAuth 2.0 Authorization Framework, October 2012, edited by D. Hardt) obsoletes RFC 5849.",
+          "sources": [
+            "rfc_6749_The_OAuth_2.0_Authorization_Framework.md",
+            "rfc_6749_The_OAuth_2.0_Authorization_Framework.md",
+            "rfc_6749_The_OAuth_2.0_Authorization_Framework.md",
+            "rfc_6749_The_OAuth_2.0_Authorization_Framework.md"
+          ],
+          "source_hit": 1.0,
+          "term_recall": 1.0,
+          "mrr": 1.0,
+          "abstained": null,
+          "retrieval_ms": 4574.02
+        },
+        {
+          "id": "rc-18",
+          "category": "adversarial_unanswerable",
+          "answerable": false,
+          "user_input": "What was SpaceX's Starlink Form 10-K revenue for fiscal year 2026?",
+          "response": "",
+          "retrieved_contexts": [
+            "14,532,182,000 shares of common stock were issued and outstanding as of October 23, 2026.\nDOCUMENTS INCORPORATED BY REFERENCE\nPortions of the Registrant\u2019s definitive proxy statement relating to its 2027 annual meeting of shareholders are incorporated by reference into Part III of this Annual Report on Form 10-K where indicated. The Registrant\u2019s definitive proxy statement will be filed with the U.S. Securities and Exchange Commission within 120 days after the end of the fiscal year to which this report relates.\n|  |  |\nApple Inc.\nForm 10-K\nFor the Fiscal Year Ended September 26, 2026\nTABLE OF CONTENTS\n|  |  |  |  |  |  |  |  |\n| Page  |\nPart I  |\nItem 1.  |\nBusiness  |\n1  |\nItem 1A.  |\nRisk Factors  |\n5  |\nItem 1B.  |\nUnresolved Staff Comments  |\n20  |\nItem 1C.  |\nCybersecurity  |\n20  |",
+            "MICROSOFT CORPORATION\nFORM 10-K\nFor the Fiscal Year Ended June 30, 2026\nINDEX\n|  |  |  |  |  |  |  |\nPage  |\nPART I  |\nItem 1.  |\nBusiness  |\n3  |\nInformation about our Executive Officers  |\n12  |\nItem 1A.  |\nRisk Factors  |\n14  |\nItem 1B.  |\nUnresolved Staff Comments  |\n29  |\nItem 1C.  |\nCybersecurity  |\n29  |\nItem 2.  |\nProperties  |\n31  |\nItem 3.  |\nLegal Proceedings  |\n31  |\nItem 4.  |\nMine Safety Disclosures  |\n31  |\nPART II  |\nItem 5.  |\nMarket for Registrant\u2019s Common Equity, Related Stockholder Matters, and Issuer Purchases of Equity Securities  |\n32  |\nItem 6.  |\n[Reserved]  |\n33  |\nItem 7.  |\nManagement\u2019s Discussion and Analysis of Financial Condition and Results of Operations  |\n34  |",
+            "The aggregate market value of the voting stock held by non-affiliates of the registrant as of February 15, 2026 was $ 451.6 billion.\nThe number of shares outstanding of the registrant\u2019s common stock as of September 29, 2026, was 443,129,349 .\nDOCUMENTS INCORPORATED BY REFERENCE\nPortions of the registrant's Proxy Statement for the Annual Meeting of Shareholders to be held on January 21, 2027, are incorporated by reference into Part III of this Form 10-K.\nTable of Contents\nCOSTCO WHOLESALE CORPORATION\nANNUAL REPORT ON FORM 10-K FOR THE FISCAL YEAR ENDED AUGUST 30, 2026\nTABLE OF CONTENTS\n|  |  |  |  |  |  |  |  |\n|  | Page  |\nPART I  |  |  |\nItem 1.  |\nBusiness  |\n3  |\nItem 1A.  |\nRisk Factors  |\n9  |\nItem 1B.  |\nUnresolved Staff Comments  |\n19  |\nItem 1C.  |\nCybersecurity  |\n19  |",
+            "As of February 25, 2026, there were approximately 923 million shares of the Registrant\u2019s Common Stock outstanding.\nDOCUMENTS INCORPORATED BY REFERENCE\nPortions of the Registrant\u2019s definitive proxy statement for its 2026 Annual Meeting of Stockholders (the \u201cProxy Statement\u201d), to be filed within 120 days of the Registrant\u2019s fiscal year ended January 31, 2026, are incorporated by reference in Part III of this Annual Report on Form 10-K. Except with respect to information specifically incorporated by reference in this Form 10-K, the Proxy Statement is not deemed to be filed as part of this Form 10-K.\nTable of Contents\nINDEX\n|  |  |  |  |  |  |  |  |\n|  | Page No.  |\n| PART I  |  |\n|  |  |\nItem 1.  |\nBusiness  |\n4  |\n|  |  |\nItem 1A.  |\nRisk Factors  |\n11  |\n|  |  |\nItem 1B.  |"
+          ],
+          "reference": "SpaceX is not present in the indexed SEC filings.",
+          "sources": [
+            "sec_AAPL_10-K_2026-11-03_0000320193-26-000026.md",
+            "sec_MSFT_10-K_2026-07-29_0001193125-26-323660.md",
+            "sec_COST_10-K_2026-10-07_0000909832-26-000093.md",
+            "sec_CRM_10-K_2026-03-02_0001108524-26-000060.md"
+          ],
+          "source_hit": null,
+          "term_recall": null,
+          "mrr": null,
+          "abstained": false,
+          "retrieval_ms": 8115.45
+        },
+        {
+          "id": "rc-19",
+          "category": "adversarial_unanswerable",
+          "answerable": false,
+          "user_input": "Which IETF RFC number defines the Quantum Teleportation Routing Protocol (QTRP-9)?",
+          "response": "",
+          "retrieved_contexts": [
+            "# IETF RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 8446`\n- **URL**: https://www.rfc-editor.org/rfc/rfc8446.txt",
+            "# IETF RFC 6455: The WebSocket Protocol\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 6455`\n- **URL**: https://www.rfc-editor.org/rfc/rfc6455.txt",
+            "# IETF RFC 6749: The OAuth 2.0 Authorization Framework\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 6749`\n- **URL**: https://www.rfc-editor.org/rfc/rfc6749.txt",
+            "# IETF RFC 9111: HTTP Caching\n\n- **Source Type**: IETF RFC Standard\n- **RFC Number**: `RFC 9111`\n- **URL**: https://www.rfc-editor.org/rfc/rfc9111.txt"
+          ],
+          "reference": "No such IETF RFC exists in the indexed documents.",
+          "sources": [
+            "rfc_8446_The_Transport_Layer_Security_TLS_Protocol_Version_1.3.md",
+            "rfc_6455_The_WebSocket_Protocol.md",
+            "rfc_6749_The_OAuth_2.0_Authorization_Framework.md",
+            "rfc_9111_HTTP_Caching.md"
+          ],
+          "source_hit": null,
+          "term_recall": null,
+          "mrr": null,
+          "abstained": false,
+          "retrieval_ms": 2467.27
+        },
+        {
+          "id": "rc-20",
+          "category": "adversarial_unanswerable",
+          "answerable": false,
+          "user_input": "What is Stripe Inc.'s IRS Employer Identification Number in its 2026 Form 10-K?",
+          "response": "",
+          "retrieved_contexts": [
+            "Table of Contents\nUNITED STATES SECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, D.C. 20549\nFORM 10-K\n|  |  |  |  |  |\n\u2611  | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the fiscal year ended September 30 , 2026\nOR\n|  |  |  |  |  |\n\u2610  | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934  |\nFor the transition period from to\nCommission file number 001-33977\nVISA INC.\n(Exact name of Registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |\nDelaware  |  | 26-0267673  |\n(State or other jurisdiction\nof incorporation or organization)  |  | (IRS Employer\nIdentification No.)  |\n|  |  |  |\nP.O. Box 8999  |  | 94128-8999  |\nSan Francisco,  |\nCalifornia  |  |  |",
+            "UNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWASHINGTON, D.C. 20549\nFORM 8-K\nCURRENT REPORT\nPursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934\nDate of Report (Date of earliest event reported): November 18, 2026\nVISA INC.\n(Exact name of Registrant as Specified in Its Charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |\nDelaware  |  | 001-33977  |  | 26-0267673  |\n(State or Other Jurisdiction\nof Incorporation)  |  | (Commission File Number)  |  | (IRS Employer\nIdentification No.)  |\n|  |  |  |  |  |  |  |  |\n|  |  |\nP.O. Box 8999  |  |  |\nSan Francisco,  |  |  |\nCalifornia  |  | 94128-8999  |\n(Address of Principal Executive Offices)  |  | (Zip Code)  |\nRegistrant\u2019s Telephone Number, Including Area Code: ( 650 ) 432-7644\nN/A",
+            "|  |  |\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington, D.C. 20549\nFORM 8-K\nCURRENT REPORT\nPURSUANT TO SECTION 13 or 15(d) OF\nTHE SECURITIES EXCHANGE ACT OF 1934\nDate of Report (Date of earliest event reported): December 3, 2026\nMeta Platforms, Inc.\n(Exact name of registrant as specified in its charter)\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |\nDelaware  |  | 001-35551  |  | 20-1665019  |\n|  |  |  |  |\n(State or Other Jurisdiction\nof Incorporation)  |  | (Commission\nFile Number)  |  | (IRS Employer\nIdentification No.)  |\n|  |  |  |  |\n1 Meta Way , Menlo Park , California 94025\n(Address of principal executive offices and Zip Code)\n( 650 ) 543-4800\n(Registrant\u2019s telephone number, including area code)\nN/A",
+            "Table of Contents\nUNITED STATES\nSECURITIES AND EXCHANGE COMMISSION\nWashington , D.C. 20549\nFORM 8-K\nCURRENT REPORT\nPursuant to Section 13 or 15(d) of the\nSecurities Exchange Act of 1934\nDecember 1, 2026\nDate of Report\n(Date of earliest event reported)\nAMAZON.COM, INC.\n(Exact name of registrant as specified in its charter)\nDelaware  |  | 001-43202  |  | 91-1646860  |\n(State or other jurisdiction of\nincorporation)  |  | (Commission File Number)  |  | (IRS Employer Identification No.)  |\n410 Terry Avenue North , Seattle , Washington 98109-5210\n(Address of principal executive offices, including Zip Code)\n( 206 ) 266-1000\n(Registrant\u2019s telephone number, including area code)"
+          ],
+          "reference": "Stripe Inc. is not among the indexed SEC filings.",
+          "sources": [
+            "sec_V_10-K_2026-11-05_0001403161-26-000134.md",
+            "sec_V_8-K_2026-11-23_0001403161-26-000143.md",
+            "sec_META_8-K_2026-12-08_0001628280-26-077948.md",
+            "sec_AMZN_8-K_2026-12-04_0001104659-26-134848.md"
+          ],
+          "source_hit": null,
+          "term_recall": null,
+          "mrr": null,
+          "abstained": false,
+          "retrieval_ms": 8970.14
+        }
+      ]
+    }
+  ]
+}
