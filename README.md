@@ -261,7 +261,7 @@ Multi-RAG/
 │       ├── stock_tool.py               # yfinance ticker & fundamentals lookup
 │       ├── web_search_tool.py          # Tavily + DuckDuckGo fallback web search
 │       └── wikipedia_tool.py           # Wikipedia summary lookup with disambiguation handling
-└── tests/                              # Unit & integration tests (offline-safe via deterministic mocks)
+└── tests/                              # 27 unit & real integration tests (mocked CI-safe + live local HF/FastAPI)
 ```
 
 ---
@@ -307,7 +307,7 @@ Open `.env` and add your keys (`GROQ_API_KEY` is free at [console.groq.com/keys]
 
 ### 3. Ingest the Knowledge Base
 
-Index the 3 sample documents in `data/documents/` into ChromaDB and BM25:
+Index the **297** documents (`1,986` chunks across arXiv, SEC EDGAR, IETF RFCs, Wikipedia, and starter docs) in `data/documents/` into ChromaDB and BM25:
 
 ```bash
 python scripts/ingest.py
@@ -359,6 +359,8 @@ python scripts/cli.py --thread-id demo-session --mode hybrid_rerank
 - **Docs + Live Stock + Math**: *"Check NVDA's current stock price and calculate how many NVDA shares equal 10% of Aurora Cloud Corp's FY2025 revenue ($41.28M)."*
 - **Wikipedia + Web Search**: *"Summarize Reciprocal Rank Fusion from Wikipedia and find recent benchmarks comparing BM25 + dense retrieval."*
 - **Security Policy Lookup**: *"What is the SEV-1 incident acknowledgment SLA and SQLite retention policy?"*
+- **SEC Filing & Exact ID Lookup**: *"Find the SEC Form 10-K with Accession Number 0000320193-26-000026 and IRS EIN 94-2404110."*
+- **arXiv & RFC Lookup**: *"Summarize SmartGridBench (arXiv:2612.00963v1) and check which HTTP RFCs STD 97 (RFC 9110) obsoletes."*
 
 ### Running the 3-Stage & Public BEIR Evaluations
 
